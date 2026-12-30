@@ -148,6 +148,62 @@ export const CHECKPOINTS = {
   'dock-arrival': { x: 150, y: -2.2, facing: 1, chapter: 4 },
 };
 
+// ---------------------------------------------------------------------------
+// Generated production chapters 05..70 (Part I finale + Part II to Ch.70).
+// Chapters 01-04 are handcrafted; 05-70 are assembled by the Level builder
+// from these deterministic specs on the same engine (floors, ladder gaps,
+// cover, switch doors, patrol/dog zones). 71-100 remain catalogue/design.
+export const PLAYABLE_MAX = 70;
+export const GEN_FIRST = 5;
+export const GEN_ORIGIN_X = 156; // just east of the Ch04 dock wall (x=154)
+
+export function genBaseY(n) {
+  if (n <= 7) return -2.2;   // submarine station interior
+  if (n <= 14) return 0;     // surface: city of machines, watchers
+  if (n <= 23) return -2.2;  // ocean depths / drowned passages
+  if (n <= 30) return 0;     // coast, robot village, second city, the Giant
+  if (n <= 38) return -2.2;  // Part II: industrial depths
+  if (n <= 52) return 0;     // surface ruins
+  if (n <= 61) return -2.2;  // the deep again
+  return 0;                  // 62..70: surface approach
+}
+export function genLen(n) { return 44 + ((n * 37 + 11) % 3) * 6; } // 44 | 50 | 56
+export function genStartX(n) {
+  if (n < GEN_FIRST) return 0;
+  let x = GEN_ORIGIN_X;
+  for (let i = GEN_FIRST; i < n; i++) x += genLen(i);
+  return x;
+}
+export function genEndX(n) { return genStartX(n) + genLen(n); }
+export function genAudioZone(n) { return genBaseY(n) < 0 ? 'tunnel' : (n % 5 === 0 ? 'alley' : 'street'); }
+export function genRain(n) { return genBaseY(n) < 0 ? 0 : (n % 5 === 0 ? 0.85 : 1); }
+export function genHasGap(n) { return (n * 11) % 4 === 0; }
+export function genDoors(n) { return n % 3 === 0 ? 0 : 1; }
+export function genSwitchesPerDoor(n) { return 2 + (n % 4 === 0 ? 1 : 0); }
+export function genPatrols(n) { return (n * 13) % 3; } // 0..2, guard the chapter exit
+export function genDogs(n) { return (n * 7) % 5 === 0 ? 1 : 0; }
+
+/** Chapter number containing world x (1-4 legacy zones, 5-70 generated). */
+export function chapterAtX(x) {
+  if (x < GEN_ORIGIN_X) return x < -13.5 ? 1 : x < 45.5 ? 2 : x < 80 ? 3 : 4;
+  for (let n = GEN_FIRST; n <= PLAYABLE_MAX; n++) if (x < genEndX(n)) return n;
+  return PLAYABLE_MAX;
+}
+
+// Chapter-start checkpoints for generated chapters + the slice end point.
+for (let n = GEN_FIRST; n <= PLAYABLE_MAX; n++) {
+  CHECKPOINTS[`ch${n}-start`] = { x: genStartX(n) + 6, y: genBaseY(n), facing: 1, chapter: n };
+}
+CHECKPOINTS['deep-end'] = { x: genEndX(PLAYABLE_MAX) - 4, y: genBaseY(PLAYABLE_MAX), facing: 1, chapter: PLAYABLE_MAX };
+
+// Mark chapters 1..70 playable in the catalogue (71-100 stay 'planned').
+for (const c of CHAPTERS) {
+  if (c.n <= PLAYABLE_MAX) {
+    c.status = 'playable';
+    if (!c.summary) c.summary = c.loc + '.';
+  }
+}
+
 export function checkpoint(id) {
   return CHECKPOINTS[id] || CHECKPOINTS['house-start'];
 }

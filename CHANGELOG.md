@@ -3,6 +3,36 @@
 All notable changes. Versions follow the playable slice; chapter catalogue
 entries marked "catalogued" are designed and tracked, not yet playable.
 
+## [2.0.0] — 2026-12-30
+
+Chapters 01–70 are now playable. Chapters 01–04 remain handcrafted;
+05–70 are produced from deterministic per-chapter specs on the same
+engine (`src/game/Chapters.js` layout math + a generator in
+`src/world/Level.js`), so the whole 1–70 run is one continuous world
+from the house to x=3456.
+
+### Added
+- 66 production chapters (05–70): level-connector staircases between
+  floor levels (−2.2 underground ↔ 0 surface), floors with optional
+  ladder gaps, cover crates/barrels, biome lighting fixtures and
+  painted location signs, switch-door puzzles (throw 2–3 switches),
+  patrol robots and robot dogs guarding chapter exits.
+- Chapter-start checkpoints `ch5-start` … `ch70-start`, `deep-end`
+  slice end at Ch70, generalised zone/chapter triggers
+  (`chapterAtX`, per-chapter audio/rain zones), generated-switch
+  interactables persisted in save flags (`genSwitches`).
+- Distant enemies sleep beyond 80 m (the world now holds ~100 patrols
+  and dogs); chapter select unlocks all 70 playable chapters.
+
+### Notes
+- Ocean chapters (15–23) are flooded walkable passages for now; the
+  dedicated swim controller is still future work (see GDD roadmap).
+- 71–100 remain catalogue/design. Hand-polish passes per generated
+  chapter (bespoke set-pieces) are future work; mechanics, puzzles and
+  pacing are spec-driven and QA-traversed.
+- Tests: 89 unit tests pass; headless traversals of 12 sampled
+  generated chapters + static checks on all 66; Ch01–04 route QA 34/34.
+
 ## [0.3.1] — 2026-12-30
 
 ### Fixed

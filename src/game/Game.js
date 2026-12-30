@@ -13,7 +13,11 @@ import { SaveSystem } from '../core/SaveSystem.js';
 import { advanceValve, valveLabel, platformDestination } from './Puzzles.js';
 import { AudioEngine } from '../core/AudioEngine.js';
 import { UI } from '../ui/UI.js';
-import { CHAPTERS, CHECKPOINTS, checkpoint as getCheckpoint } from './Chapters.js';
+import {
+  CHAPTERS, CHECKPOINTS, checkpoint as getCheckpoint,
+  chapterAtX, genStartX, genEndX, genBaseY, genAudioZone, genRain,
+  GEN_ORIGIN_X, PLAYABLE_MAX,
+} from './Chapters.js';
 
 const PAGE_TEXTS = {
   page1: 'A folded page, in a careful hand: “…they stopped asking why…”',
@@ -33,6 +37,14 @@ function zoneAt(x) {
   if (x < 45.5) return 2;
   if (x < 80) return 3;
   return 4;
+}
+
+function zoneInfoForChapter(n) {
+  if (n <= 4) return CHAPTER_ZONE[n] || { audio: 'street', rain: 1 };
+  return { audio: genAudioZone(n), rain: genRain(n) };
+}
+function zoneInfoFor(x) {
+  return zoneInfoForChapter(chapterAtX(x));
 }
 
 export class Game {
@@ -76,6 +88,11 @@ export class Game {
       new PassiveHuman(22, 34, -2.6),
       new PassiveHuman(32, 44, -2.5),
     ];
+    // Generated-chapter enemies (05..70) guarding each chapter exit
+    for (const gc of this.level.refs.generated?.chapters || []) {
+      for (const pr of gc.patrols) this.patrols.push(new PatrolRobot(pr.x1, pr.x2, pr.z, pr.startX));
+      for (const dg of gc.dogs) this.dogs.push(new RobotDog(dg.x1, dg.x2, dg.z));
+    }
     for (const e of [...this.patrols, ...this.dogs, ...this.humans]) this.renderer.scene.add(e.group);
 
     // UI ------------------------------------------------------------------
@@ -180,6 +197,21 @@ export class Game {
       R.platform.collider.x1 = R.platform.cx - 0.9;
       R.platform.collider.x2 = R.platform.cx + 0.9;
       R.platformLeverTilt = east ? 0.55 : -0.55;
+    }
+    // Generated chapters 05..70: switch/door states
+    if (f.genSwitches) {
+      for (const sw of R.genSwitches || []) {
+        if (f.genSwitches[sw.id]) {
+          sw.on = true;
+          if (sw.lampMat) { sw.lampMat.emissive.set(0x2aff66); sw.lampMat.color.set(0x0a2a16); }
+        }
+      }
+      for (const d of R.genDoors || []) {
+        if (d.switchIds.every((id) => f.genSwitches[id])) {
+          d.target = 1;
+          if (setup) d.amount = 1;
+        }
+      }
     }
     for (const [id, mesh] of Object.entries(R.pages || {})) {
       mesh.visible = !this.save.state.pages.includes(id);
@@ -328,6 +360,14 @@ export class Game {
         run: () => this.usePlatformLever('west'),
       },
     ];
+    // Generated-chapter switches (05..70): throw every switch to open its door
+    for (const sw of this.level.refs.genSwitches || []) {
+      this.interactables.push({
+        id: sw.id, anchor: sw.anchor, near: near(sw.anchor, 1.4),
+        label: () => (sw.on ? null : 'Switch'),
+        run: () => this.turnGenSwitch(sw),
+      });
+    }
   }
 
   // ------------------------------------------------------------------
@@ -363,7 +403,7 @@ export class Game {
 
   async startChapter(n) {
     this.audio.init();
-    const cpId = CHAPTER_START[n] || 'house-start';
+    const cpId = CHAPTER_START[n] || `ch${n}-start`;
     this.flags = { ...this.save.state.flags };
     // Chapters 2/3 starts are beyond earlier puzzles; make sure the world
     // state at least matches having passed them (back door open for ch2+).
@@ -390,7 +430,7 @@ export class Game {
     this.ui.setDanger(0);
     this.ui.setPrompt(null);
     this.input.clearQueues();
-    this.audio.setZone(CHAPTER_ZONE[zoneAt(cp.x)]?.audio || 'street');
+    this.audio.setZone(zoneInfoFor(cp.x).audio);
     if (showCard) this.showChapterCard(chapter);
     this.save.write({ chapter, checkpoint: checkpointId, pos: { x: cp.x, y: cp.y }, facing: cp.facing });
   }
@@ -487,8 +527,7 @@ export class Game {
     this.reachCheckpoint(checkpointId, n);
     this.camera.startReveal();
     this.showChapterCard(n);
-    const zone = CHAPTER_ZONE[n];
-    if (zone) this.audio.setZone(zone.audio);
+    this.audio.setZone(zoneInfoForChapter(n).audio);
     if (n === 2) this.ui.setHint('Stay low behind the cars. The patrols carry the light — let it pass overhead.', 5200);
     if (n === 3) this.ui.setHint('Dogs hunt by sound and smell. Crouch. Still. Let them pass.', 5200);
     if (n === 4) this.ui.setHint('Below the rain, the halls smell of iron and oil. The city writes its instructions on the walls here.', 5600);
@@ -553,10 +592,29 @@ export class Game {
     this.audio.clunk();
   }
 
+  // Generated-chapter switch: flipping all of a door's switches opens it
+  turnGenSwitch(sw) {
+    if (sw.on) return;
+    sw.on = true;
+    this.flags.genSwitches = this.flags.genSwitches || {};
+    this.flags.genSwitches[sw.id] = true;
+    if (sw.lampMat) { sw.lampMat.emissive.set(0x2aff66); sw.lampMat.color.set(0x0a2a16); }
+    this.audio.clunk();
+    this.persistFlags();
+    const door = (this.level.refs.genDoors || []).find((d) => d.id === sw.doorId);
+    if (door && door.switchIds.every((id) => this.flags.genSwitches[id])) {
+      door.target = 1;
+      this.audio.gate();
+      this.ui.setHint('Somewhere ahead, a door grinds open.', 3600);
+    } else {
+      this.ui.setHint('The switch holds. A light answers somewhere down the hall.', 3200);
+    }
+  }
+
   endSlice() {
     this.flags.sliceEnded = true;
     this.persistFlags();
-    this.save.write({ checkpoint: 'dock-arrival', chapter: 4, pos: { x: this.player.x, y: this.player.y } });
+    this.save.write({ checkpoint: 'deep-end', chapter: PLAYABLE_MAX, pos: { x: this.player.x, y: this.player.y } });
     this.state = 'ended';
     this.ui.setTouchVisible(false);
     this.ui.setPrompt(null);
@@ -567,7 +625,7 @@ export class Game {
   updateTriggers(dt) {
     const x = this.player.x;
     const zone = zoneAt(x);
-    const zoneInfo = CHAPTER_ZONE[zone];
+    const zoneInfo = zoneInfoFor(x);
     if (zoneInfo) {
       this.audio.setZone(zoneInfo.audio);
       this.level.refs.rain.setFocus(this.camera.focus.x, (zoneInfo.rain ?? 1) * (this.state === 'menu' ? 0.7 : 1));
@@ -592,6 +650,14 @@ export class Game {
     // Flooded pit: falling in returns Vanessa to the last dry checkpoint
     if (x > 123.5 && x < 132.5 && this.player.y < -3.45) this.respawn(true);
 
+    // Generated chapters 05..70: enter on crossing the boundary, and a
+    // fall into a ladder gap returns Vanessa to the chapter-start checkpoint
+    if (x >= GEN_ORIGIN_X) {
+      const gn = chapterAtX(x);
+      if (gn >= 5 && st.chapter < gn && x > genStartX(gn) + 3) this.enterChapter(gn, `ch${gn}-start`);
+      if (gn >= 5 && x > genStartX(gn) + 6 && this.player.y < genBaseY(gn) - 1.5) this.respawn(true);
+    }
+
     // Chapter 01 window cinematic (once)
     if (!this.flags.windowSeen && x > -32.2 && x < -28.6 && this.player.y < 0.6) {
       this.flags.windowSeen = true;
@@ -604,7 +670,7 @@ export class Game {
     }
 
     // End of the playable slice (Chapter 04 dock arrival)
-    if (!this.flags.sliceEnded && x > 152.5) this.endSlice();
+    if (!this.flags.sliceEnded && x > genEndX(PLAYABLE_MAX) - 2.5) this.endSlice();
 
     // Periodic autosave of playtime
     this._saveTimer += dt;
@@ -689,8 +755,8 @@ export class Game {
       };
       let danger = 0;
       if (this.state === 'playing' || this.state === 'menu' || this.state === 'ended' || this.state === 'caught') {
-        for (const p of this.patrols) { p.update(dt, t, enemyCtx); danger = Math.max(danger, p.danger); }
-        for (const d of this.dogs) { d.update(dt, t, enemyCtx); danger = Math.max(danger, d.danger); }
+        for (const p of this.patrols) { if (Math.abs((p.pos ? p.pos.x : p.x) - this.player.x) > 80) continue; p.update(dt, t, enemyCtx); danger = Math.max(danger, p.danger); }
+        for (const d of this.dogs) { if (Math.abs((d.pos ? d.pos.x : d.x) - this.player.x) > 80) continue; d.update(dt, t, enemyCtx); danger = Math.max(danger, d.danger); }
         for (const h of this.humans) h.update(dt, t, this.level.groundYAt);
       }
       if (this.state === 'playing') {

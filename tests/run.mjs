@@ -2,7 +2,11 @@
 // Covers the pure game logic: chapter catalogue, save system, stealth math,
 // input polling and audio-engine guards. The 3D layer is verified by
 // serving the game (see README) — no browser is available in CI sandboxes.
-import { CHAPTERS, CHECKPOINTS, chapterByNumber, playableChapters } from '../src/game/Chapters.js';
+import {
+  CHAPTERS, CHECKPOINTS, chapterByNumber, playableChapters,
+  PLAYABLE_MAX, GEN_ORIGIN_X, genBaseY, genLen, genStartX, genEndX,
+  genDoors, genSwitchesPerDoor, genHasGap, chapterAtX,
+} from '../src/game/Chapters.js';
 import { SaveSystem, defaultSaveState } from '../src/core/SaveSystem.js';
 import { segmentHitsRect, hasLineOfSight, detectionRate, effectiveRange, inFacingCone } from '../src/game/Stealth.js';
 import { Input } from '../src/core/Input.js';
@@ -21,7 +25,7 @@ eq('catalogue has exactly 100 chapters (30 + 45 + 25)', CHAPTERS.length, 100);
 check('chapter numbers are 1..100 contiguous', CHAPTERS.every((c, i) => c.n === i + 1));
 check('chapter titles are non-empty', CHAPTERS.every((c) => c.title && c.title.length > 2));
 check('chapter locations are present', CHAPTERS.every((c) => c.loc && c.loc.length > 2));
-eq('playable slice is chapters 1-4', playableChapters().map((c) => c.n).join(','), '1,2,3,4');
+eq('playable slice is chapters 1-70', playableChapters().map((c) => c.n).join(','), Array.from({ length: 70 }, (_, i) => i + 1).join(','));
 eq('chapter 15 keeps the banner title', chapterByNumber(15).title, 'The Ocean of Information');
 eq('chapter 31 opens Part II', chapterByNumber(31).title, 'The Heavy Arm');
 eq('chapter 75 closes Part II', chapterByNumber(75).title, 'The Last Door');
@@ -154,11 +158,35 @@ check('point-blank target is in cone', inFacingCone(0, 1, 1, -0.8, 1, 9));
   const ch4 = chapterByNumber(4);
   eq('chapter 4 title', ch4.title, 'Below the City');
   eq('chapter 4 playable', ch4.status, 'playable');
-  eq('four playable chapters', playableChapters().length, 4);
+  eq('seventy playable chapters', playableChapters().length, 70);
   for (const id of ['tunnel-entry', 'pressure-room', 'pressure-door', 'platform-west', 'platform-east', 'dock-arrival']) {
     const cp = CHECKPOINTS[id];
     check(`checkpoint ${id} exists (ch4, underground)`, !!cp && cp.chapter === 4 && cp.y === -2.2);
   }
+}
+
+// --- Generated chapters 05..70: specs, layout, checkpoints -----------------
+{
+  eq('PLAYABLE_MAX is 70', PLAYABLE_MAX, 70);
+  eq('chapter 70 playable', chapterByNumber(70).status, 'playable');
+  eq('chapter 71 still planned', chapterByNumber(71).status, 'planned');
+  eq('chapter 100 still planned', chapterByNumber(100).status, 'planned');
+  eq('genesis x before ch5 = 156', genStartX(5), GEN_ORIGIN_X);
+  check('world extends past x=3400', genEndX(70) > 3400, `end=${genEndX(70)}`);
+  let mono = true;
+  for (let n = 5; n < 70; n++) if (genStartX(n + 1) !== genEndX(n)) mono = false;
+  check('generated chapters are contiguous (no holes/overlaps)', mono);
+  eq('baseY blocks: sub=-2.2 surface=0', [genBaseY(5), genBaseY(8), genBaseY(15), genBaseY(31), genBaseY(70)].join(','), '-2.2,0,-2.2,-2.2,0');
+  eq('chapterAtX samples', [chapterAtX(-20), chapterAtX(0), chapterAtX(50), chapterAtX(100), chapterAtX(200), chapterAtX(99999)].join(','), '1,2,3,4,5,70');
+  check('ch5 checkpoint on tunnel floor', CHECKPOINTS['ch5-start']?.chapter === 5 && CHECKPOINTS['ch5-start']?.y === -2.2);
+  check('ch70 checkpoint exists', CHECKPOINTS['ch70-start']?.chapter === 70);
+  check('deep-end checkpoint exists', CHECKPOINTS['deep-end']?.chapter === 70);
+  let genCp = 0;
+  for (let n = 5; n <= 70; n++) if (CHECKPOINTS[`ch${n}-start`]) genCp++;
+  eq('all 66 generated chapter checkpoints exist', genCp, 66);
+  check('door chapters follow spec (every 3rd has none)', genDoors(5) === 1 && genDoors(6) === 0 && genDoors(7) === 1);
+  check('switch counts 2-3 per door', genSwitchesPerDoor(5) === 2 && genSwitchesPerDoor(8) === 3);
+  check('gap chapters exist', genHasGap(8) === true && genHasGap(5) === false);
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);

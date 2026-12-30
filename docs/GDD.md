@@ -30,7 +30,7 @@ The original concept mentioned both 30 chapters and a possible 40–100 chapter 
 
 ## 4. Chapter catalogue (Part I)
 
-Chapters 01–04 are **playable in this build**; 05–30 are designed and queued.
+Chapters 01–70 are **playable in this build** (01–04 handcrafted; 05–70 assembled from per-chapter specs on the same engine); 71–100 are designed and queued.
 
 | # | Title | Location | Status |
 |---|---|---|---|
@@ -74,7 +74,7 @@ The design document asks for 10 questions before architecture is frozen. The cre
 | 1 | Graphics technology | **Three.js / WebGL**, ES modules, no build step. Blood evaluated separately (docs/BLOOD_SKILL.md). |
 | 2 | Visual quality | Cinematic PBR lighting, ACES tonemapping, soft shadows, fog, fake-bloom sprites. Auto quality scaling targets stable frame pacing on integrated GPUs; High tier on discrete GPUs. |
 | 3 | World scale / freedom | Continuous side-scrolling world (2.5D), depth-layered, not open-world. Zones flow into each other; backtracking is allowed. |
-| 4 | Number of chapters | **100 chapters total**: Part I 1–30 (playable slice 1–4), Part II 31–75, Part III 76–100 — all catalogued in-game; production proceeds chapter by chapter. |
+| 4 | Number of chapters | **100 chapters total**: Part I 1–30 (playable slice 1–70), Part II 31–75, Part III 76–100 — all catalogued in-game; production proceeds chapter by chapter. |
 | 5 | Mechanics | Walk, run, jump, crouch, climb (ladders), interact, hide/stealth. Swimming arrives with Ch 16 (controller already state-based). No combat controls — ever. |
 | 6 | Puzzle complexity | One difficulty. Puzzles are observation → logic → action (key in drawer; drain-then-breaker). Visual feedback, no guessing, no timers except enemy patience. |
 | 7 | Audio | Fully procedural Web Audio: rain, wind, thunder, footsteps, servos, sparks; sparse pad music per zone; danger pulse. Silence is a storytelling tool. |
@@ -82,7 +82,7 @@ The design document asks for 10 questions before architecture is frozen. The cre
 | 9 | Deployment | Static files; GitHub Pages workflow included; relative paths only. |
 | 10 | Artistic/narrative preferences | As specified: INSIDE-philosophy silhouettes (original compositions), restrained palette, environmental English fragments, no dialogue, quiet ending reserved for Part III. |
 
-## 6. Gameplay rules (Chapters 01–03)
+## 6. Gameplay rules (Chapters 01–70)
 
 - **Patrol robots** sweep with a searchlight. Detection fills faster when you are close, standing, or running; crouching behind cars/dumpsters breaks line of sight. Eye colour tells you what they know: blue → amber → red. Caught = wake at checkpoint.
 - **Robot dogs** hunt by sight *and* sound/smell. Running near them is loud. Crouch still behind cover and they lose the scent. The breaker's crack of noise is a weapon of distraction, not violence.

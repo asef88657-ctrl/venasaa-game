@@ -12,6 +12,10 @@ import {
   asphaltTexture, concreteTexture, brickTexture, plasterTexture, woodTexture,
   rustTexture, facadeTexture, signTexture, glowTexture, rainStreakTexture, seededRng,
 } from '../render/Textures.js';
+import {
+  GEN_FIRST, PLAYABLE_MAX, genBaseY, genLen, genStartX, genEndX,
+  genDoors, genSwitchesPerDoor, genPatrols, genDogs, genHasGap, chapterByNumber,
+} from '../game/Chapters.js';
 
 export function buildLevel(scene) {
   const colliders = [];
@@ -877,12 +881,15 @@ export function buildLevel(scene) {
       box(tunnel, 0.12, 1.2, 0.12, 142.8, TY, -2.5, M.darkMetal, {});
       box(tunnel, 0.12, 1.2, 0.12, 147.2, TY, -2.5, M.darkMetal, {});
     }
-    // Dock end wall + door face
-    box(tunnel, 0.4, 5.4, 9.5, 154, TY, -1.2, M.concreteDark, { collide: true, occlude: true });
+    // Dock doorway frame east into the generated chapters (visual only —
+    // the lane flows through into Chapter 05)
+    box(tunnel, 0.45, 3.4, 0.5, 154, TY, -2.6, M.concreteDark, { occlude: true });
+    box(tunnel, 0.45, 3.4, 0.5, 154, TY, 2.2, M.concreteDark, { occlude: true });
+    box(tunnel, 0.45, 0.6, 5.3, 154, TY + 3.0, -0.2, M.concreteDark, {});
     const dockSignTex = signTexture(['DOCK 1'], { w: 512, h: 256, bg: '#14181e', fg: '#c8b98a', font: 120, seed: 61 });
-    const dockSign = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 2.1),
+    const dockSign = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 1.1),
       new THREE.MeshStandardMaterial({ map: dockSignTex, roughness: 0.7, emissive: 0xffffff, emissiveMap: dockSignTex, emissiveIntensity: 0.18 }));
-    dockSign.position.set(153.75, TY + 1.9, -1.6); dockSign.rotation.y = -Math.PI / 2;
+    dockSign.position.set(153.76, TY + 2.1, -2.6); dockSign.rotation.y = -Math.PI / 2;
     tunnel.add(dockSign);
     // Chamber drips
     for (const dx2 of [143.5, 149]) {
@@ -894,6 +901,167 @@ export function buildLevel(scene) {
         drip.visible = ph < 0.92;
       });
     }
+  }
+
+  // =====================================================================
+  // GENERATED CHAPTERS 05..70 — assembled from Chapters.js specs on the
+  // same engine. Per chapter: level-connector steps, floors (optional
+  // ladder gap), cover, emissive lamp fixtures, a location sign, a
+  // switch-door puzzle, and patrol/dog zones guarding the exit stretch.
+  // refs.generated.chapters[i] = {n,startX,endX,baseY,patrols,dogs};
+  // refs.genSwitches / refs.genDoors drive Game interactables.
+  // =====================================================================
+  refs.genDoors = [];
+  refs.genSwitches = [];
+  refs.generated = { chapters: [] };
+  {
+    animated.push((dt) => {
+      for (const D of refs.genDoors) {
+        D.amount += (D.target - D.amount) * Math.min(1, dt * 0.8);
+        D.mesh.position.y = D.closedY + D.amount * 2.75;
+        const open = D.amount > 0.65;
+        D.collider.y1 = open ? 99 : D.baseY;
+        D.collider.y2 = open ? 100 : D.baseY + 2.9;
+      }
+    });
+    for (let n = GEN_FIRST; n <= PLAYABLE_MAX; n++) {
+      const Sx = genStartX(n), L = genLen(n), Ex = Sx + L, baseY = genBaseY(n);
+      const prevY = n === GEN_FIRST ? -2.2 : genBaseY(n - 1);
+      const underground = baseY < 0;
+      const crng = seededRng(n * 7919);
+      const g = new THREE.Group(); group.add(g);
+      const chap = { n, startX: Sx, endX: Ex, baseY, patrols: [], dogs: [] };
+      refs.generated.chapters.push(chap);
+      const lampColor = underground ? (n >= 15 && n <= 23 ? 0x7fb8ff : 0x8fd8c8) : 0xffc98a;
+
+      // Level-connector staircase (solid steps) from the previous chapter
+      const hasSteps = prevY !== baseY;
+      if (hasSteps) {
+        const steps = 5, rise = (baseY - prevY) / steps;
+        const solidBottom = Math.min(prevY, baseY) - 0.45;
+        for (let i = 0; i < steps; i++) {
+          const top = prevY + rise * (i + 1);
+          box(g, 0.66, top - solidBottom, 5.2, Sx + 0.33 + i * 0.62, solidBottom, -0.1, M.concreteDark, { collide: true });
+        }
+      }
+      // Entry strip for Ch05: bridges the Ch04 dock floor (ends x=154)
+      if (n === GEN_FIRST) {
+        box(g, 7, 0.35, 6.4, Sx - 0.5, baseY - 0.35, -0.1, M.concrete, { collide: true });
+      }
+      // Floors with an optional ladder gap in the first third
+      const floorX0 = Sx + (hasSteps ? 3 : 0);
+      const gap = genHasGap(n);
+      const gapX = Sx + L * 0.3, gapW = 1.9;
+      const floorSeg = (a, b) => {
+        if (b - a < 0.4) return;
+        box(g, b - a, 0.35, 6.4, (a + b) / 2, baseY - 0.35, -0.1, M.concrete, { collide: true });
+      };
+      if (gap) {
+        floorSeg(floorX0, gapX);
+        floorSeg(gapX + gapW, Ex);
+        box(g, gapW + 0.6, 0.35, 6.4, gapX + gapW / 2, baseY - 2.45, -0.1, M.concreteDark, { collide: true });
+        const pitWater = new THREE.Mesh(new THREE.PlaneGeometry(gapW + 0.2, 3.2), M.puddle);
+        pitWater.rotation.x = -Math.PI / 2; pitWater.position.set(gapX + gapW / 2, baseY - 2.08, -0.9); g.add(pitWater);
+        for (const lx of [gapX + 0.18, gapX + gapW - 0.18]) {
+          ladders.push({ x: lx, y1: baseY - 2.1, y2: baseY });
+          for (const off of [-0.22, 0.22]) {
+            const rail = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 2.3, 8), M.rust);
+            rail.position.set(lx + off, baseY - 1.05, 0.5); g.add(rail);
+          }
+          for (let ry = baseY - 1.95; ry < baseY - 0.05; ry += 0.3) {
+            const rung = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.44, 8), M.rust);
+            rung.rotation.z = Math.PI / 2; rung.position.set(lx, ry, 0.5); g.add(rung);
+          }
+        }
+      } else {
+        floorSeg(floorX0, Ex);
+      }
+      // Back wall, pilasters, ceiling (underground) / facades (surface)
+      box(g, L + 1, underground ? 4.6 : 6.4, 0.4, Sx + L / 2, baseY, -3.3, underground ? M.brickDark : M.brick, { occlude: true });
+      for (let px = Sx + 4; px < Ex; px += 8) box(g, 0.55, underground ? 3.7 : 5.2, 0.3, px, baseY, -3.05, M.concreteDark, {});
+      if (underground) {
+        box(g, L + 1, 0.35, 6.8, Sx + L / 2, baseY + 3.3, -0.1, M.concreteDark, {});
+        for (let px = Sx + 4; px < Ex; px += 8) box(g, 0.3, 0.35, 6.6, px, baseY + 2.95, -0.1, M.darkMetal, {});
+      } else {
+        for (let i = 0; i < 3; i++) {
+          box(g, 5 + crng() * 3, 6 + crng() * 4, 3.5, Sx + 4 + i * (L / 3) + crng() * 3, baseY, -6.6, M.concreteDark, { occlude: true });
+        }
+      }
+      // Lamp fixtures (emissive only: no per-chapter point lights)
+      const lampMat = new THREE.MeshStandardMaterial({ color: 0x14181c, emissive: lampColor, emissiveIntensity: 1.8, roughness: 0.6 });
+      for (let lx = Sx + 6; lx < Ex - 2; lx += 9) {
+        box(g, 0.7, 0.1, 0.22, lx, baseY + (underground ? 3.15 : 3.4), -1.6, lampMat, {});
+      }
+      // Environmental sign: this chapter's location, painted on the wall
+      const locText = ((chapterByNumber(n) || {}).loc || '').split(/[/&—]/)[0].trim().toUpperCase().slice(0, 22);
+      if (locText) {
+        wallSign([locText], Math.min(6.4, 1.4 + locText.length * 0.34), 1.05,
+          Sx + 8, baseY + (underground ? 2.1 : 2.5), -3.07,
+          { bg: '#11161d', fg: '#aebfd2', font: locText.length > 14 ? 60 : 84, seed: n * 3 + 1 }, g);
+      }
+      // Cover crates (step-uppable singles, jumpable doubles) + barrels
+      for (const fr of [0.2, 0.42, 0.6, 0.84]) {
+        if (crng() < 0.3) continue;
+        const cxp = Sx + L * fr;
+        if (gap && cxp > gapX - 1 && cxp < gapX + gapW + 1) continue;
+        const stack = crng() < 0.3 ? 2 : 1;
+        for (let s = 0; s < stack; s++) {
+          box(g, 0.62, 0.55, 0.62, cxp, baseY + s * 0.55, 0.35, s ? M.woodDark : M.wood, { collide: true, occlude: true });
+        }
+      }
+      for (let i = 0; i < 2; i++) {
+        if (crng() < 0.4) continue;
+        const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.9, 12), M.rust);
+        barrel.position.set(Sx + 5 + crng() * (L - 10), baseY + 0.45, -1.7);
+        barrel.castShadow = true; g.add(barrel);
+      }
+      // Switch-door puzzle (all switches on -> door grinds open)
+      for (let di = 0; di < genDoors(n); di++) {
+        const doorX = Sx + L * 0.68;
+        const doorId = `door${n}`;
+        box(g, 0.5, 3.4, 0.5, doorX, baseY, -2.35, M.concreteDark, { occlude: true });
+        box(g, 0.5, 3.4, 0.5, doorX, baseY, 2.15, M.concreteDark, { occlude: true });
+        box(g, 0.45, 0.55, 5.2, doorX, baseY + 2.9, -0.1, M.concreteDark, {});
+        const slab = new THREE.Mesh(new THREE.BoxGeometry(0.22, 2.9, 3.9), M.rust);
+        slab.position.set(doorX, baseY + 1.45, -0.1); slab.castShadow = true; slab.receiveShadow = true; g.add(slab);
+        for (let i = 0; i < 4; i++) {
+          const rib = new THREE.Mesh(new THREE.BoxGeometry(0.06, 2.8, 0.12), M.darkMetal);
+          rib.position.set(-0.15, 0, -1.4 + i * 0.95); slab.add(rib);
+        }
+        const collider = { x1: doorX - 0.2, x2: doorX + 0.2, y1: baseY, y2: baseY + 2.9 };
+        colliders.push(collider);
+        const switchIds = [];
+        const swCount = genSwitchesPerDoor(n);
+        for (let k = 0; k < swCount; k++) {
+          const swX = Sx + L * (0.3 + k * 0.14);
+          const swId = `sw${n}_${k}`;
+          switchIds.push(swId);
+          box(g, 0.42, 0.9, 0.42, swX, baseY, 0.85, M.darkMetal, {});
+          const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.45, 8), M.rust);
+          arm.position.set(swX, baseY + 1.05, 0.85); arm.rotation.x = 0.5; g.add(arm);
+          const swLampMat = new THREE.MeshStandardMaterial({ color: 0x220a08, emissive: 0xff3b2a, emissiveIntensity: 1.8 });
+          const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.07, 10, 8), swLampMat);
+          bulb.position.set(swX, baseY + 1.32, 0.85); g.add(bulb);
+          refs.genSwitches.push({ id: swId, doorId, x: swX, anchor: { x: swX, y: baseY + 0.95 }, lampMat: swLampMat, on: false });
+        }
+        refs.genDoors.push({ id: doorId, mesh: slab, collider, amount: 0, target: 0, baseY, closedY: baseY + 1.45, switchIds });
+        chap.door = doorId;
+      }
+      // Enemy zones guarding the exit stretch (flat floor, post-door)
+      const pCount = genPatrols(n);
+      for (let i = 0; i < pCount; i++) {
+        const segW = (L * 0.24) / pCount;
+        const x1 = Sx + L * 0.76 + i * segW + 0.5;
+        const x2 = Math.min(Ex - 2.5, x1 + segW - 0.5);
+        if (x2 - x1 > 2) chap.patrols.push({ x1, x2, z: -1.25, startX: (x1 + x2) / 2 });
+      }
+      if (genDogs(n)) chap.dogs.push({ x1: Sx + L * 0.8, x2: Ex - 3, z: 0.55 });
+    }
+    // Slice end wall + sign at the last generated chapter
+    const endX = genEndX(PLAYABLE_MAX), endY = genBaseY(PLAYABLE_MAX);
+    box(group, 0.4, 5.4, 9.5, endX, endY, -1.2, M.concreteDark, { collide: true, occlude: true });
+    wallSign(['DEEP STATION'], 4.6, 1.2, endX - 4, endY + 2.4, -3.07,
+      { bg: '#14181e', fg: '#c8b98a', font: 92, seed: 71 }, group);
   }
 
   // Foreground framing silhouettes at zone seams (depth, composed wide)
