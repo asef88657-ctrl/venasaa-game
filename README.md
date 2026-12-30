@@ -18,7 +18,7 @@ This build is a complete, playable vertical slice of Part I:
 | 02 | **The Rain** | Wet streets, flooded puddles, passive humans under robot supervision, and two searchlight patrols. Crouch behind cars and let the light pass overhead. |
 | 03 | **The Hunters** | Robotic dogs hunt by sight, sound and smell in the alley. Drain the water around the breaker box, then throw the breaker — the noise pulls every hunter away from the maintenance gate. |
 
-All 30 Part I chapters are catalogued in the game (Chapter select) and in [docs/GDD.md](docs/GDD.md); chapters 04–30 are in production on the same engine. The architecture is data-driven, so the story can expand beyond 30 chapters without an engine rewrite.
+The full game is **100 chapters** — Part I (1–30), Part II (31–75), Part III (76–100) — all catalogued in the game (Chapter select) and in [docs/GDD.md](docs/GDD.md); chapters 04–100 are in production on the same engine, chapter by chapter.
 
 ## Controls
 
@@ -47,6 +47,29 @@ npm start            # zero-dependency dev server on port 4173
 Or deploy the folder to any static host (GitHub Pages workflow included in `.github/workflows/pages.yml` — enable Pages with source "GitHub Actions" in repo settings). All paths are relative, so it works under a sub-path.
 
 Requirements: a current browser with WebGL2 (Chrome, Edge, Firefox, Safari). Headphones recommended.
+
+## Send it to your friends (ارسال برای دوستان)
+
+Three easy ways, easiest first:
+
+1. **A link (best):** open the GitHub Pages URL for this repo —
+   `https://asef88657-ctrl.github.io/venasaa-game/` — and send that link in
+   any chat. Friends just open it in their browser and play. Nothing to
+   install. (One-time setup by the repo owner: Settings → Pages → Source:
+   "GitHub Actions". The included workflow then deploys on every push to
+   `main`.)
+2. **One file:** send `share/VANESSA.html` (~600 KB) through Telegram,
+   WhatsApp, e-mail, USB… Your friend downloads it and **double-clicks**
+   it — the whole game (Three.js, art, sound) is inside that single file
+   and opens in Chrome/Edge/Firefox/Safari. No server, no Node, no unzip.
+   Rebuild it any time with `npm run build:share`.
+3. **The project folder:** zip the repo (without `.git/`) and run
+   `npm start` inside it, or any static server (`python3 -m http.server`),
+   then open the printed local address. Share the machine's LAN address
+   (`http://192.168.x.x:4173`) on the same network if needed.
+
+Note: progress (saves) lives in each player's own browser — a friend who
+plays from the single file keeps their save on their machine, not yours.
 
 ## Tests
 

@@ -1,16 +1,19 @@
 // Chapter catalogue for VANESSA.
 //
 // The creator's original concept mentioned both 30 chapters and a possible
-// 40–100 chapter expansion. Architecture decision (recorded in docs/GDD.md):
-// Part I is authored as exactly 30 chapters. This data-driven catalogue, the
-// checkpoint/save system and the level builder are content, not code — so the
-// story can expand beyond 30 (toward 40–100) by appending chapters here,
-// without any engine rewrite. Parts II and III get their own catalogues.
+// 40–100 chapter expansion. The full design now resolves this exactly:
+// 100 chapters — Part I (1–30), Part II (31–75), Part III (76–100).
+// This data-driven catalogue, the checkpoint/save system and the level
+// builder are content, not code, so chapters are appended here without any
+// engine rewrite. (Originals: docs/design/PART-ONE-ORIGINAL.txt and
+// docs/design/PART-TWO-ORIGINAL.txt.)
 //
 // status: 'playable' = fully implemented in this build (vertical slice),
 //         'planned'  = authored design, production in progress.
 
 const P = (n, title, loc) => ({ n, title, loc, status: 'planned' });
+const P2 = (n, title, loc) => ({ n, title, loc, part: 'II', status: 'planned' });
+const P3 = (n, title, loc) => ({ n, title, loc, part: 'III', status: 'planned' });
 
 export const CHAPTERS = [
   // PART I — THE ESCAPE (Chapters 1–13 in the macro outline;
@@ -46,9 +49,79 @@ export const CHAPTERS = [
   P(29, 'The Giant', 'Industrial outskirts'),
   P(30, 'The First Component', 'Abandoned industrial storage facility'),
 
-  // PART II — THE LOST WORLD and PART III — THE LAST LIGHT are registered
-  // in docs/CHAPTER_PLAN.md and plug into this same catalogue structure.
-  // (Expand `part` field + entries when production reaches them.)
+  // PART II — THE LOST WORLD (Chapters 31–75): restoring the Giant, the road to IA NEPO, the truth, the descent.
+  P2(31, 'The Heavy Arm', 'Abandoned industrial storage facility'),
+  P2(32, 'Reconnection', 'Industrial outskirts'),
+  P2(33, 'The Dead Battery', 'Abandoned energy station'),
+  P2(34, 'Power', 'Energy station'),
+  P2(35, 'The Armor', 'Abandoned military-industrial warehouse'),
+  P2(36, 'The Protection', 'Industrial repair facility'),
+  P2(37, 'The First Step', 'Industrial outskirts'),
+  P2(38, 'Two Survivors', 'Abandoned industrial road'),
+  P2(39, 'The Outskirts', 'Abandoned urban-industrial district'),
+  P2(40, 'The Blocked Road', 'Collapsed transportation route'),
+  P2(41, 'The Old Transit System', 'Abandoned underground transportation network'),
+  P2(42, 'The Passengers', 'Abandoned underground station'),
+  P2(43, 'The Pursuit', 'Underground railway tunnels'),
+  P2(44, 'The Industrial Horizon', 'Elevated industrial highway'),
+  P2(45, 'The Gate', 'Outer security perimeter of IA NEPO'),
+  P2(46, 'The Factory District', 'Industrial district outside IA NEPO'),
+  P2(47, 'The Conveyor', 'Industrial transportation facility'),
+  P2(48, 'The Assembly Line', 'Robot manufacturing facility'),
+  P2(49, 'The Watchtower', 'Industrial surveillance tower'),
+  P2(50, 'The Maintenance Level', 'Underground factory infrastructure'),
+  P2(51, 'The Forgotten Workers', 'Abandoned human production facility'),
+  P2(52, 'The Security Floor', 'Restricted industrial security sector'),
+  P2(53, 'The Inner Complex', 'Main industrial complex'),
+  P2(54, 'The Archive', 'IA NEPO information archive'),
+  P2(55, 'The Experiment', 'Research laboratory'),
+  P2(56, 'The Control Room', 'Central surveillance facility'),
+  P2(57, 'The System Knows', 'Restricted research corridors'),
+  P2(58, 'The Central Machine', 'Main industrial processing chamber'),
+  P2(59, 'The Power Network', 'Industrial energy distribution system'),
+  P2(60, 'The Decision', 'Central control chamber'),
+  P2(61, 'The Emergency', 'Central facility'),
+  P2(62, 'The Collapsing Floor', 'Industrial lower levels'),
+  P2(63, 'The Machine Graveyard', 'Abandoned robotic storage facility'),
+  P2(64, 'The Old Generation', 'Ancient industrial robotics sector'),
+  P2(65, 'The Long Descent', 'Massive vertical industrial structure'),
+  P2(66, 'The Broken Companion', 'Lower industrial chamber'),
+  P2(67, 'The Final Route', 'Underground transportation system'),
+  P2(68, 'The Lower Gate', 'Deep industrial access chamber'),
+  P2(69, 'The Empty Facility', 'Restricted industrial sector'),
+  P2(70, 'The Last Patrol', 'Restricted security corridor'),
+  P2(71, 'The Industrial Heart', 'Central industrial complex'),
+  P2(72, 'The Last Power Source', 'Main power distribution center'),
+  P2(73, 'The Final Machine', 'Main industrial machine chamber'),
+  P2(74, 'The Breaking Point', 'Central industrial access area'),
+  P2(75, 'The Last Door', 'Main entrance to the deeper IA NEPO facility'),
+
+  // PART III — THE LAST LIGHT (Chapters 76–100): the core of IA NEPO, the collapse, the last journey, the shore.
+  P3(76, 'The Final Facility', 'Deepest section of IA NEPO'),
+  P3(77, 'The Central Nervous System', 'Central infrastructure chamber'),
+  P3(78, 'The Observer', 'Central surveillance chamber'),
+  P3(79, 'The Final Test', 'Security testing facility'),
+  P3(80, 'The Heart Of Ia Nepo', 'Central machine chamber'),
+  P3(81, 'The First Shutdown', 'Central control platform'),
+  P3(82, 'System Failure', 'Central industrial complex'),
+  P3(83, 'The Last Machines', 'Emergency industrial sector'),
+  P3(84, 'The Falling Factory', 'Collapsing factory infrastructure'),
+  P3(85, 'The Last Wall', 'Exterior perimeter wall'),
+  P3(86, 'Break Through', 'Massive exterior wall'),
+  P3(87, 'The Escape', 'Outside IA NEPO'),
+  P3(88, 'The Hillside', 'Large natural hillside'),
+  P3(89, 'The Unstable Ground', 'Steep hillside'),
+  P3(90, 'The Fall', 'Steep slope'),
+  P3(91, 'The Silence After', 'Bottom of the hillside'),
+  P3(92, 'The Distant Sea', 'Natural coastal landscape'),
+  P3(93, 'The Last Walk', 'Final path toward the beach'),
+  P3(94, 'The Last Light', 'Hill overlooking the ocean'),
+  P3(95, 'The Shore', 'Empty beach'),
+  P3(96, 'The Quiet Machine', 'Beach shoreline'),
+  P3(97, 'The Final Companion', 'Beach'),
+  P3(98, 'The Water', 'Ocean shoreline'),
+  P3(99, 'The Last Frame', 'Ocean'),
+  P3(100, 'Vanessa', 'Ocean shoreline'),
 ];
 
 export function chapterByNumber(n) {

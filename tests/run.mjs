@@ -16,13 +16,17 @@ function check(name, cond) {
 function eq(name, a, b) { check(`${name} (got ${JSON.stringify(a)}, want ${JSON.stringify(b)})`, a === b); }
 
 // --- Chapter catalogue -------------------------------------------------
-eq('catalogue has exactly 30 Part I chapters', CHAPTERS.length, 30);
-check('chapter numbers are 1..30 contiguous', CHAPTERS.every((c, i) => c.n === i + 1));
+eq('catalogue has exactly 100 chapters (30 + 45 + 25)', CHAPTERS.length, 100);
+check('chapter numbers are 1..100 contiguous', CHAPTERS.every((c, i) => c.n === i + 1));
 check('chapter titles are non-empty', CHAPTERS.every((c) => c.title && c.title.length > 2));
 check('chapter locations are present', CHAPTERS.every((c) => c.loc && c.loc.length > 2));
 eq('playable slice is chapters 1-3', playableChapters().map((c) => c.n).join(','), '1,2,3');
 eq('chapter 15 keeps the banner title', chapterByNumber(15).title, 'The Ocean of Information');
-eq('unknown chapter → null', chapterByNumber(99), null);
+eq('chapter 31 opens Part II', chapterByNumber(31).title, 'The Heavy Arm');
+eq('chapter 75 closes Part II', chapterByNumber(75).title, 'The Last Door');
+eq('chapter 100 closes the story', chapterByNumber(100).title, 'Vanessa');
+check('Part II/III entries carry their part tag', [31, 75, 76, 100].every((n) => !!chapterByNumber(n).part));
+eq('unknown chapter → null', chapterByNumber(101), null);
 for (const id of ['house-start', 'street-entry', 'street-mid', 'alley-entry', 'gate']) {
   check(`checkpoint ${id} exists`, !!CHECKPOINTS[id]);
 }

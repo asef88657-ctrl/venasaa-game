@@ -1,14 +1,19 @@
 {
   "name": "vanessa",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "VANESSA — a cinematic 2.5D atmospheric adventure. Directed and Created by Asef Elahiyari Tabrizi.",
+  "description": "VANESSA \u2014 a cinematic 2.5D atmospheric adventure. Directed and Created by Asef Elahiyari Tabrizi.",
   "type": "module",
   "scripts": {
     "start": "node server.mjs",
-    "test": "node tests/run.mjs"
+    "test": "node tests/run.mjs",
+    "build:share": "node tools/build-share.mjs"
   },
   "engines": {
     "node": ">=18"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "three": "0.170.0"
   }
 }

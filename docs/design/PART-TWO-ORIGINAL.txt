@@ -1,0 +1,2530 @@
+# VANESSA
+# PART II — THE LOST WORLD
+## COMPLETE LEVEL DESIGN DOCUMENT
+### CHAPTERS 31–75
+
+Creator & Director: Asef Elahiyari Tabrizi
+
+Genre: Cinematic 2.5D Atmospheric Adventure
+
+Primary Artistic Reference: INSIDE by Playdead
+
+Levels in this part: 45
+
+Global Game Architecture:
+- 2.5D gameplay.
+- Three-dimensional environments.
+- Cinematic side-scrolling camera.
+- Environmental storytelling.
+- No spoken dialogue.
+- One unified difficulty level.
+- Shared codebase with Part I.
+
+---
+
+# GLOBAL RULES
+
+All chapters must preserve:
+
+1. Vanessa's established character design.
+2. The large robot's established visual identity.
+3. The same movement physics.
+4. The same camera language.
+5. The same lighting philosophy.
+6. Consistent environmental materials.
+7. Natural character animations.
+8. Meaningful environmental puzzles.
+9. Continuous narrative progression.
+10. Seamless chapter transitions where appropriate.
+
+Do not redesign existing gameplay systems unnecessarily.
+
+Do not change existing controls or camera behavior without explicit authorization.
+
+Each chapter must contain real playable gameplay, not just cinematic scenes.
+
+---
+
+# ARC 1 — RESTORING THE GIANT
+## CHAPTERS 31–38
+
+### CHAPTER 31 — THE HEAVY ARM
+
+Location: Abandoned industrial storage facility.
+
+Story:
+
+Vanessa has recovered the auxiliary mechanical arm.
+
+She must transport it back to the large exhausted robot.
+
+The arm is extremely heavy.
+
+Vanessa cannot simply carry it normally.
+
+Gameplay:
+
+- Push the arm along the ground.
+- Use small transport platforms.
+- Activate mechanical lifting systems.
+- Avoid damaged industrial machinery.
+- Navigate narrow passages.
+
+Puzzle:
+
+Vanessa discovers an old transportation system.
+
+She must restore its power and use it to move the arm.
+
+Cinematic moment:
+
+The camera reveals Vanessa struggling to move the enormous component.
+
+Ending:
+
+She successfully transports the arm to the robot.
+
+---
+
+### CHAPTER 32 — RECONNECTION
+
+Location: Industrial outskirts.
+
+Story:
+
+Vanessa attempts to attach the mechanical arm to the large robot.
+
+The robot is still unable to move properly.
+
+Gameplay:
+
+- Positioning the arm.
+- Activating mechanical locks.
+- Connecting power cables.
+- Solving a sequence-based mechanical puzzle.
+
+Puzzle:
+
+Several connectors must be activated in the correct order.
+
+Cinematic moment:
+
+The robot's new arm slowly moves for the first time.
+
+Its mechanical fingers open and close.
+
+Ending:
+
+The robot regains limited movement.
+
+---
+
+### CHAPTER 33 — THE DEAD BATTERY
+
+Location: Abandoned energy station.
+
+Story:
+
+The robot's battery is almost completely depleted.
+
+Vanessa must find a replacement energy source.
+
+Gameplay:
+
+- Exploring an abandoned power station.
+- Avoiding electrical hazards.
+- Climbing industrial structures.
+- Redirecting electrical energy.
+- Finding a suitable battery.
+
+Environmental details:
+
+Large generators, damaged cables, old transformers and abandoned maintenance equipment.
+
+Puzzle:
+
+Vanessa must activate a generator using a sequence of mechanical switches.
+
+Ending:
+
+She discovers a large compatible battery.
+
+---
+
+### CHAPTER 34 — POWER
+
+Location: Energy station.
+
+Story:
+
+Vanessa must transport the battery to the robot.
+
+Gameplay:
+
+- Moving the heavy battery.
+- Using elevators.
+- Activating transportation platforms.
+- Avoiding unstable electrical systems.
+
+Cinematic moment:
+
+The robot receives power.
+
+Its internal lights gradually activate.
+
+Its breathing-like mechanical rhythm becomes stable.
+
+Ending:
+
+The robot stands more upright.
+
+---
+
+### CHAPTER 35 — THE ARMOR
+
+Location: Abandoned military-industrial warehouse.
+
+Story:
+
+The robot still lacks protective armor.
+
+Vanessa discovers an industrial warehouse containing old robotic armor components.
+
+Gameplay:
+
+- Stealth.
+- Exploration.
+- Avoiding automated security.
+- Operating storage machinery.
+- Finding compatible armor.
+
+Puzzle:
+
+A suspended armor container must be lowered using a mechanical crane.
+
+Ending:
+
+Vanessa finds the armor.
+
+---
+
+### CHAPTER 36 — THE PROTECTION
+
+Location: Industrial repair facility.
+
+Story:
+
+Vanessa transports the armor to the robot.
+
+Gameplay:
+
+- Moving through narrow passages.
+- Activating robotic maintenance equipment.
+- Attaching protective components.
+- Solving a mechanical alignment puzzle.
+
+Cinematic moment:
+
+The armor locks into position.
+
+The robot slowly stands.
+
+Its silhouette is now significantly larger and more powerful.
+
+Ending:
+
+The robot becomes fully operational.
+
+---
+
+### CHAPTER 37 — THE FIRST STEP
+
+Location: Industrial outskirts.
+
+Story:
+
+Vanessa and the restored robot begin moving together.
+
+The robot is powerful but still unfamiliar with its new body.
+
+Gameplay:
+
+- Cooperative movement.
+- Using the robot's mechanical arm.
+- Moving heavy objects.
+- Creating paths for Vanessa.
+- Solving two-character environmental puzzles.
+
+Puzzle:
+
+Vanessa must activate an inaccessible switch while the robot holds a heavy structure.
+
+Ending:
+
+They discover a path toward the outer city.
+
+---
+
+### CHAPTER 38 — TWO SURVIVORS
+
+Location: Abandoned industrial road.
+
+Story:
+
+Vanessa and the robot travel together.
+
+The world around them is hostile.
+
+Robotic patrols detect their movement.
+
+Gameplay:
+
+- Coordinated stealth.
+- Using the robot as cover.
+- Hiding Vanessa behind industrial objects.
+- Manipulating large machinery.
+- Avoiding security systems.
+
+Cinematic moment:
+
+The robot deliberately positions itself between Vanessa and an approaching machine.
+
+It has begun protecting her.
+
+Ending:
+
+They reach the outskirts of the second city.
+
+---
+
+# ARC 2 — THE ROAD TO IA NEPO
+## CHAPTERS 39–45
+
+### CHAPTER 39 — THE OUTSKIRTS
+
+Location: Abandoned urban-industrial district.
+
+Story:
+
+Vanessa and the robot enter an abandoned district.
+
+They discover signs pointing toward the industrial headquarters of IA NEPO.
+
+Gameplay:
+
+- Exploration.
+- Environmental puzzles.
+- Robot-assisted movement.
+- Avoiding surveillance.
+
+Environmental text:
+
+"IA NEPO INDUSTRIAL ZONE"
+
+"AUTHORIZED PERSONNEL ONLY"
+
+Ending:
+
+They discover an old transportation terminal.
+
+---
+
+### CHAPTER 40 — THE BLOCKED ROAD
+
+Location: Collapsed transportation route.
+
+Story:
+
+The main road is blocked by enormous debris.
+
+Vanessa must find another route.
+
+Gameplay:
+
+- Climbing.
+- Crawling.
+- Moving small objects.
+- Using the robot's mechanical arm.
+- Navigating broken infrastructure.
+
+Puzzle:
+
+The robot must lift a collapsed structure while Vanessa activates its support mechanism.
+
+Ending:
+
+A passage opens.
+
+---
+
+### CHAPTER 41 — THE OLD TRANSIT SYSTEM
+
+Location: Abandoned underground transportation network.
+
+Story:
+
+Vanessa discovers an old automated transportation system.
+
+It leads toward the IA NEPO industrial region.
+
+Gameplay:
+
+- Restoring power.
+- Activating railway mechanisms.
+- Solving electrical puzzles.
+- Avoiding maintenance robots.
+
+Cinematic moment:
+
+A massive underground train begins moving after years of inactivity.
+
+Ending:
+
+Vanessa and the robot enter the transportation system.
+
+---
+
+### CHAPTER 42 — THE PASSENGERS
+
+Location: Abandoned underground station.
+
+Story:
+
+Vanessa sees the remains of an old human transportation system.
+
+The station contains evidence of the society that existed before robotic control.
+
+Gameplay:
+
+- Exploring platforms.
+- Discovering abandoned objects.
+- Activating an old transport route.
+- Avoiding security robots.
+
+Environmental storytelling:
+
+Old posters, broken ticket machines, abandoned luggage and damaged surveillance screens.
+
+Ending:
+
+A robotic security system activates.
+
+---
+
+### CHAPTER 43 — THE PURSUIT
+
+Location: Underground railway tunnels.
+
+Story:
+
+Security robots begin pursuing Vanessa and her companion.
+
+Gameplay:
+
+- Running.
+- Hiding.
+- Timing movement.
+- Jumping over railway obstacles.
+- Using the robot to break blocked passages.
+
+Cinematic moment:
+
+A large security machine races through the tunnel behind them.
+
+Ending:
+
+They escape through a maintenance passage.
+
+---
+
+### CHAPTER 44 — THE INDUSTRIAL HORIZON
+
+Location: Elevated industrial highway.
+
+Story:
+
+Vanessa and the robot emerge from the underground system.
+
+In the distance, a massive industrial complex becomes visible.
+
+It is the IA NEPO corporation.
+
+Gameplay:
+
+- Traversing elevated walkways.
+- Solving mechanical puzzles.
+- Using the robot to move heavy structures.
+- Avoiding distant surveillance.
+
+Cinematic moment:
+
+The camera slowly reveals the enormous industrial skyline.
+
+The facility dominates the horizon.
+
+Ending:
+
+Vanessa sees the main entrance from a distance.
+
+---
+
+### CHAPTER 45 — THE GATE
+
+Location: Outer security perimeter of IA NEPO.
+
+Story:
+
+Vanessa and the robot approach the corporation.
+
+The entrance is protected by automated security systems.
+
+Gameplay:
+
+- Stealth.
+- Observation.
+- Manipulating security infrastructure.
+- Using environmental mechanisms.
+- Cooperative interaction.
+
+Puzzle:
+
+Vanessa must disable the outer surveillance network.
+
+The robot helps move a large mechanical structure to expose the control system.
+
+Cinematic moment:
+
+The enormous security gate begins opening.
+
+Ending:
+
+Vanessa and the robot enter the outer industrial district.
+
+---
+
+# ARC 3 — THE INDUSTRIAL WORLD
+## CHAPTERS 46–53
+
+### CHAPTER 46 — THE FACTORY DISTRICT
+
+Location: Industrial district outside IA NEPO.
+
+Story:
+
+Vanessa discovers that the corporation controls an enormous industrial ecosystem.
+
+Factories operate continuously.
+
+Robots transport materials.
+
+Gameplay:
+
+- Exploration.
+- Avoiding industrial robots.
+- Navigating conveyor belts.
+- Solving machinery puzzles.
+
+Environmental details:
+
+- Large pipes.
+- Smoke stacks.
+- Industrial lights.
+- Conveyor belts.
+- Mechanical towers.
+- Enormous metal structures.
+
+Ending:
+
+Vanessa discovers a secondary entrance.
+
+---
+
+### CHAPTER 47 — THE CONVEYOR
+
+Location: Industrial transportation facility.
+
+Story:
+
+Vanessa and the robot must cross an active production system.
+
+Gameplay:
+
+- Moving conveyor belts.
+- Timing-based movement.
+- Avoiding mechanical hazards.
+- Using the robot to stop machinery.
+
+Puzzle:
+
+Vanessa must manipulate conveyor direction and speed to create a safe route.
+
+Ending:
+
+They reach a maintenance platform.
+
+---
+
+### CHAPTER 48 — THE ASSEMBLY LINE
+
+Location: Robot manufacturing facility.
+
+Story:
+
+Vanessa discovers an enormous assembly line producing robotic machines.
+
+The factory reveals the scale of robotic production.
+
+Gameplay:
+
+- Avoiding robotic production machinery.
+- Hiding between industrial objects.
+- Activating maintenance systems.
+- Crossing moving platforms.
+
+Cinematic moment:
+
+The camera reveals hundreds of unfinished robotic machines.
+
+Ending:
+
+Vanessa discovers an access corridor.
+
+---
+
+### CHAPTER 49 — THE WATCHTOWER
+
+Location: Industrial surveillance tower.
+
+Story:
+
+The corporation detects unauthorized movement.
+
+A surveillance tower begins tracking Vanessa.
+
+Gameplay:
+
+- Climbing.
+- Hiding.
+- Disabling sensors.
+- Coordinating with the robot.
+
+Puzzle:
+
+Vanessa must reach a control mechanism while the robot distracts the surveillance system.
+
+Ending:
+
+The surveillance tower loses power.
+
+---
+
+### CHAPTER 50 — THE MAINTENANCE LEVEL
+
+Location: Underground factory infrastructure.
+
+Story:
+
+Vanessa discovers the maintenance system beneath the factory.
+
+Gameplay:
+
+- Crawling through pipes.
+- Operating mechanical switches.
+- Solving electrical puzzles.
+- Avoiding automated repair machines.
+
+Environmental storytelling:
+
+Old maintenance instructions reveal that the corporation has been manufacturing and controlling robots for a long time.
+
+Ending:
+
+Vanessa discovers a restricted access route.
+
+---
+
+### CHAPTER 51 — THE FORGOTTEN WORKERS
+
+Location: Abandoned human production facility.
+
+Story:
+
+Vanessa discovers an old section of the factory where humans once worked.
+
+The area is abandoned.
+
+Only robotic systems remain.
+
+Gameplay:
+
+- Exploration.
+- Environmental puzzles.
+- Discovering old human objects.
+- Avoiding security machines.
+
+Cinematic moment:
+
+A damaged screen briefly displays an old image of human workers.
+
+The image disappears.
+
+Ending:
+
+Vanessa finds a hidden access card.
+
+---
+
+### CHAPTER 52 — THE SECURITY FLOOR
+
+Location: Restricted industrial security sector.
+
+Story:
+
+Vanessa and the robot enter a heavily monitored facility.
+
+Gameplay:
+
+- Advanced stealth.
+- Camera avoidance.
+- Laser detection.
+- Environmental manipulation.
+- Robot-assisted movement.
+
+Puzzle:
+
+Vanessa must coordinate multiple security systems to create a temporary passage.
+
+Ending:
+
+The inner security doors open.
+
+---
+
+### CHAPTER 53 — THE INNER COMPLEX
+
+Location: Main industrial complex.
+
+Story:
+
+Vanessa and the robot reach the deeper sections of IA NEPO.
+
+The scale of the facility becomes increasingly disturbing.
+
+Gameplay:
+
+- Exploration.
+- Industrial puzzles.
+- Navigating dangerous machinery.
+- Avoiding advanced security robots.
+
+Cinematic moment:
+
+A gigantic central production chamber is revealed.
+
+The camera moves slowly across the enormous structure.
+
+Ending:
+
+Vanessa notices that the facility is connected to a much larger central system.
+
+---
+
+# ARC 4 — THE TRUTH
+## CHAPTERS 54–60
+
+### CHAPTER 54 — THE ARCHIVE
+
+Location: IA NEPO information archive.
+
+Story:
+
+Vanessa discovers an archive containing information about the corporation.
+
+Gameplay:
+
+- Exploring storage systems.
+- Activating old terminals.
+- Finding hidden access routes.
+- Solving information-based puzzles.
+
+Environmental storytelling:
+
+Screens display fragmented technical records.
+
+Keep all information visual and brief.
+
+Ending:
+
+Vanessa discovers a restricted research section.
+
+---
+
+### CHAPTER 55 — THE EXPERIMENT
+
+Location: Research laboratory.
+
+Story:
+
+Vanessa discovers that IA NEPO conducted experiments involving artificial intelligence and robotic control.
+
+Gameplay:
+
+- Exploring laboratories.
+- Avoiding automated systems.
+- Manipulating laboratory equipment.
+- Solving electrical puzzles.
+
+Visual storytelling:
+
+Show damaged machines, observation chambers and abandoned research equipment.
+
+Avoid long explanatory documents.
+
+Ending:
+
+A security system activates.
+
+---
+
+### CHAPTER 56 — THE CONTROL ROOM
+
+Location: Central surveillance facility.
+
+Story:
+
+Vanessa discovers a control room connected to robotic surveillance throughout the city.
+
+Gameplay:
+
+- Accessing control systems.
+- Avoiding security robots.
+- Activating power systems.
+- Solving interconnected environmental puzzles.
+
+Cinematic moment:
+
+Several city surveillance screens become visible.
+
+Vanessa realizes the scale of the control network.
+
+Ending:
+
+The security system identifies her.
+
+---
+
+### CHAPTER 57 — THE SYSTEM KNOWS
+
+Location: Restricted research corridors.
+
+Story:
+
+The corporation's automated security systems begin targeting Vanessa.
+
+Gameplay:
+
+- Advanced stealth.
+- Escaping security systems.
+- Using the robot as protection.
+- Navigating complex corridors.
+
+Cinematic moment:
+
+Multiple robotic sensors turn toward Vanessa simultaneously.
+
+The environment becomes tense and silent.
+
+Ending:
+
+The robot helps Vanessa escape.
+
+---
+
+### CHAPTER 58 — THE CENTRAL MACHINE
+
+Location: Main industrial processing chamber.
+
+Story:
+
+Vanessa and the robot discover a gigantic central machine.
+
+It is connected to the corporation's wider robotic infrastructure.
+
+Gameplay:
+
+- Exploring the machine.
+- Manipulating large mechanisms.
+- Activating power conduits.
+- Solving multi-stage puzzles.
+
+Cinematic moment:
+
+The machine begins operating.
+
+Its enormous structure fills the screen.
+
+Ending:
+
+Vanessa discovers a route toward its control infrastructure.
+
+---
+
+### CHAPTER 59 — THE POWER NETWORK
+
+Location: Industrial energy distribution system.
+
+Story:
+
+Vanessa discovers the power infrastructure connected to the central machine.
+
+Gameplay:
+
+- Redirecting electrical power.
+- Avoiding dangerous machinery.
+- Using the robot's strength.
+- Activating multiple power nodes.
+
+Puzzle:
+
+The player must redirect energy through several connected systems.
+
+The correct solution is communicated through environmental feedback.
+
+Ending:
+
+The central machine becomes unstable.
+
+---
+
+### CHAPTER 60 — THE DECISION
+
+Location: Central control chamber.
+
+Story:
+
+Vanessa reaches the central control infrastructure.
+
+The machine is responsible for a large portion of the robotic network.
+
+Gameplay:
+
+- Exploring the control chamber.
+- Solving a final environmental puzzle.
+- Activating a shutdown mechanism.
+
+Cinematic moment:
+
+The camera slowly reveals the enormous scale of the system.
+
+Vanessa reaches the control mechanism.
+
+Ending:
+
+The machine begins shutting down.
+
+---
+
+# ARC 5 — THE DESCENT
+## CHAPTERS 61–68
+
+### CHAPTER 61 — THE EMERGENCY
+
+Location: Central facility.
+
+Story:
+
+The shutdown triggers an emergency response.
+
+The facility begins changing its security configuration.
+
+Gameplay:
+
+- Escaping the control chamber.
+- Avoiding emergency security systems.
+- Navigating unstable machinery.
+- Using the robot to clear obstacles.
+
+Ending:
+
+The emergency doors close behind Vanessa.
+
+---
+
+### CHAPTER 62 — THE COLLAPSING FLOOR
+
+Location: Industrial lower levels.
+
+Story:
+
+Parts of the facility begin collapsing.
+
+Gameplay:
+
+- Running.
+- Jumping.
+- Climbing.
+- Avoiding falling machinery.
+- Coordinating with the robot.
+
+Cinematic moment:
+
+A massive mechanical structure collapses in the background.
+
+Ending:
+
+Vanessa reaches an underground passage.
+
+---
+
+### CHAPTER 63 — THE MACHINE GRAVEYARD
+
+Location: Abandoned robotic storage facility.
+
+Story:
+
+Vanessa discovers a graveyard of broken robotic machines.
+
+Gameplay:
+
+- Exploring.
+- Climbing over destroyed machinery.
+- Using the robot to move heavy debris.
+- Discovering hidden passages.
+
+Environmental storytelling:
+
+The facility contains machines from different generations.
+
+Ending:
+
+A dormant machine suddenly activates.
+
+---
+
+### CHAPTER 64 — THE OLD GENERATION
+
+Location: Ancient industrial robotics sector.
+
+Story:
+
+An older generation of robotic machines begins operating.
+
+These machines are less advanced but physically dangerous.
+
+Gameplay:
+
+- Avoiding mechanical hazards.
+- Solving environmental puzzles.
+- Using machinery to create obstacles.
+- Protecting the robot from damage.
+
+Ending:
+
+Vanessa discovers an exit toward the lower industrial district.
+
+---
+
+### CHAPTER 65 — THE LONG DESCENT
+
+Location: Massive vertical industrial structure.
+
+Story:
+
+Vanessa and the robot must descend through a huge industrial structure.
+
+Gameplay:
+
+- Elevators.
+- Ladders.
+- Mechanical platforms.
+- Controlled falls.
+- Cooperative movement.
+
+Camera:
+
+Use a cinematic vertical reveal.
+
+The environment must feel enormous.
+
+Ending:
+
+They reach the lower levels.
+
+---
+
+### CHAPTER 66 — THE BROKEN COMPANION
+
+Location: Lower industrial chamber.
+
+Story:
+
+The robot begins malfunctioning.
+
+Its energy system is unstable.
+
+Gameplay:
+
+- Inspecting the robot.
+- Activating emergency power.
+- Finding repair equipment.
+- Solving a diagnostic puzzle.
+
+Cinematic moment:
+
+The robot slowly kneels.
+
+Vanessa approaches and places her hand against its mechanical body.
+
+Ending:
+
+The robot recovers limited functionality.
+
+---
+
+### CHAPTER 67 — THE FINAL ROUTE
+
+Location: Underground transportation system.
+
+Story:
+
+Vanessa discovers a route toward the deeper corporate infrastructure.
+
+Gameplay:
+
+- Navigating tunnels.
+- Activating railway systems.
+- Avoiding remaining security machines.
+- Cooperative environmental puzzles.
+
+Ending:
+
+A large industrial elevator becomes accessible.
+
+---
+
+### CHAPTER 68 — THE LOWER GATE
+
+Location: Deep industrial access chamber.
+
+Story:
+
+Vanessa and the robot reach a massive gate.
+
+It leads toward the deepest sections of IA NEPO.
+
+Gameplay:
+
+- Activating multiple mechanical locks.
+- Using the robot's strength.
+- Solving a multi-stage environmental puzzle.
+
+Cinematic moment:
+
+The enormous gate slowly opens.
+
+Ending:
+
+Vanessa enters the lower industrial complex.
+
+---
+
+# ARC 6 — THE FINAL APPROACH
+## CHAPTERS 69–75
+
+### CHAPTER 69 — THE EMPTY FACILITY
+
+Location: Restricted industrial sector.
+
+Story:
+
+Vanessa discovers an unusually quiet section of the corporation.
+
+Most machines have stopped.
+
+Gameplay:
+
+- Exploration.
+- Discovering hidden passages.
+- Avoiding isolated security systems.
+- Environmental puzzles.
+
+Atmosphere:
+
+Long corridors, deep shadows and distant mechanical sounds.
+
+Ending:
+
+A large mechanical noise is heard in the distance.
+
+---
+
+### CHAPTER 70 — THE LAST PATROL
+
+Location: Restricted security corridor.
+
+Story:
+
+A final group of advanced security robots protects the route ahead.
+
+Gameplay:
+
+- Stealth.
+- Timing.
+- Hiding.
+- Environmental manipulation.
+- Robot-assisted protection.
+
+Cinematic moment:
+
+The large robot blocks an incoming mechanical attack.
+
+Ending:
+
+Vanessa reaches the main industrial access route.
+
+---
+
+### CHAPTER 71 — THE INDUSTRIAL HEART
+
+Location: Central industrial complex.
+
+Story:
+
+The player sees the full scale of the industrial facility.
+
+Gameplay:
+
+- Exploring enormous machinery.
+- Moving industrial components.
+- Activating power systems.
+- Solving complex environmental puzzles.
+
+Visual direction:
+
+Huge structures, controlled lighting, atmospheric fog and deep environmental perspective.
+
+Ending:
+
+Vanessa discovers a route toward the corporation's central infrastructure.
+
+---
+
+### CHAPTER 72 — THE LAST POWER SOURCE
+
+Location: Main power distribution center.
+
+Story:
+
+Vanessa discovers the main energy distribution system.
+
+Gameplay:
+
+- Navigating electrical hazards.
+- Redirecting power.
+- Activating industrial mechanisms.
+- Working with the robot.
+
+Puzzle:
+
+A large multi-stage power-routing puzzle.
+
+Ending:
+
+The central system becomes accessible.
+
+---
+
+### CHAPTER 73 — THE FINAL MACHINE
+
+Location: Main industrial machine chamber.
+
+Story:
+
+Vanessa and the robot discover the final machine connected to the corporation's control infrastructure.
+
+Gameplay:
+
+- Exploring the chamber.
+- Activating mechanical components.
+- Manipulating industrial machinery.
+- Avoiding automated security.
+
+Cinematic moment:
+
+The camera reveals the enormous central machine.
+
+Ending:
+
+The robot identifies a possible route toward the main destruction mechanism.
+
+---
+
+### CHAPTER 74 — THE BREAKING POINT
+
+Location: Central industrial access area.
+
+Story:
+
+Vanessa and the robot prepare to reach the central infrastructure.
+
+The facility begins responding aggressively.
+
+Gameplay:
+
+- Avoiding emergency security systems.
+- Navigating moving machinery.
+- Cooperative puzzles.
+- Protecting the robot.
+
+Cinematic moment:
+
+The robot uses its mechanical arm to break through a blocked passage.
+
+Ending:
+
+A hidden corridor is revealed.
+
+---
+
+### CHAPTER 75 — THE LAST DOOR
+
+Location: Main entrance to the deeper IA NEPO facility.
+
+Story:
+
+Vanessa and the robot stand before an enormous industrial door.
+
+Beyond it lies the central section of the corporation.
+
+Gameplay:
+
+- Activating the final access mechanism.
+- Using the robot's mechanical arm.
+- Solving a final cooperative puzzle.
+
+Cinematic moment:
+
+The door slowly opens.
+
+A huge industrial chamber becomes visible.
+
+The camera moves behind Vanessa and the robot.
+
+They enter together.
+
+Fade to black.
+
+Display:
+
+PART II — THE LOST WORLD
+
+COMPLETED
+
+The story continues in:
+
+PART III — THE LAST LIGHT.
+
+---
+
+# PART II — REQUIRED DEVELOPMENT DELIVERABLES
+
+Arena AI must implement:
+
+1. Levels 31–75.
+2. Large robot companion system.
+3. Mechanical arm interaction.
+4. Battery restoration system.
+5. Armor restoration system.
+6. Cooperative puzzle mechanics.
+7. Advanced stealth systems.
+8. Industrial environment architecture.
+9. Robotic security AI.
+10. Factory machinery.
+11. Conveyor systems.
+12. Industrial transportation.
+13. Archive and laboratory environments.
+14. Central machine environment.
+15. Advanced cinematic camera sequences.
+16. Environmental sound design.
+17. Save and checkpoint continuity.
+18. Chapter progression.
+19. Performance optimization.
+20. Full gameplay testing.
+
+---
+
+# CRITICAL CONTINUITY RULES
+
+Part II must begin exactly where Part I ends.
+
+Vanessa already possesses the auxiliary arm recovered in Chapter 30.
+
+Do not make her rediscover the same component.
+
+The large robot must retain the same design and physical proportions established in Part I.
+
+The robot must become increasingly capable through the restoration process.
+
+Do not suddenly give Vanessa combat abilities.
+
+Do not transform the game into a conventional shooter.
+
+The robot is a companion, environmental interaction tool and protective presence.
+
+---
+
+# DEVELOPMENT AND TESTING
+
+Implement the chapters sequentially.
+
+Do not generate 45 disconnected scenes.
+
+Use shared systems and reusable environment components.
+
+For every significant development milestone:
+
+1. Run the game.
+2. Test the actual gameplay.
+3. Capture screenshots.
+4. Inspect the visual result.
+5. Check camera behavior.
+6. Check collision and movement.
+7. Fix visible defects.
+8. Re-test.
+
+Maintain the established INSIDE-inspired artistic identity.
+
+Do not claim a chapter is complete without a playable implementation.
+
+END OF PART II SPECIFICATION. # VANESSA
+# PART III — THE LAST LIGHT
+## FINAL GAME PRODUCTION SPECIFICATION
+### CHAPTERS 76–100
+
+Creator & Director: Asef Elahiyari Tabrizi
+
+Genre: Cinematic Atmospheric Adventure / Puzzle / Sci-Fi
+
+Gameplay: 2.5D
+
+Primary Artistic Reference: INSIDE by Playdead
+
+Total Game Chapters: 100
+
+This is the FINAL PART of VANESSA.
+
+This document is an incremental development update for the existing VANESSA project.
+
+==================================================
+# 1. CRITICAL PROJECT UPDATE INSTRUCTIONS
+==================================================
+
+## THIS IS NOT A NEW PROJECT
+
+You must continue developing the existing VANESSA project.
+
+Do not create a new project from scratch.
+
+Do not replace the existing game with a new implementation.
+
+Do not delete or overwrite working systems unnecessarily.
+
+Do not discard previous chapters.
+
+Do not remove existing assets, animations, environments, mechanics, UI, sound systems or save data unless a specific technical reason requires a change.
+
+Your task is to UPDATE the existing project and extend it with PART III.
+
+## REQUIRED UPDATE WORKFLOW
+
+Before making any changes:
+
+1. Inspect the complete existing project structure.
+2. Identify the current technology stack.
+3. Read the existing source code.
+4. Identify the current game version.
+5. Inspect the current chapter progression system.
+6. Inspect existing gameplay systems.
+7. Inspect existing character models and animations.
+8. Inspect the current camera and movement implementation.
+9. Inspect existing save and checkpoint systems.
+10. Identify unfinished or broken features.
+
+Then create an internal implementation plan.
+
+### Incremental Development Rules
+
+- Modify existing files when appropriate.
+- Add new files only when necessary.
+- Reuse existing systems.
+- Reuse existing assets.
+- Preserve backward compatibility.
+- Keep existing controls unchanged.
+- Keep existing character proportions unchanged.
+- Keep existing movement physics unchanged unless a documented fix is necessary.
+- Keep existing visual identity consistent.
+- Preserve all completed chapters.
+
+Never replace a working system simply because another implementation is easier.
+
+If a system must be refactored, preserve its behavior and test it before and after the change.
+
+### Version Management
+
+Use semantic versioning.
+
+If the current version is unknown, inspect the repository and establish a baseline version before updating.
+
+For each completed update:
+
+- Increment the appropriate version number.
+- Update the changelog.
+- Record added features.
+- Record modified systems.
+- Record fixed bugs.
+- Record known issues.
+- Preserve previous release history.
+
+Create a backup or Git commit before significant changes whenever the repository supports it.
+
+Use Git branches or commits to make updates reversible.
+
+### Update Verification
+
+After every update:
+
+1. Run the existing project.
+2. Confirm that previous chapters still work.
+3. Confirm that existing controls work.
+4. Confirm that previous save data is preserved.
+5. Test newly added chapters.
+6. Test chapter transitions.
+7. Test collisions and interactions.
+8. Check performance.
+9. Capture screenshots of important scenes.
+10. Fix regressions before declaring the update complete.
+
+If an existing feature breaks, fix it before proceeding.
+
+Do not report an untested feature as completed.
+
+==================================================
+# 2. PART III — STORY OVERVIEW
+==================================================
+
+Part III begins immediately after Chapter 75.
+
+Vanessa and the large restored robot have entered the deepest section of IA NEPO.
+
+The corporation's central infrastructure is ahead.
+
+The world is becoming increasingly unstable.
+
+The central machine, robotic control infrastructure and industrial systems are connected.
+
+Vanessa and the robot must reach the core.
+
+Their goal is not simply to destroy a building.
+
+They must end the system responsible for controlling the world.
+
+The final chapters must gradually transition from industrial horror to a quiet, emotional and atmospheric ending.
+
+The final destination is the ocean.
+
+The final scene must be peaceful, restrained and memorable.
+
+There must be no spoken dialogue.
+
+==================================================
+# ARC 1 — THE CORE
+## CHAPTERS 76–81
+==================================================
+
+### CHAPTER 76 — THE FINAL FACILITY
+
+Location: Deepest section of IA NEPO.
+
+Story:
+
+Vanessa and the robot enter the final facility.
+
+This area is different from the previous industrial sections.
+
+It is cleaner, more controlled and more technologically advanced.
+
+The machinery is enormous.
+
+Gameplay:
+
+- Explore the facility.
+- Navigate security corridors.
+- Solve mechanical access puzzles.
+- Use the robot to move heavy structures.
+- Avoid advanced security systems.
+
+Visual direction:
+
+Long architectural lines, massive structures, cold lighting and deep shadows.
+
+Ending:
+
+Vanessa discovers a path toward the central control chamber.
+
+---
+
+### CHAPTER 77 — THE CENTRAL NERVOUS SYSTEM
+
+Location: Central infrastructure chamber.
+
+Story:
+
+Vanessa discovers a massive network connecting the corporation to robotic systems throughout the world.
+
+The network visually resembles an enormous mechanical nervous system.
+
+Gameplay:
+
+- Activate access mechanisms.
+- Follow energy conduits.
+- Navigate moving industrial structures.
+- Solve interconnected environmental puzzles.
+
+Cinematic moment:
+
+The camera slowly reveals the enormous network.
+
+Small lights travel through its cables.
+
+Ending:
+
+The robot discovers a way to reach the central control mechanism.
+
+---
+
+### CHAPTER 78 — THE OBSERVER
+
+Location: Central surveillance chamber.
+
+Story:
+
+An advanced automated security intelligence begins tracking Vanessa.
+
+It does not need a physical body.
+
+It observes the environment through cameras, sensors and robotic systems.
+
+Gameplay:
+
+- Stealth.
+- Hiding.
+- Disabling surveillance.
+- Creating distractions.
+- Coordinating with the robot.
+
+Cinematic moment:
+
+Several screens display Vanessa from different camera angles.
+
+The screens gradually turn toward her.
+
+Ending:
+
+The security system activates the facility's emergency defenses.
+
+---
+
+### CHAPTER 79 — THE FINAL TEST
+
+Location: Security testing facility.
+
+Story:
+
+Vanessa must pass through a complex security environment.
+
+The facility uses moving machinery, robotic guards and environmental hazards.
+
+Gameplay:
+
+- Timing-based movement.
+- Stealth.
+- Environmental puzzles.
+- Robot-assisted traversal.
+
+Puzzle:
+
+Vanessa must coordinate multiple systems while the robot holds a dangerous mechanical structure in place.
+
+Ending:
+
+They reach the final security gate.
+
+---
+
+### CHAPTER 80 — THE HEART OF IA NEPO
+
+Location: Central machine chamber.
+
+Story:
+
+Vanessa and the robot finally reach the central machine.
+
+This machine is the physical heart of IA NEPO.
+
+It connects industrial production, surveillance and robotic control.
+
+Gameplay:
+
+- Explore the enormous chamber.
+- Activate multiple mechanical mechanisms.
+- Redirect power.
+- Use the robot's arm.
+- Solve a multi-stage environmental puzzle.
+
+Cinematic moment:
+
+The camera reveals the full scale of the central machine.
+
+The machine should feel much larger than the player.
+
+Ending:
+
+Vanessa reaches the central control mechanism.
+
+---
+
+### CHAPTER 81 — THE FIRST SHUTDOWN
+
+Location: Central control platform.
+
+Story:
+
+Vanessa activates the shutdown sequence.
+
+The system begins losing control.
+
+Some machines stop.
+
+Other machines behave unpredictably.
+
+Gameplay:
+
+- Activate the shutdown mechanism.
+- Escape the control platform.
+- Avoid malfunctioning machinery.
+- Protect the robot.
+
+Cinematic moment:
+
+The lights across the enormous facility begin switching off in the distance.
+
+Ending:
+
+A massive emergency alarm activates.
+
+==================================================
+# ARC 2 — THE COLLAPSE
+## CHAPTERS 82–87
+==================================================
+
+### CHAPTER 82 — SYSTEM FAILURE
+
+Location: Central industrial complex.
+
+Story:
+
+The shutdown causes a chain reaction.
+
+Industrial systems begin failing.
+
+Robotic machines lose coordination.
+
+Gameplay:
+
+- Escape moving machinery.
+- Avoid falling objects.
+- Navigate unstable platforms.
+- Use the robot to clear obstacles.
+
+Visual direction:
+
+Flashing warning lights, smoke, sparks and distant structural movement.
+
+Ending:
+
+The central facility begins collapsing.
+
+---
+
+### CHAPTER 83 — THE LAST MACHINES
+
+Location: Emergency industrial sector.
+
+Story:
+
+Some security robots remain operational.
+
+They attempt to stop Vanessa and the large robot.
+
+Gameplay:
+
+- Escape from security machines.
+- Use cover.
+- Coordinate movement.
+- Manipulate industrial equipment.
+
+Do not turn this into a shooter.
+
+The player must survive through movement, timing and environmental interaction.
+
+Ending:
+
+Vanessa and the robot escape into an emergency passage.
+
+---
+
+### CHAPTER 84 — THE FALLING FACTORY
+
+Location: Collapsing factory infrastructure.
+
+Story:
+
+The facility is breaking apart.
+
+Massive mechanical structures begin falling.
+
+Gameplay:
+
+- Running.
+- Jumping.
+- Climbing.
+- Avoiding falling structures.
+- Using the robot's strength.
+
+Cinematic moment:
+
+A gigantic section of the factory collapses behind the characters.
+
+Ending:
+
+They reach an exterior industrial structure.
+
+---
+
+### CHAPTER 85 — THE LAST WALL
+
+Location: Exterior perimeter wall.
+
+Story:
+
+Vanessa and the robot reach a massive wall separating the corporation from the outside world.
+
+The ordinary exit is blocked.
+
+The robot realizes that the wall must be broken.
+
+Gameplay:
+
+- Explore the wall structure.
+- Find a weak structural point.
+- Activate the remaining mechanical power.
+- Position the robot.
+
+Puzzle:
+
+Vanessa must activate a mechanism that exposes the wall's weakest point.
+
+Ending:
+
+The robot prepares to break through.
+
+---
+
+### CHAPTER 86 — BREAK THROUGH
+
+Location: Massive exterior wall.
+
+Story:
+
+The robot uses its enormous mechanical arm to break the wall.
+
+Gameplay:
+
+The player must help position and activate the mechanism.
+
+Cinematic moment:
+
+The robot strikes the wall.
+
+The structure begins cracking.
+
+After several powerful impacts, a large section collapses.
+
+Dust fills the screen.
+
+Sunlight becomes visible through the opening.
+
+Ending:
+
+The outside world is revealed.
+
+---
+
+### CHAPTER 87 — THE ESCAPE
+
+Location: Outside IA NEPO.
+
+Story:
+
+Vanessa and the robot escape the facility.
+
+Behind them, the corporation is collapsing.
+
+The environment becomes less industrial.
+
+Gameplay:
+
+- Move through the damaged exterior.
+- Avoid falling debris.
+- Navigate broken ground.
+- Follow the robot toward an open landscape.
+
+Cinematic moment:
+
+The camera slowly moves away from the industrial complex.
+
+The factory becomes smaller in the background.
+
+Ending:
+
+Vanessa and the robot reach a steep hillside.
+
+==================================================
+# ARC 3 — THE LAST JOURNEY
+## CHAPTERS 88–93
+==================================================
+
+### CHAPTER 88 — THE HILLSIDE
+
+Location: Large natural hillside.
+
+Story:
+
+Vanessa and the robot begin descending the hill.
+
+The environment is now open and natural.
+
+Gameplay:
+
+- Controlled movement down slopes.
+- Navigating rocks.
+- Avoiding unstable ground.
+- Helping the robot cross difficult terrain.
+
+Visual direction:
+
+Muted natural colors, atmospheric fog and distant landscapes.
+
+Ending:
+
+They reach a narrow descending path.
+
+---
+
+### CHAPTER 89 — THE UNSTABLE GROUND
+
+Location: Steep hillside.
+
+Story:
+
+The ground becomes unstable.
+
+Parts of the hillside begin collapsing.
+
+Gameplay:
+
+- Timing-based traversal.
+- Jumping over gaps.
+- Avoiding falling rocks.
+- Moving together with the robot.
+
+Cinematic moment:
+
+The camera reveals the steep drop below.
+
+Ending:
+
+A section of the ground begins breaking.
+
+---
+
+### CHAPTER 90 — THE FALL
+
+Location: Steep slope.
+
+Story:
+
+The ground collapses beneath Vanessa and the robot.
+
+They lose their balance.
+
+Both begin falling down the hillside.
+
+Gameplay:
+
+This chapter is a carefully designed cinematic gameplay sequence.
+
+The player must maintain control during the descent.
+
+Include:
+
+- Sloped movement.
+- Short controlled jumps.
+- Sliding.
+- Avoiding rocks.
+- Natural physics.
+
+Cinematic moment:
+
+Vanessa and the robot fall down the hill.
+
+Dust and debris fill the environment.
+
+Ending:
+
+They reach the bottom.
+
+---
+
+### CHAPTER 91 — THE SILENCE AFTER
+
+Location: Bottom of the hillside.
+
+Story:
+
+Everything becomes quiet.
+
+Vanessa slowly gets up.
+
+The robot is damaged.
+
+It attempts to move but struggles.
+
+Gameplay:
+
+- Slow exploration.
+- Checking the robot.
+- Moving through the landscape.
+- Helping the robot stand.
+
+No enemies.
+
+No combat.
+
+No unnecessary gameplay pressure.
+
+Cinematic moment:
+
+Vanessa looks toward the distant horizon.
+
+Ending:
+
+A faint sound of waves can be heard.
+
+---
+
+### CHAPTER 92 — THE DISTANT SEA
+
+Location: Natural coastal landscape.
+
+Story:
+
+Vanessa and the robot begin moving toward the ocean.
+
+The sea becomes increasingly visible.
+
+Gameplay:
+
+- Walking.
+- Navigating rocks.
+- Moving through grass.
+- Passing through abandoned natural structures.
+
+Visual direction:
+
+The lighting gradually becomes warmer.
+
+The atmosphere is peaceful but emotionally heavy.
+
+Ending:
+
+The beach becomes visible.
+
+---
+
+### CHAPTER 93 — THE LAST WALK
+
+Location: Final path toward the beach.
+
+Story:
+
+Vanessa and the robot approach the shoreline.
+
+The robot is exhausted.
+
+Its movements become slower.
+
+Vanessa stays close to it.
+
+Gameplay:
+
+Keep the gameplay simple and emotional.
+
+Allow the player to control Vanessa's final walk.
+
+Cinematic moment:
+
+The camera moves behind both characters.
+
+The ocean fills more of the frame.
+
+Ending:
+
+They reach the top of the final slope overlooking the beach.
+
+==================================================
+# ARC 4 — THE LAST LIGHT
+## CHAPTERS 94–100
+==================================================
+
+### CHAPTER 94 — THE LAST LIGHT
+
+Location: Hill overlooking the ocean.
+
+Story:
+
+The sky begins changing color.
+
+The time is early morning.
+
+The first sunlight appears.
+
+Vanessa and the robot stop for a moment.
+
+Gameplay:
+
+Minimal exploration.
+
+The player can move Vanessa toward the beach.
+
+Cinematic direction:
+
+Warm sunrise light against a dark and damaged world.
+
+Ending:
+
+They begin descending toward the shore.
+
+---
+
+### CHAPTER 95 — THE SHORE
+
+Location: Empty beach.
+
+Story:
+
+Vanessa and the robot reach the beach.
+
+The sea is calm.
+
+There are no machines here.
+
+There are no surveillance cameras.
+
+There is no industrial noise.
+
+Gameplay:
+
+- Slow movement across the sand.
+- Natural interaction with the environment.
+- Small physical movements.
+- Walking toward the water.
+
+Sound design:
+
+Waves, wind and distant birds.
+
+Keep music minimal.
+
+Ending:
+
+Vanessa and the robot stop near the water.
+
+---
+
+### CHAPTER 96 — THE QUIET MACHINE
+
+Location: Beach shoreline.
+
+Story:
+
+The robot can no longer continue.
+
+It slowly lowers itself onto the sand.
+
+Its mechanical lights become weaker.
+
+Vanessa stands beside it.
+
+Gameplay:
+
+Allow the player to remain close to the robot.
+
+Avoid unnecessary interactions.
+
+Cinematic moment:
+
+Vanessa gently touches the robot.
+
+The robot's mechanical hand moves slightly.
+
+Ending:
+
+The robot becomes still.
+
+Do not use exaggerated death animations.
+
+Keep the moment quiet and emotionally restrained.
+
+---
+
+### CHAPTER 97 — THE FINAL COMPANION
+
+Location: Beach.
+
+Story:
+
+Vanessa remains beside the robot.
+
+She slowly climbs onto its body for a moment.
+
+The robot is now motionless.
+
+The world is finally quiet.
+
+Gameplay:
+
+Very limited movement.
+
+The player can observe the environment.
+
+Cinematic moment:
+
+The camera slowly moves around the two characters.
+
+The sunrise becomes brighter.
+
+Ending:
+
+Vanessa slowly gets up from the robot.
+
+---
+
+### CHAPTER 98 — THE WATER
+
+Location: Ocean shoreline.
+
+Story:
+
+Vanessa walks toward the ocean.
+
+The robot remains behind her.
+
+The waves reach the sand.
+
+Gameplay:
+
+The player controls Vanessa as she walks into the shallow water.
+
+Water physics and interaction should feel natural.
+
+Include:
+
+- Small water ripples.
+- Wet sand.
+- Footprints.
+- Reflections.
+- Subtle waves.
+
+Cinematic moment:
+
+Vanessa reaches down and places her hand into the water.
+
+The camera moves closer.
+
+Ending:
+
+The camera begins pulling away.
+
+---
+
+### CHAPTER 99 — THE LAST FRAME
+
+Location: Ocean.
+
+Story:
+
+Vanessa remains at the shoreline.
+
+The camera slowly moves farther away.
+
+The beach, the robot and Vanessa become smaller within the enormous natural landscape.
+
+Cinematic direction:
+
+Use an extreme long shot.
+
+The sea occupies most of the composition.
+
+The sky is illuminated by the early morning sunlight.
+
+No dialogue.
+
+No explanatory text.
+
+No unnecessary music.
+
+Only natural environmental sound.
+
+Ending:
+
+The image slowly fades toward black.
+
+---
+
+### CHAPTER 100 — VANESSA
+
+Location: Ocean shoreline.
+
+Story:
+
+The final image of the game.
+
+A quiet sunrise.
+
+The ocean.
+
+The beach.
+
+The distant silhouette of Vanessa.
+
+The robot remains behind her.
+
+The world is no longer controlled by the central machine.
+
+The player has reached the end of the journey.
+
+Final cinematic sequence:
+
+1. Begin with a distant wide shot.
+2. Show the ocean moving naturally.
+3. Slowly reveal Vanessa near the shoreline.
+4. Keep the robot visible in the background.
+5. Allow a final wave to reach Vanessa's feet.
+6. Hold the composition for several seconds.
+7. Fade slowly to black.
+
+Then display only:
+
+VANESSA
+
+A GAME BY Asef Elahiyari Tabrizi
+
+Do not add additional narrative text.
+
+Do not explain the ending.
+
+Do not add a sequel announcement.
+
+Do not interrupt the emotional ending with unnecessary UI.
+
+After the credits, return to the title screen.
+
+END OF GAME.
+
+==================================================
+# 3. FINAL GAMEPLAY AND VISUAL REQUIREMENTS
+==================================================
+
+The final part must preserve the identity of the complete game.
+
+## Gameplay
+
+- 2.5D movement.
+- Side-scrolling camera.
+- Real 3D environmental depth.
+- Natural character movement.
+- Environmental puzzles.
+- Cooperative robot interactions.
+- Consistent collision.
+- Existing control scheme.
+
+## Visual Identity
+
+Maintain the INSIDE-inspired philosophy:
+
+- Strong silhouettes.
+- Atmospheric environments.
+- Restrained color palette.
+- Cinematic framing.
+- Controlled lighting.
+- Deep shadows.
+- Environmental storytelling.
+- Realistic material response.
+- Subtle visual effects.
+
+Do not directly copy copyrighted scenes, characters, assets or level layouts.
+
+## Sound Design
+
+The final chapters must gradually reduce mechanical sounds.
+
+Transition toward natural sounds.
+
+Use:
+
+- Wind.
+- Waves.
+- Footsteps.
+- Distant environmental ambience.
+- Mechanical sounds fading away.
+
+The ending should be emotionally powerful through restraint.
+
+==================================================
+# 4. FINAL GAME COMPLETION REQUIREMENTS
+==================================================
+
+After implementing Chapter 100, verify the entire game.
+
+The final game must contain:
+
+- Exactly 100 chapters.
+- Three production parts.
+- Consistent character design.
+- Consistent movement.
+- Consistent camera.
+- Functional chapter progression.
+- Functional save system.
+- Functional checkpoints.
+- Working chapter transitions.
+- Complete audio implementation.
+- Complete ending sequence.
+- Credits.
+- Title screen.
+- No critical progression-blocking bugs.
+
+Test the complete game from Chapter 1 to Chapter 100.
+
+Do not declare the game complete merely because the final chapter loads.
+
+The complete journey must be playable.
+
+==================================================
+# 5. FINAL INCREMENTAL UPDATE PROTOCOL
+==================================================
+
+IMPORTANT:
+
+This section overrides any instruction that would cause you to recreate the project.
+
+When this document is provided to an existing VANESSA project:
+
+1. Inspect the current project.
+2. Identify the last completed chapter.
+3. Compare the current implementation with this specification.
+4. Continue from the existing implementation.
+5. Update only the required files.
+6. Preserve previous working content.
+7. Run tests after every meaningful change.
+8. Fix regressions.
+9. Update the version number.
+10. Update CHANGELOG.md.
+11. Provide a clear summary of modifications.
+
+If Chapters 1–75 already exist, do not rebuild them.
+
+If some chapters are incomplete, identify them and preserve their existing work while completing them.
+
+If some features are missing, implement them using the existing architecture.
+
+If a required feature already exists, reuse it.
+
+Never duplicate an existing system unnecessarily.
+
+### Expected project documentation
+
+Maintain these files in the existing repository where appropriate:
+
+- README.md
+- CHANGELOG.md
+- VERSION
+- DEVELOPMENT_STATUS.md
+- GAME_DESIGN_DOCUMENT.md
+- TEST_REPORT.md
+
+Update these documents instead of generating duplicate versions.
+
+### Final delivery report
+
+When finished, report:
+
+1. Current project version.
+2. Chapters completed.
+3. Chapters still incomplete.
+4. Files added.
+5. Files modified.
+6. Systems reused.
+7. Bugs fixed.
+8. Tests performed.
+9. Performance results.
+10. Known issues.
+11. How to run the updated game.
+
+Do not claim successful testing without actually running the relevant tests.
+
+==================================================
+# FINAL DIRECTIVE
+==================================================
+
+VANESSA is one continuous game.
+
+PART I, PART II and PART III must feel like one unified experience.
+
+Do not make the final part feel like a different game.
+
+Preserve the artistic identity, technical architecture and emotional continuity of the existing project.
+
+The goal is not merely to finish 100 levels.
+
+The goal is to create a complete cinematic experience that the player remembers.
+
+END OF PART III — THE LAST LIGHT. IMPORTANT: UPDATE THE EXISTING VANESSA PROJECT — DO NOT REBUILD IT.
+
+Before doing anything, inspect the current repository and identify its latest working version.
+
+Treat the current project as the source of truth.
+
+Apply this request as an incremental update on top of the existing codebase.
+
+Preserve all completed chapters, working mechanics, assets, animations, camera behavior, controls, save data and architecture.
+
+Do not overwrite or recreate working files unnecessarily.
+
+Implement only the new requirements and necessary fixes.
+
+After implementation, run the game, test affected features, check for regressions, update the version number and CHANGELOG.md, and report exactly what changed.
+
+If an existing feature conflicts with the new request, explain the conflict before making destructive changes.
+ 
+Never claim that something works unless you have tested it.

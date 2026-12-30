@@ -4,3 +4,5 @@ dist/
 *.log
 part1.txt
 .local/
+
+share/.bundle.tmp.js
