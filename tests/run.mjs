@@ -7,6 +7,7 @@ import { SaveSystem, defaultSaveState } from '../src/core/SaveSystem.js';
 import { segmentHitsRect, hasLineOfSight, detectionRate, effectiveRange, inFacingCone } from '../src/game/Stealth.js';
 import { Input } from '../src/core/Input.js';
 import { AudioEngine } from '../src/core/AudioEngine.js';
+import { advanceValve, valveLabel, VALVE_ORDER } from '../src/game/Puzzles.js';
 
 let passed = 0, failed = 0;
 function check(name, cond) {
@@ -20,7 +21,7 @@ eq('catalogue has exactly 100 chapters (30 + 45 + 25)', CHAPTERS.length, 100);
 check('chapter numbers are 1..100 contiguous', CHAPTERS.every((c, i) => c.n === i + 1));
 check('chapter titles are non-empty', CHAPTERS.every((c) => c.title && c.title.length > 2));
 check('chapter locations are present', CHAPTERS.every((c) => c.loc && c.loc.length > 2));
-eq('playable slice is chapters 1-3', playableChapters().map((c) => c.n).join(','), '1,2,3');
+eq('playable slice is chapters 1-4', playableChapters().map((c) => c.n).join(','), '1,2,3,4');
 eq('chapter 15 keeps the banner title', chapterByNumber(15).title, 'The Ocean of Information');
 eq('chapter 31 opens Part II', chapterByNumber(31).title, 'The Heavy Arm');
 eq('chapter 75 closes Part II', chapterByNumber(75).title, 'The Last Door');
@@ -117,6 +118,34 @@ check('point-blank target is in cone', inFacingCone(0, 1, 1, -0.8, 1, 9));
   a.setVolume(4); eq('volume clamps to 1', a.volume, 1);
   a.footstep(true); a.spark(); a.gate(); // no-ops before init, must not throw
   check('audio not ready without gesture', a.ready === false);
+}
+
+// --- Chapter 04: pressure-valve puzzle (pure logic) ----------------------
+{
+  eq('valve order is red-blue-yellow', VALVE_ORDER.join('>'), 'valveRed>valveBlue>valveYellow');
+  let r = advanceValve(0, 'valveRed');
+  check('red first advances', r.correct && r.step === 1 && !r.complete);
+  r = advanceValve(r.step, 'valveYellow');
+  check('wrong valve vents pressure (reset)', !r.correct && r.step === 0);
+  r = advanceValve(0, 'valveBlue');
+  check('blue first is wrong', !r.correct && r.step === 0);
+  r = advanceValve(advanceValve(advanceValve(0, 'valveRed').step, 'valveBlue').step, 'valveYellow');
+  check('full sequence completes', r.correct && r.complete && r.step === 3);
+  r = advanceValve(3, 'valveRed');
+  check('completed sequence stays complete', r.complete && r.step === 3);
+  eq('valve labels', [valveLabel('valveRed'), valveLabel('valveBlue'), valveLabel('valveYellow')].join('/'), 'Red valve/Blue valve/Yellow valve');
+}
+
+// --- Chapter 04: catalogue + checkpoints ----------------------------------
+{
+  const ch4 = chapterByNumber(4);
+  eq('chapter 4 title', ch4.title, 'Below the City');
+  eq('chapter 4 playable', ch4.status, 'playable');
+  eq('four playable chapters', playableChapters().length, 4);
+  for (const id of ['tunnel-entry', 'pressure-room', 'pressure-door', 'platform-west', 'platform-east', 'dock-arrival']) {
+    const cp = CHECKPOINTS[id];
+    check(`checkpoint ${id} exists (ch4, underground)`, !!cp && cp.chapter === 4 && cp.y === -2.2);
+  }
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);

@@ -8,7 +8,7 @@ Directed and Created by **Asef Elahiyari Tabrizi**
 
 VANESSA is an original browser game built with Three.js/WebGL. No dialogue, no combat mechanics, no copyrighted assets: the story is told through movement, light, rain and the world itself.
 
-## Playable now — Part I, Chapters 01–03
+## Playable now — Part I, Chapters 01–04
 
 This build is a complete, playable vertical slice of Part I:
 
@@ -17,8 +17,9 @@ This build is a complete, playable vertical slice of Part I:
 | 01 | **The Last Home** | Her house on a rainy night. A searchlight sweeps the window. The front door is watched — find the brass key and the back way out. |
 | 02 | **The Rain** | Wet streets, flooded puddles, passive humans under robot supervision, and two searchlight patrols. Crouch behind cars and let the light pass overhead. |
 | 03 | **The Hunters** | Robotic dogs hunt by sight, sound and smell in the alley. Drain the water around the breaker box, then throw the breaker — the noise pulls every hunter away from the maintenance gate. |
+| 04 | **Below the City** | Past the gate the rain stops. Crawl under the pipe, read the painted numbers, turn red → blue → yellow to raise the pressure door, ride the platform over the flooded pit — and meet the old submarine in its dock. |
 
-The full game is **100 chapters** — Part I (1–30), Part II (31–75), Part III (76–100) — all catalogued in the game (Chapter select) and in [docs/GDD.md](docs/GDD.md); chapters 04–100 are in production on the same engine, chapter by chapter.
+The full game is **100 chapters** — Part I (1–30), Part II (31–75), Part III (76–100) — all catalogued in the game (Chapter select) and in [docs/GDD.md](docs/GDD.md); chapters 05–100 are in production on the same engine, chapter by chapter.
 
 ## Controls
 
@@ -89,7 +90,7 @@ src/
   main.js             entry point / WebGL check
   core/               Input, SaveSystem (localStorage), AudioEngine (procedural)
   render/             Renderer (ACES, fog, env reflections, adaptive quality), Textures
-  world/              Level — house, rainy street, alley (Chapters 01–03)
+  world/              Level — house, street, alley, tunnels & dock (Chapters 01–04)
   entities/           Vanessa, patrol robots, robot dogs, passive humans
   game/               Game orchestrator, PlayerController, CameraDirector, Stealth math, Chapters catalogue
   ui/                 DOM menus / HUD / touch controls

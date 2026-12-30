@@ -10,6 +10,7 @@ import { PlayerController } from './PlayerController.js';
 import { CameraDirector } from './CameraDirector.js';
 import { Input } from '../core/Input.js';
 import { SaveSystem } from '../core/SaveSystem.js';
+import { advanceValve, valveLabel } from './Puzzles.js';
 import { AudioEngine } from '../core/AudioEngine.js';
 import { UI } from '../ui/UI.js';
 import { CHAPTERS, CHECKPOINTS, checkpoint as getCheckpoint } from './Chapters.js';
@@ -19,17 +20,19 @@ const PAGE_TEXTS = {
   page2: 'On the van roof, weighted with a stone: “THEY FORGOT HOW TO THINK.”',
   page3: 'Scratched into the alley wall: “INFORMATION IS POWER — and power is a kind of thirst.”',
 };
-const CHAPTER_START = { 1: 'house-start', 2: 'street-entry', 3: 'alley-entry' };
+const CHAPTER_START = { 1: 'house-start', 2: 'street-entry', 3: 'alley-entry', 4: 'tunnel-entry' };
 const CHAPTER_ZONE = {
   1: { audio: 'interior', rain: 0.28 },
   2: { audio: 'street', rain: 1.0 },
   3: { audio: 'alley', rain: 0.85 },
+  4: { audio: 'tunnel', rain: 0.0 },
 };
 
 function zoneAt(x) {
   if (x < -13.5) return 1;
   if (x < 45.5) return 2;
-  return 3;
+  if (x < 80) return 3;
+  return 4;
 }
 
 export class Game {
@@ -153,6 +156,31 @@ export class Game {
       if (R.backDoorPivot) R.backDoorPivot.rotation.y = 1.75;
       if (R.backDoorCollider) { R.backDoorCollider.y1 = 99; R.backDoorCollider.y2 = 100; }
     }
+    // Chapter 04: pressure-valve sequence, door and platform state
+    const vStep = f.valvesDone ? 3 : (f.valveStep || 0);
+    if (R.pipeStage !== undefined) R.pipeStage = vStep;
+    const vIds = ['valveRed', 'valveBlue', 'valveYellow'];
+    vIds.forEach((vid, i) => {
+      const done = f.valvesDone || vStep > i;
+      if (R.valveSpinTarget) R.valveSpinTarget[vid] = done ? Math.PI * 4 : 0;
+      if (setup && R.valveSpinCur && R.valveWheels && R.valveWheels[vid]) {
+        R.valveSpinCur[vid] = R.valveSpinTarget[vid];
+        R.valveWheels[vid].rotation.z = R.valveSpinCur[vid];
+      }
+    });
+    if (R.pressureDoor) {
+      R.pressureDoor.target = f.valvesDone ? 1 : 0;
+      if (setup) R.pressureDoor.amount = f.valvesDone ? 1 : 0;
+      if (f.valvesDone && R.doorLightMat) R.doorLightMat.emissive.set(0x2aff66);
+    }
+    if (R.platform) {
+      const east = f.platformSide === 'east';
+      R.platform.cx = R.platform.tx = east ? R.platform.eastX : R.platform.westX;
+      R.platform.group.position.x = R.platform.cx;
+      R.platform.collider.x1 = R.platform.cx - 0.9;
+      R.platform.collider.x2 = R.platform.cx + 0.9;
+      R.platformLeverTilt = east ? 0.55 : -0.55;
+    }
     for (const [id, mesh] of Object.entries(R.pages || {})) {
       mesh.visible = !this.save.state.pages.includes(id);
     }
@@ -265,6 +293,39 @@ export class Game {
           this.audio.locked();
           this.ui.setHint('Dead. No power reaches the gate.', 3400);
         },
+      },
+      {
+        id: 'valveRed', anchor: A.valveRed, near: near(A.valveRed, 1.3),
+        label: () => this.flags.valvesDone ? null : valveLabel('valveRed'),
+        run: () => this.turnValve('valveRed'),
+      },
+      {
+        id: 'valveBlue', anchor: A.valveBlue, near: near(A.valveBlue, 1.3),
+        label: () => this.flags.valvesDone ? null : valveLabel('valveBlue'),
+        run: () => this.turnValve('valveBlue'),
+      },
+      {
+        id: 'valveYellow', anchor: A.valveYellow, near: near(A.valveYellow, 1.3),
+        label: () => this.flags.valvesDone ? null : valveLabel('valveYellow'),
+        run: () => this.turnValve('valveYellow'),
+      },
+      {
+        id: 'pressureDoor', anchor: A.pressureDoor, near: near(A.pressureDoor, 1.5),
+        label: () => (this.level.refs.pressureDoor && this.level.refs.pressureDoor.target > 0.5) ? null : 'Pressure door',
+        run: () => {
+          this.audio.locked();
+          this.ui.setHint('Sealed. Three wheel-lights on the wall stay dark — pressure has to build somewhere first.', 3800);
+        },
+      },
+      {
+        id: 'platLeverW', anchor: A.platLeverW, near: near(A.platLeverW, 1.3),
+        label: () => 'Platform lever',
+        run: () => this.usePlatformLever('east'),
+      },
+      {
+        id: 'platLeverE', anchor: A.platLeverE, near: near(A.platLeverE, 1.3),
+        label: () => 'Platform lever',
+        run: () => this.usePlatformLever('west'),
       },
     ];
   }
@@ -430,6 +491,7 @@ export class Game {
     if (zone) this.audio.setZone(zone.audio);
     if (n === 2) this.ui.setHint('Stay low behind the cars. The patrols carry the light — let it pass overhead.', 5200);
     if (n === 3) this.ui.setHint('Dogs hunt by sound and smell. Crouch. Still. Let them pass.', 5200);
+    if (n === 4) this.ui.setHint('Below the rain, the halls smell of iron and oil. The city writes its instructions on the walls here.', 5600);
     this.ui.refreshMenu({ hasSave: true, unlocked: this.save.state.unlocked });
   }
 
@@ -443,10 +505,52 @@ export class Game {
     this.ui.setHint('The maintenance gate grinds open. Below, the rain goes quiet.', 4600);
   }
 
+  // Chapter 04 water-pressure puzzle: the painted order is the only key.
+  turnValve(id) {
+    if (this.flags.valvesDone) return;
+    const R = this.level.refs;
+    const res = advanceValve(this.flags.valveStep || 0, id);
+    if (res.correct) {
+      this.flags.valveStep = res.step;
+      if (R.valveSpinTarget) R.valveSpinTarget[id] = Math.PI * 4;
+      this.audio.valve();
+      this.ui.setHint(res.complete ? 'Third wheel shut. Somewhere below, pressure answers.' : 'The wheel turns. The pipe-run lights a little brighter.', 3000);
+    } else {
+      this.flags.valveStep = 0;
+      if (R.valveSpinTarget) for (const k of Object.keys(R.valveSpinTarget)) R.valveSpinTarget[k] = 0;
+      this.audio.locked();
+      this.ui.setHint('The pressure vents with a shriek. Pipes knock — the sequence starts over.', 3800);
+    }
+    if (R.pipeStage !== undefined) R.pipeStage = this.flags.valveStep;
+    this.persistFlags();
+    if (res.complete) this.completeValves();
+  }
+
+  completeValves() {
+    this.flags.valvesDone = true;
+    this.persistFlags();
+    const R = this.level.refs;
+    if (R.pressureDoor) R.pressureDoor.target = 1;
+    if (R.doorLightMat) R.doorLightMat.emissive.set(0x2aff66);
+    this.audio.gate();
+    this.ui.setHint('Three wheels sigh shut. The pressure door grinds upward.', 4400);
+    this.reachCheckpoint('pressure-door', 4);
+  }
+
+  usePlatformLever(side) {
+    const R = this.level.refs;
+    if (!R.platform) return;
+    R.platform.tx = side === 'east' ? R.platform.eastX : R.platform.westX;
+    R.platformLeverTilt = side === 'east' ? 0.55 : -0.55;
+    this.flags.platformSide = side;
+    this.persistFlags();
+    this.audio.clunk();
+  }
+
   endSlice() {
     this.flags.sliceEnded = true;
     this.persistFlags();
-    this.save.write({ checkpoint: 'gate', chapter: 3, pos: { x: this.player.x, y: this.player.y } });
+    this.save.write({ checkpoint: 'dock-arrival', chapter: 4, pos: { x: this.player.x, y: this.player.y } });
     this.state = 'ended';
     this.ui.setTouchVisible(false);
     this.ui.setPrompt(null);
@@ -469,6 +573,18 @@ export class Game {
     if (zone === 2 && st.chapter < 2 && x > -13.6) this.enterChapter(2, 'street-entry');
     else if (zone === 2 && st.chapter === 2 && st.checkpoint === 'street-entry' && x > 20) this.reachCheckpoint('street-mid', 2);
     if (zone === 3 && st.chapter < 3 && x > 45.8) this.enterChapter(3, 'alley-entry');
+    if (zone === 4 && st.chapter < 4 && x > 80) {
+      // Returning players who finished the old slice at the gate continue below.
+      if (this.flags.sliceEnded) { this.flags.sliceEnded = false; this.persistFlags(); }
+      this.enterChapter(4, 'tunnel-entry');
+    } else if (zone === 4 && st.chapter === 4) {
+      if (st.checkpoint === 'tunnel-entry' && x > 100.5) this.reachCheckpoint('pressure-room', 4);
+      else if (st.checkpoint === 'pressure-room' && x > 120.5) this.reachCheckpoint('platform-west', 4);
+      else if (st.checkpoint === 'platform-west' && x > 133.5) this.reachCheckpoint('platform-east', 4);
+    }
+
+    // Flooded pit: falling in returns Vanessa to the last dry checkpoint
+    if (x > 123.5 && x < 132.5 && this.player.y < -3.45) this.respawn(true);
 
     // Chapter 01 window cinematic (once)
     if (!this.flags.windowSeen && x > -32.2 && x < -28.6 && this.player.y < 0.6) {
@@ -481,8 +597,8 @@ export class Game {
       this.audio.thunder();
     }
 
-    // End of the playable slice
-    if (!this.flags.sliceEnded && x > 79.4) this.endSlice();
+    // End of the playable slice (Chapter 04 dock arrival)
+    if (!this.flags.sliceEnded && x > 152.5) this.endSlice();
 
     // Periodic autosave of playtime
     this._saveTimer += dt;
@@ -578,6 +694,13 @@ export class Game {
 
       // Broken-door flag isn't persisted mid-swing; puzzle flags already are.
       this.level.update(dt, t);
+      // Chapter 04 moving platform carries Vanessa with the deck
+      const plat = this.level.refs.platform;
+      if (this.state === 'playing' && plat && plat.dx && this.player.grounded
+          && Math.abs(this.player.y + 2.2) < 0.3
+          && this.player.x > plat.collider.x1 - 0.35 && this.player.x < plat.collider.x2 + 0.35) {
+        this.player.pos.x += plat.dx;
+      }
       this.level.refs.followShadow(this.player.x);
       this.updateTriggers(dt);
       this.camera.update(dt, this.player.pos, this.player.vel.x, this.player.facing);

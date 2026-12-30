@@ -6,9 +6,10 @@ import * as THREE from 'three';
 
 // Zone framing by world X (matches Level geography).
 const FRAMING = [
-  { until: -13.5, z: 8.6, yOff: 1.55, lookY: 1.5 },   // house interior (dollhouse cutaway)
-  { until: 45.5, z: 10.2, yOff: 1.7, lookY: 1.6 },    // rainy street
-  { until: Infinity, z: 9.0, yOff: 1.6, lookY: 1.55 }, // alley
+  { until: -13.5, z: 8.6, yOff: 1.55, lookY: 1.5, minY: 1.35 },   // house interior (dollhouse cutaway)
+  { until: 45.5, z: 10.2, yOff: 1.7, lookY: 1.6, minY: 1.35 },    // rainy street
+  { until: 80, z: 9.0, yOff: 1.6, lookY: 1.55, minY: 1.35 },      // alley
+  { until: Infinity, z: 11.5, yOff: 1.2, lookY: -1.2, minY: -3.4 }, // tunnels & dock (wider, lower)
 ];
 
 function framingAt(x) {
@@ -50,7 +51,7 @@ export class CameraDirector {
       const lookahead = facing * 0.9 + THREE.MathUtils.clamp(playerVelX * 0.22, -0.8, 0.8);
       tx += lookahead * 0.35;
       this.focus.x += (tx - this.focus.x) * Math.min(1, dt * 3.2);
-      const ty = Math.max(1.35, playerPos.y + f.yOff);
+      const ty = Math.max(f.minY ?? 1.35, playerPos.y + f.yOff);
       this.focus.y += (ty - this.focus.y) * Math.min(1, dt * 2.6);
       this.focus.z = 0;
       if (this.reveal > 0) this.reveal = Math.max(0, this.reveal - dt / 3.2);

@@ -28,6 +28,7 @@ export class PlayerController {
     this._stepAcc = 0;
     this._coyote = 0;
     this._jumpBuffer = 0;
+    this.minY = (colliders.length ? Math.min(...colliders.map((c) => c.y1)) : 0) - 2;
   }
 
   get height() { return THREE.MathUtils.lerp(this.standH, this.crouchH, this.crouch01); }
@@ -177,8 +178,10 @@ export class PlayerController {
         // else: horizontal penetration — X resolution next frame pushes out.
       }
     }
-    // World floor safety (level geometry should always provide colliders)
-    if (this.pos.y < -2) { this.pos.y = 0; this.vel.y = 0; this.grounded = true; }
+    // World floor safety (level geometry should always provide colliders).
+    // minY derives from the lowest collider in the world (-2 pre-tunnel,
+    // -4.65 with the Chapter 04 pit), so underground floors work too.
+    if (this.pos.y < this.minY) { this.pos.y = this.minY; this.vel.y = 0; this.grounded = true; }
 
     if (this.grounded && !wasGrounded && prevVy < -3 && this.hooks.onLand) this.hooks.onLand();
 

@@ -3,6 +3,45 @@
 All notable changes. Versions follow the playable slice; chapter catalogue
 entries marked "catalogued" are designed and tracked, not yet playable.
 
+## [0.3.0] — 2026-12-30
+
+Chapter 04 — *Below the City* is now playable (incremental extension of the
+01–03 slice; saves from 0.2.0 continue at the gate and descend).
+
+### Added
+- Full tunnel/dock level beyond the maintenance gate (x 84–154): descending
+  stairs, crawl pipe (crouch to pass), wall signage in the creator's voice
+  (`SECTOR 7 — SUB-BASEMENT`, `WATCH YOUR HEAD`, `PRESSURE ROUTE`), teal work
+  lamps (one faulty), cover crates/barrels.
+- Water-pressure puzzle: three coloured valves (red → blue → yellow, painted
+  order) light a pipe-run and raise the pressure door; a wrong wheel vents
+  and resets the sequence (`src/game/Puzzles.js`, unit-tested).
+- Moving platform over a flooded pit with cause/effect levers on both banks,
+  pit ladders as escape routes, and falling-in-the-water respawn to the last
+  dry checkpoint.
+- Submarine dock reveal (old submarine, lit portholes, wet dock) as the new
+  slice end point; end card updated. Six new checkpoints (`tunnel-entry` …
+  `dock-arrival`), tunnel music zone, wider/lower tunnel camera framing,
+  rain fades out underground.
+- Headless route QA for Chapter 04 (25 checks): stairs, crawl pipe, valve
+  logic, door, platform carry, pit fall/ladder, dock arrival, Ch01–03
+  regression spot-checks.
+
+### Fixed
+- `PlayerController` world-floor safety was hard-coded at y = −2 (pre-tunnel
+  assumption) and teleported Vanessa to y = 0 underground; the floor now
+  derives from the world's lowest collider.
+- Crawl-pipe collider spanned floor-to-pipe (a wall); it now spans only the
+  pipe body, so crouching genuinely slips under while standing does not.
+- Platform levers/barrels blocked the 2D walkway lane; they are front/back
+  plane props reached by proximity instead.
+
+### Notes
+- No enemies in the tunnels yet — Chapter 04 is the quiet descent; the
+  submarine (Ch05) is the next production step.
+- Tests: 67 unit tests pass; route QA 25/25. Rendered visuals still await a
+  real-browser pass (no browser in the build sandbox).
+
 ## [0.2.0] — 2026-12-30
 
 Full-story catalogue + friend-share build (incremental update; no existing

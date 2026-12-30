@@ -21,7 +21,7 @@ export const CHAPTERS = [
   { n: 1, title: 'The Last Home', loc: "Vanessa's house", status: 'playable', summary: 'Rain. A searchlight sweeps the window. Vanessa finds a hidden way out.' },
   { n: 2, title: 'The Rain', loc: 'Residential streets', status: 'playable', summary: 'Heavy rain, wet asphalt, robot patrols. Cross the street unseen.' },
   { n: 3, title: 'The Hunters', loc: 'Alleyways & maintenance gate', status: 'playable', summary: 'Robotic dogs hunt by sound and smell. Drain the water, throw the breaker, slip the gate.' },
-  P(4, 'Below the City', 'Underground drainage & maintenance tunnels'),
+  { n: 4, title: 'Below the City', loc: 'Underground drainage & maintenance tunnels', status: 'playable', summary: 'Past the gate, the rain stops. Three painted valves guard a pressure door; a flooded pit and an old submarine dock wait below.' },
   P(5, 'The Hidden Submarine', 'Abandoned underground submarine station'),
   P(6, 'Descent', 'Inside the submarine'),
   P(7, 'The Hunt Below', 'Deep ocean'),
@@ -140,6 +140,12 @@ export const CHECKPOINTS = {
   'street-mid': { x: 20.5, y: 0, facing: 1, chapter: 2 },
   'alley-entry': { x: 47.5, y: 0, facing: 1, chapter: 3 },
   'gate': { x: 75.5, y: 0, facing: 1, chapter: 3 },
+  'tunnel-entry': { x: 85, y: -2.2, facing: 1, chapter: 4 },
+  'pressure-room': { x: 101.5, y: -2.2, facing: 1, chapter: 4 },
+  'pressure-door': { x: 119.5, y: -2.2, facing: 1, chapter: 4 },
+  'platform-west': { x: 121.5, y: -2.2, facing: 1, chapter: 4 },
+  'platform-east': { x: 134.5, y: -2.2, facing: 1, chapter: 4 },
+  'dock-arrival': { x: 150, y: -2.2, facing: 1, chapter: 4 },
 };
 
 export function checkpoint(id) {

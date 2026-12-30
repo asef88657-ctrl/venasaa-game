@@ -631,14 +631,269 @@ export function buildLevel(scene) {
       refs.gateCollider.y1 = refs.gateOpenAmount > 0.65 ? 99 : 0;
       refs.gateCollider.y2 = refs.gateOpenAmount > 0.65 ? 100 : 3.0;
     });
-    // Descending stairs into darkness beyond the gate
-    for (let i = 0; i < 6; i++) {
-      box(alley, 0.65, 0.22, 4.2, 78.5 + i * 0.62, -0.22 * (i + 1), -0.1, M.concreteDark, { collide: i === 0 });
+    // Descending stairs into the Chapter 04 tunnels (floor y=-2.2)
+    for (let i = 0; i < 10; i++) {
+      box(alley, 0.65, 0.22, 4.2, 78.5 + i * 0.62, -0.22 * (i + 1), -0.1, M.concreteDark, { collide: true });
     }
-    box(alley, 0.4, 4, 5.4, 82.6, -1.2, -0.1, M.concreteDark, { collide: true, occlude: true }); // end wall behind stairs
-    const darkPlane = new THREE.Mesh(new THREE.PlaneGeometry(5.4, 3.6), new THREE.MeshBasicMaterial({ color: 0x000000 }));
-    darkPlane.position.set(82.35, 0.6, -0.1); darkPlane.rotation.y = -Math.PI / 2;
-    alley.add(darkPlane);
+  }
+
+
+  // =====================================================================
+  // CHAPTER 04 — BELOW THE CITY (tunnels & submarine dock, x 84..154)
+  // Floor y=-2.2. Crawl pipe, disguised pressure puzzle, moving platform
+  // over a flooded pit, and the dock reveal at the east end.
+  // =====================================================================
+  const tunnel = new THREE.Group(); group.add(tunnel);
+  refs.pipeStage = 0;
+  refs.pipeMats = [];
+  refs.valveWheels = {};
+  refs.valveSpinTarget = { valveRed: 0, valveBlue: 0, valveYellow: 0 };
+  refs.valveSpinCur = { valveRed: 0, valveBlue: 0, valveYellow: 0 };
+  {
+    const TY = -2.2; // tunnel floor level
+    // Floors: west segment, flooded pit bottom, east segment (dock road)
+    box(tunnel, 40, 0.35, 6.4, 104, TY - 0.35, -0.1, M.concrete, { collide: true }); // x 84..124
+    box(tunnel, 8, 0.35, 6.4, 128, TY - 2.45, -0.1, M.concreteDark, { collide: true }); // pit floor top -4.3
+    box(tunnel, 22, 0.35, 6.4, 143, TY - 0.35, -0.1, M.concrete, { collide: true }); // x 132..154
+    const pitWater = new THREE.Mesh(new THREE.PlaneGeometry(7.6, 3.4), M.puddle);
+    pitWater.rotation.x = -Math.PI / 2; pitWater.position.set(128, TY - 2.12, -0.9);
+    tunnel.add(pitWater);
+    // Back walls: tunnel run to x=140, then the wider dock chamber
+    box(tunnel, 57, 4.6, 0.4, 111.5, TY, -3.3, M.brickDark, { occlude: true });
+    box(tunnel, 16, 5.4, 0.4, 148, TY, -6.3, M.brickDark, { occlude: true });
+    box(tunnel, 14, 1.6, 0.08, 147, TY, 2.6, M.rust, { occlude: true }); // broken fence, chamber front
+    // Pilasters + ceiling beams
+    for (let px = 88; px <= 152; px += 8) {
+      box(tunnel, 0.55, 3.7, 0.3, px, TY, -3.05, M.concreteDark, {});
+      box(tunnel, 0.3, 0.35, 6.6, px, 1.15, -0.1, M.darkMetal, {});
+    }
+    box(tunnel, 72, 0.35, 6.8, 119, 1.5, -0.1, M.concreteDark, {}); // ceiling slab
+    // Wall pipes (long run) + verticals
+    const longPipe = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 68, 10), M.pipe);
+    longPipe.rotation.z = Math.PI / 2; longPipe.position.set(118, TY + 1.7, -3.05); longPipe.castShadow = true;
+    tunnel.add(longPipe);
+    for (const px of [92, 104, 116, 128, 140]) {
+      const vp = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 3.6, 8), M.pipe);
+      vp.position.set(px, TY + 1.8, -3.12); tunnel.add(vp);
+    }
+    // Crawl pipe: a fat pipe crosses the walkway; Vanessa must crouch under it
+    const crawlPipe = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 6.4, 16), M.rust);
+    crawlPipe.rotation.x = Math.PI / 2; crawlPipe.position.set(96, TY + 1.25, -0.1); crawlPipe.castShadow = true;
+    tunnel.add(crawlPipe);
+    colliders.push({ x1: 95.55, x2: 96.45, y1: TY + 0.75, y2: TY + 1.75 }); // pipe body only: crouch (0.66) slips under, standing (1.06) does not
+    // Tunnel lamps (teal work lights; one faulty at the pit)
+    refs.tunnelLamps = [];
+    for (const lx of [90, 106, 122, 138, 150]) {
+      const fixMat = new THREE.MeshStandardMaterial({ color: 0x14201c, emissive: 0x8fd8c8, emissiveIntensity: 2 });
+      const fix = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.1, 0.22), fixMat);
+      fix.position.set(lx, TY + 3.6, -1.4); tunnel.add(fix);
+      const li = new THREE.PointLight(0x8fd8c8, 11, 12, 2);
+      li.position.set(lx, TY + 3.35, -0.9); tunnel.add(li);
+      refs.tunnelLamps.push({ light: li, mat: fixMat, base: 11, faulty: lx === 122, phase: lx });
+    }
+    animated.push((dt, t) => {
+      for (const L of refs.tunnelLamps) {
+        let f = 0.95 + Math.sin(t * 9 + L.phase) * 0.04;
+        if (L.faulty && (t + L.phase) % 4.1 < 0.35) f = 0.25;
+        L.light.intensity = L.base * f;
+        L.mat.emissiveIntensity = 2 * f;
+      }
+    });
+    // Signs (environmental text, discovered never explained)
+    wallSign(['SECTOR 7 — SUB-BASEMENT'], 5.2, 1.0, 88, TY + 1.9, -3.07, { bg: '#12161c', fg: '#9fb4c4', font: 76, seed: 41 }, tunnel);
+    wallSign(['WATCH YOUR HEAD'], 3.4, 0.9, 93.5, TY + 1.55, -3.07, { bg: '#171410', fg: '#c2b294', font: 84, seed: 43 }, tunnel);
+    wallSign(['PRESSURE ROUTE', 'RED — BLUE — YELLOW'], 6.2, 1.5, 108, TY + 2.15, -3.07, { bg: '#10141a', fg: '#aebfd2', font: 84, sub: 52, seed: 47 }, tunnel);
+    wallSign(['SUBMARINE DOCK', 'RESTRICTED — SECTOR 7'], 5.4, 1.3, 142, TY + 2.3, -3.07, { bg: '#12161c', fg: '#a9bccd', font: 80, sub: 48, seed: 53 }, tunnel);
+
+    // Cover crates in the puzzle room
+    box(tunnel, 0.62, 0.55, 0.62, 103.5, TY, 0.35, M.wood, { collide: true, occlude: true });
+    box(tunnel, 0.62, 0.55, 0.62, 103.5, TY + 0.55, 0.35, M.woodDark, { collide: true, occlude: true });
+    box(tunnel, 0.62, 0.55, 0.62, 111.5, TY, 0.3, M.wood, { collide: true, occlude: true });
+    for (const [bx2, bz2] of [[107, -1.6], [115.5, -1.4]]) {
+      const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.9, 14), M.rust);
+      barrel.position.set(bx2, TY + 0.45, bz2); barrel.castShadow = true; tunnel.add(barrel);
+      // Barrels sit against the back wall (z=-1.4..-1.6): visual cover only,
+      // the 2D lane in front of them stays walkable.
+    }
+
+    // --- Pressure puzzle: three coloured valves + glowing pipe run ---
+    const valveDefs = [
+      ['valveRed', 102, 0x8a2a22, '#6e1b16', '1'],
+      ['valveBlue', 108, 0x22507a, '#173a5c', '2'],
+      ['valveYellow', 114, 0x8a6a1e, '#66501a', '3'],
+    ];
+    for (const [vid, vx, wheelColor, plaqueBg, num] of valveDefs) {
+      const wheelMat = new THREE.MeshStandardMaterial({ color: wheelColor, roughness: 0.45, metalness: 0.6, emissive: wheelColor, emissiveIntensity: 0.25 });
+      const wheel = new THREE.Group(); wheel.position.set(vx, TY + 0.9, -2.92);
+      const rim = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.04, 8, 20), wheelMat);
+      rim.castShadow = true; wheel.add(rim);
+      for (let s = 0; s < 3; s++) {
+        const spoke = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.045, 0.045), wheelMat);
+        spoke.rotation.z = s * Math.PI / 3; wheel.add(spoke);
+      }
+      const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.3, 8), M.pipe);
+      stem.rotation.x = Math.PI / 2; stem.position.z = -0.14; wheel.add(stem);
+      tunnel.add(wheel);
+      refs.valveWheels[vid] = wheel;
+      const plaqueTex = signTexture([num], { w: 128, h: 128, bg: plaqueBg, fg: '#f3e2c7', font: 92, seed: vx });
+      const plaque = new THREE.Mesh(new THREE.PlaneGeometry(0.34, 0.34),
+        new THREE.MeshStandardMaterial({ map: plaqueTex, roughness: 0.6, emissive: 0xffffff, emissiveMap: plaqueTex, emissiveIntensity: 0.3 }));
+      plaque.position.set(vx, TY + 1.55, -3.06);
+      tunnel.add(plaque);
+    }
+    animated.push((dt) => {
+      for (const vid of Object.keys(refs.valveWheels)) {
+        const cur = refs.valveSpinCur[vid] + ((refs.valveSpinTarget[vid] || 0) - refs.valveSpinCur[vid]) * Math.min(1, dt * 3);
+        refs.valveSpinCur[vid] = cur;
+        refs.valveWheels[vid].rotation.z = cur;
+      }
+    });
+    // Glowing pipe segments between the valves and the door
+    const segRanges = [[99, 105], [105, 111], [111, 118]];
+    for (const [sx1, sx2] of segRanges) {
+      const segMat = new THREE.MeshStandardMaterial({ color: 0x2e3438, roughness: 0.4, metalness: 0.7, emissive: 0x2affc4, emissiveIntensity: 0.08 });
+      const seg = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, sx2 - sx1, 10), segMat);
+      seg.rotation.z = Math.PI / 2;
+      seg.position.set((sx1 + sx2) / 2, TY + 0.9, -3.04);
+      tunnel.add(seg);
+      refs.pipeMats.push(segMat);
+    }
+    animated.push((dt) => {
+      refs.pipeMats.forEach((m, i) => {
+        const target = (refs.pipeStage || 0) > i ? 1.7 : 0.08;
+        m.emissiveIntensity += (target - m.emissiveIntensity) * Math.min(1, dt * 4);
+      });
+    });
+
+    // --- Pressure door at x=118 ---
+    box(tunnel, 0.5, 3.4, 0.5, 118, TY, -2.35, M.concreteDark, { occlude: true });
+    box(tunnel, 0.5, 3.4, 0.5, 118, TY, 2.15, M.concreteDark, { occlude: true });
+    box(tunnel, 0.45, 0.55, 5.2, 118, TY + 3.05, -0.1, M.concreteDark, {});
+    const pDoor = new THREE.Mesh(new THREE.BoxGeometry(0.22, 2.9, 3.9), M.rust);
+    pDoor.position.set(118, TY + 1.45, -0.1); pDoor.castShadow = true; pDoor.receiveShadow = true;
+    tunnel.add(pDoor);
+    for (let i = 0; i < 6; i++) {
+      const rib = new THREE.Mesh(new THREE.BoxGeometry(0.06, 2.8, 0.12), M.darkMetal);
+      rib.position.set(-0.15, 0, -1.65 + i * 0.66); pDoor.add(rib);
+    }
+    const pDoorCollider = { x1: 117.8, x2: 118.2, y1: TY, y2: TY + 2.9 };
+    colliders.push(pDoorCollider);
+    refs.doorLightMat = new THREE.MeshStandardMaterial({ color: 0x220a08, emissive: 0xff3b2a, emissiveIntensity: 2 });
+    const dl = new THREE.Mesh(new THREE.SphereGeometry(0.07, 10, 8), refs.doorLightMat);
+    dl.position.set(117.6, TY + 3.25, -2.0); tunnel.add(dl);
+    refs.pressureDoor = { mesh: pDoor, collider: pDoorCollider, amount: 0, target: 0 };
+    animated.push((dt) => {
+      const D = refs.pressureDoor;
+      D.amount += (D.target - D.amount) * Math.min(1, dt * 0.8);
+      D.mesh.position.y = TY + 1.45 + D.amount * 2.75;
+      const open = D.amount > 0.65;
+      D.collider.y1 = open ? 99 : TY;
+      D.collider.y2 = open ? 100 : TY + 2.9;
+    });
+
+    // --- Moving platform over the flooded pit (x 124..132) ---
+    const platGroup = new THREE.Group();
+    const deck = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.18, 1.6), M.darkMetal);
+    deck.position.set(0, TY - 0.09, 0); deck.castShadow = true; deck.receiveShadow = true;
+    platGroup.add(deck);
+    const platEdgeMat = new THREE.MeshStandardMaterial({ color: 0x1a1206, emissive: 0xffb84d, emissiveIntensity: 1.6 });
+    for (const ex of [-0.8, 0.8]) {
+      const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 8), platEdgeMat);
+      bulb.position.set(ex, TY + 0.12, 0.72); platGroup.add(bulb);
+    }
+    const platCollider = { x1: 124.3, x2: 126.1, y1: TY - 0.18, y2: TY };
+    colliders.push(platCollider);
+    refs.platform = { group: platGroup, collider: platCollider, cx: 125.2, tx: 125.2, dx: 0, westX: 125.2, eastX: 130.9 };
+    platGroup.position.set(125.2, 0, 0);
+    tunnel.add(platGroup);
+    refs.platformLevers = [];
+    refs.platformLeverTilt = 0;
+    for (const lx of [122.7, 133.3]) {
+      box(tunnel, 0.42, 0.9, 0.42, lx, TY, 0.85, M.darkMetal, {}); // pedestal in front plane; lever reached by proximity, lane stays clear
+      const handle = new THREE.Group(); handle.position.set(lx, TY + 0.95, 0.85);
+      const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.45, 8), M.rust);
+      arm.geometry.translate(0, 0.22, 0); handle.add(arm);
+      const grip = new THREE.Mesh(new THREE.SphereGeometry(0.055, 10, 8), new THREE.MeshStandardMaterial({ color: 0x8a2a22, roughness: 0.5 }));
+      grip.position.y = 0.45; arm.add(grip);
+      handle.rotation.x = 0.5;
+      tunnel.add(handle);
+      refs.platformLevers.push(handle);
+    }
+    animated.push((dt) => {
+      const P = refs.platform;
+      const prev = P.cx;
+      const dist = P.tx - P.cx;
+      const step = Math.sign(dist) * Math.min(Math.abs(dist), 1.5 * dt);
+      P.cx += step;
+      P.dx = P.cx - prev;
+      P.group.position.x = P.cx;
+      P.collider.x1 = P.cx - 0.9;
+      P.collider.x2 = P.cx + 0.9;
+      for (const h of refs.platformLevers) {
+        h.rotation.x += ((refs.platformLeverTilt || 0) - h.rotation.x) * Math.min(1, dt * 6);
+      }
+    });
+    // Pit ladders (escape routes at both banks)
+    ladders.push({ x: 124.05, y1: TY - 2.1, y2: TY });
+    ladders.push({ x: 131.95, y1: TY - 2.1, y2: TY });
+    for (const lx of [124.05, 131.95]) {
+      for (const off of [-0.22, 0.22]) {
+        const rail = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 2.3, 8), M.rust);
+        rail.position.set(lx + off, TY - 1.05, 0.5); tunnel.add(rail);
+      }
+      for (let ry = TY - 1.95; ry < TY - 0.05; ry += 0.3) {
+        const rung = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.44, 8), M.rust);
+        rung.rotation.z = Math.PI / 2;
+        rung.position.set(lx, ry, 0.5); tunnel.add(rung);
+      }
+    }
+
+    // --- Submarine dock reveal (x 140..154) ---
+    {
+      const sub = new THREE.Group();
+      const hullMat = new THREE.MeshStandardMaterial({ color: 0x2b333b, roughness: 0.5, metalness: 0.6, envMapIntensity: 0.5 });
+      const hull = new THREE.Mesh(new THREE.CylinderGeometry(2, 2, 14, 22), hullMat);
+      hull.rotation.z = Math.PI / 2; hull.position.set(147, TY + 1.3, -4.8); hull.castShadow = true;
+      sub.add(hull);
+      const nose = new THREE.Mesh(new THREE.SphereGeometry(2, 20, 14), hullMat);
+      nose.scale.set(1.6, 1, 1); nose.position.set(154, TY + 1.3, -4.8); sub.add(nose);
+      const tower = new THREE.Mesh(new THREE.BoxGeometry(3.4, 1.1, 1.5), hullMat);
+      tower.position.set(146, TY + 3.4, -4.8); tower.castShadow = true; sub.add(tower);
+      const scope = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.9, 8), M.darkMetal);
+      scope.position.set(145.2, TY + 4.2, -4.8); sub.add(scope);
+      const portMat = new THREE.MeshBasicMaterial({ color: 0xffd9a0 });
+      for (let i = 0; i < 6; i++) {
+        const port = new THREE.Mesh(new THREE.CircleGeometry(0.16, 14), portMat);
+        port.position.set(141.5 + i * 2.1, TY + 1.6, -2.78); sub.add(port);
+      }
+      tunnel.add(sub);
+      const dockWater = new THREE.Mesh(new THREE.PlaneGeometry(12, 2.2), M.puddle);
+      dockWater.rotation.x = -Math.PI / 2; dockWater.position.set(147, TY + 0.03, -4.6);
+      tunnel.add(dockWater);
+      const dockLight = new THREE.PointLight(0xffc98a, 12, 13, 2);
+      dockLight.position.set(147, TY + 3.2, -2.6); tunnel.add(dockLight);
+      // Scaffold in front of the hull
+      box(tunnel, 5, 0.15, 1.1, 145, TY + 1.15, -2.5, M.darkMetal, {});
+      box(tunnel, 0.12, 1.2, 0.12, 142.8, TY, -2.5, M.darkMetal, {});
+      box(tunnel, 0.12, 1.2, 0.12, 147.2, TY, -2.5, M.darkMetal, {});
+    }
+    // Dock end wall + door face
+    box(tunnel, 0.4, 5.4, 9.5, 154, TY, -1.2, M.concreteDark, { collide: true, occlude: true });
+    const dockSignTex = signTexture(['DOCK 1'], { w: 512, h: 256, bg: '#14181e', fg: '#c8b98a', font: 120, seed: 61 });
+    const dockSign = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 2.1),
+      new THREE.MeshStandardMaterial({ map: dockSignTex, roughness: 0.7, emissive: 0xffffff, emissiveMap: dockSignTex, emissiveIntensity: 0.18 }));
+    dockSign.position.set(153.75, TY + 1.9, -1.6); dockSign.rotation.y = -Math.PI / 2;
+    tunnel.add(dockSign);
+    // Chamber drips
+    for (const dx2 of [143.5, 149]) {
+      const drip = new THREE.Mesh(new THREE.SphereGeometry(0.022, 6, 6), new THREE.MeshBasicMaterial({ color: 0x9fc2dd }));
+      drip.position.set(dx2, TY + 3.2, -2.7); tunnel.add(drip);
+      animated.push((dt, t) => {
+        const ph = ((t * 0.4) + dx2 * 0.13) % 1;
+        drip.position.y = TY + 3.4 - ph * ph * 3.3;
+        drip.visible = ph < 0.92;
+      });
+    }
   }
 
   // Foreground framing silhouettes at zone seams (depth, composed wide)
@@ -693,6 +948,7 @@ export function buildLevel(scene) {
     rainGeo.attributes.position.needsUpdate = true;
     rainPoints.position.x = Math.round(rainTarget.x / 6) * 6;
     rainMat.opacity = 0.55 * rainTarget.intensity;
+    rainPoints.visible = rainTarget.intensity > 0.04;
     // splashes on the ground near the camera focus
     splashTimer -= dt;
     if (splashTimer <= 0 && rainTarget.intensity > 0.3) {
@@ -793,6 +1049,12 @@ export function buildLevel(scene) {
     page3: { x: 74.6, y: 0.55 },
     gate: { x: 77.4, y: 1.4 },
     vanPageHint: { x: 29, y: 1.2 },
+    valveRed: { x: 102, y: -1.3 },
+    valveBlue: { x: 108, y: -1.3 },
+    valveYellow: { x: 114, y: -1.3 },
+    pressureDoor: { x: 118, y: -1.4 },
+    platLeverW: { x: 122.7, y: -1.6 },
+    platLeverE: { x: 133.3, y: -1.6 },
   };
 
   function update(dt, t) {

@@ -1,13 +1,13 @@
 # VANESSA — Test Report
 
-Latest run: 2026-12-30 · version 0.2.0 · sandbox (Node 22, no browser)
+Latest run: 2026-12-30 · version 0.3.0 · sandbox (Node 22, no browser)
 
-## Automated unit tests — `npm test` ✅ 51 passed, 0 failed
+## Automated unit tests — `npm test` ✅ 67 passed, 0 failed
 
 Covers, without any rendering dependency:
 
 - **Chapter catalogue:** exactly 100 chapters, numbers 1–100 contiguous,
-  every title/location present, playable slice = Chapters 1–3,
+  every title/location present, playable slice = Chapters 1–4,
   Part II/III boundary titles (31 *The Heavy Arm*, 75 *The Last Door*,
   100 *Vanessa*), Part tags present for 31–100.
 - **Checkpoints:** all slice checkpoint ids exist.
@@ -21,6 +21,9 @@ Covers, without any rendering dependency:
   jump/interact queues consumed exactly once, touch left.
 - **AudioEngine guards:** zone/danger/volume clamping and safe no-ops
   before user-gesture init.
+- **Chapter 04 puzzle (pure logic):** red→blue→yellow order advances,
+  wrong valve resets to 0, full sequence completes and stays complete;
+  Ch04 checkpoint ids exist at tunnel level (y = −2.2).
 
 ## Full-route physics simulation ✅ passed
 
@@ -28,7 +31,7 @@ Real Level geometry + real `PlayerController` with a stub model, scripted
 bot (headless): spawn settles grounded → west front-door block → locked
 back-door block → door opened → street traversal over cars/van-crates/
 dumpsters → alley mouth → breaker area → ladder climb to platform (y=1.25)
-→ closed-gate block → gate opened → end trigger (x > 79.4) reachable.
+→ closed-gate block → gate opened → tunnel descent.
 Enemy smoke test: patrol robot reaches chase against an exposed player,
 dog patrols at ground level and enters `distracted` on command, passive
 humans loop, Vanessa model builds/animates.

@@ -1,16 +1,16 @@
 # VANESSA — Development Status
 
-**Current version:** 0.2.0 (see `VERSION` / `CHANGELOG.md`)
+**Current version:** 0.3.0 (see `VERSION` / `CHANGELOG.md`)
 **Director & Creator:** Asef Elahiyari Tabrizi
 
 ## Chapters
 
 | Part | Chapters | Playable | Designed/catalogued |
 |---|---|---|---|
-| I — The Escape | 1–30 | **1–3** | 4–30 |
+| I — The Escape | 1–30 | **1–4** | 5–30 |
 | II — The Lost World | 31–75 | — | all 45 |
 | III — The Last Light | 76–100 | — | all 25 |
-| **Total** | **100** | **3** | **97** |
+| **Total** | **100** | **4** | **96** |
 
 ## Systems status
 
@@ -20,7 +20,7 @@
 | Player controller (walk/run/jump/crouch/climb) | ✅ shipped (swim mode arrives with Ch 16) |
 | Cinematic camera (dead-zone, reveals, menu drift) | ✅ shipped |
 | Stealth (patrol robots, robot dogs) | ✅ shipped |
-| Puzzles (key, valve→breaker distraction) | ✅ shipped |
+| Puzzles (key, valve→breaker; Ch04 pressure valves) | ✅ shipped |
 | Procedural audio (rain, thunder, pads, danger) | ✅ shipped |
 | Save/checkpoints/chapter select | ✅ shipped |
 | Companion robot AI (Part II Giant) | ⏳ designed — Ch 37+ (systems spec in design doc) |
