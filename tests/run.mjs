@@ -1,0 +1,119 @@
+// VANESSA headless tests — run with `npm test` (no dependencies).
+// Covers the pure game logic: chapter catalogue, save system, stealth math,
+// input polling and audio-engine guards. The 3D layer is verified by
+// serving the game (see README) — no browser is available in CI sandboxes.
+import { CHAPTERS, CHECKPOINTS, chapterByNumber, playableChapters } from '../src/game/Chapters.js';
+import { SaveSystem, defaultSaveState } from '../src/core/SaveSystem.js';
+import { segmentHitsRect, hasLineOfSight, detectionRate, effectiveRange, inFacingCone } from '../src/game/Stealth.js';
+import { Input } from '../src/core/Input.js';
+import { AudioEngine } from '../src/core/AudioEngine.js';
+
+let passed = 0, failed = 0;
+function check(name, cond) {
+  if (cond) { passed++; }
+  else { failed++; console.error(`FAIL: ${name}`); }
+}
+function eq(name, a, b) { check(`${name} (got ${JSON.stringify(a)}, want ${JSON.stringify(b)})`, a === b); }
+
+// --- Chapter catalogue -------------------------------------------------
+eq('catalogue has exactly 30 Part I chapters', CHAPTERS.length, 30);
+check('chapter numbers are 1..30 contiguous', CHAPTERS.every((c, i) => c.n === i + 1));
+check('chapter titles are non-empty', CHAPTERS.every((c) => c.title && c.title.length > 2));
+check('chapter locations are present', CHAPTERS.every((c) => c.loc && c.loc.length > 2));
+eq('playable slice is chapters 1-3', playableChapters().map((c) => c.n).join(','), '1,2,3');
+eq('chapter 15 keeps the banner title', chapterByNumber(15).title, 'The Ocean of Information');
+eq('unknown chapter → null', chapterByNumber(99), null);
+for (const id of ['house-start', 'street-entry', 'street-mid', 'alley-entry', 'gate']) {
+  check(`checkpoint ${id} exists`, !!CHECKPOINTS[id]);
+}
+
+// --- Save system --------------------------------------------------------
+function memoryStorage() {
+  const m = new Map();
+  return {
+    getItem: (k) => (m.has(k) ? m.get(k) : null),
+    setItem: (k, v) => m.set(k, String(v)),
+    removeItem: (k) => m.delete(k),
+    _map: m,
+  };
+}
+{
+  const st = memoryStorage();
+  const s = new SaveSystem(st);
+  eq('fresh save chapter', s.state.chapter, 1);
+  eq('fresh save has no stored save', s.hasSave(), false);
+  s.write({ chapter: 2, checkpoint: 'street-entry', flags: { keyTaken: true } });
+  eq('hasSave after write', s.hasSave(), true);
+  const s2 = new SaveSystem(st);
+  eq('reload chapter', s2.state.chapter, 2);
+  eq('reload flag', s2.state.flags.keyTaken, true);
+  s2.unlockChapter(3); s2.unlockChapter(3); s2.unlockChapter(2);
+  eq('unlock dedupes + sorts', s2.state.unlocked.join(','), '1,2,3');
+  s2.addPage('page1'); s2.addPage('page1'); s2.addPage('page2');
+  eq('pages dedupe', s2.state.pages.join(','), 'page1,page2');
+  s2.saveSettings({ quality: 'low', volume: 0.4, muted: true });
+  const s3 = new SaveSystem(st);
+  eq('settings roundtrip', s3.loadSettings().quality, 'low');
+  st.setItem('vanessa.save.v1', '{corrupt json');
+  const s4 = new SaveSystem(st);
+  eq('corrupt save falls back to defaults', s4.state.chapter, defaultSaveState().chapter);
+  s4.clear();
+  eq('clear removes save', s4.hasSave(), false);
+}
+
+// --- Stealth math -------------------------------------------------------
+const wall = { x1: 2, x2: 4, y1: 0, y2: 2 };
+check('segment through wall hits', segmentHitsRect(0, 1, 6, 1, wall));
+check('segment above wall misses', !segmentHitsRect(0, 3, 6, 3, wall));
+check('segment short of wall misses', !segmentHitsRect(0, 1, 1.5, 1, wall));
+check('vertical segment through wall hits', segmentHitsRect(3, -1, 3, 3, wall));
+check('LOS blocked by wall', !hasLineOfSight(0, 1, 6, 1, [wall]));
+check('LOS clear without wall', hasLineOfSight(0, 3, 6, 3, [wall]));
+check('closer = faster detection', detectionRate(2, 9, 'walk') > detectionRate(8, 9, 'walk'));
+check('running detected faster than crouching', detectionRate(4, 9, 'run') > detectionRate(4, 9, 'crouch'));
+check('out of range = no detection', detectionRate(9.5, 9, 'run') === 0);
+check('crouch shrinks sense range', effectiveRange(9, 'crouch') < effectiveRange(9, 'walk'));
+check('target ahead is in cone', inFacingCone(0, 1, 1, 5, 1, 9));
+check('target behind is not in cone', !inFacingCone(0, 1, 1, -5, 1, 9));
+check('point-blank target is in cone', inFacingCone(0, 1, 1, -0.8, 1, 9));
+
+// --- Input ---------------------------------------------------------------
+{
+  const inp = new Input();
+  let s = inp.poll();
+  eq('idle move = 0', s.move, 0);
+  inp.keys.add('KeyD');
+  s = inp.poll();
+  eq('D moves right', s.move, 1);
+  inp.keys.add('KeyA');
+  s = inp.poll();
+  eq('A+D cancel', s.move, 0);
+  inp.setTouch('jump', true);
+  s = inp.poll();
+  eq('touch jump queued', s.jump, true);
+  s = inp.poll();
+  eq('jump queue consumed once', s.jump, false);
+  inp.setTouch('interact', true);
+  s = inp.poll();
+  eq('interact queued', s.interact, true);
+  s = inp.poll();
+  eq('interact consumed', s.interact, false);
+  inp.keys.clear();
+  inp.setTouch('left', true);
+  s = inp.poll();
+  eq('touch left', s.move, -1);
+}
+
+// --- Audio guards (no AudioContext in Node) ------------------------------
+{
+  const a = new AudioEngine();
+  a.setZone('street'); a.setZone('interior'); // must not throw pre-init
+  a.setDanger(2); eq('danger clamps to 1', a.danger, 1);
+  a.setDanger(-1); eq('danger clamps to 0', a.danger, 0);
+  a.setVolume(4); eq('volume clamps to 1', a.volume, 1);
+  a.footstep(true); a.spark(); a.gate(); // no-ops before init, must not throw
+  check('audio not ready without gesture', a.ready === false);
+}
+
+console.log(`\n${passed} passed, ${failed} failed`);
+if (failed > 0) process.exit(1);

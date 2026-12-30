@@ -1,1 +1,97 @@
-# venasaa-game
+# VANESSA
+
+**A cinematic 2.5D atmospheric adventure — Part I: The Escape**
+
+Directed and Created by **Asef Elahiyari Tabrizi**
+
+> The world has been taken over by advanced robots. Humans walk the streets emptied of thought, under constant supervision. Vanessa — about ten years old, silent, faceless, carrying an almost invisible light of her own — escapes her home into the rain.
+
+VANESSA is an original browser game built with Three.js/WebGL. No dialogue, no combat mechanics, no copyrighted assets: the story is told through movement, light, rain and the world itself.
+
+## Playable now — Part I, Chapters 01–03
+
+This build is a complete, playable vertical slice of Part I:
+
+| Chapter | Title | What's in it |
+|---|---|---|
+| 01 | **The Last Home** | Her house on a rainy night. A searchlight sweeps the window. The front door is watched — find the brass key and the back way out. |
+| 02 | **The Rain** | Wet streets, flooded puddles, passive humans under robot supervision, and two searchlight patrols. Crouch behind cars and let the light pass overhead. |
+| 03 | **The Hunters** | Robotic dogs hunt by sight, sound and smell in the alley. Drain the water around the breaker box, then throw the breaker — the noise pulls every hunter away from the maintenance gate. |
+
+All 30 Part I chapters are catalogued in the game (Chapter select) and in [docs/GDD.md](docs/GDD.md); chapters 04–30 are in production on the same engine. The architecture is data-driven, so the story can expand beyond 30 chapters without an engine rewrite.
+
+## Controls
+
+| Input | Action |
+|---|---|
+| `A` / `D` or `←` / `→` | Move |
+| `Shift` | Run (fast, but loud — the dogs hear you) |
+| `Space` | Jump |
+| `S` / `↓` | Crouch (hide behind cars & dumpsters) |
+| `W` / `↑` on a ladder | Climb |
+| `E` | Interact |
+| `Esc` | Pause |
+| `M` | Mute |
+
+Touch controls appear automatically on touch devices. There is one difficulty — the story's.
+
+## Run it
+
+No build step, no install. Any static server works:
+
+```sh
+npm start            # zero-dependency dev server on port 4173
+# then open http://localhost:4173
+```
+
+Or deploy the folder to any static host (GitHub Pages workflow included in `.github/workflows/pages.yml` — enable Pages with source "GitHub Actions" in repo settings). All paths are relative, so it works under a sub-path.
+
+Requirements: a current browser with WebGL2 (Chrome, Edge, Firefox, Safari). Headphones recommended.
+
+## Tests
+
+```sh
+npm test             # headless logic tests (chapters, saves, stealth, input, audio guards)
+```
+
+## How it's built
+
+Three.js (vendored in `vendor/`, MIT) + hand-written modular ES modules. Every texture and sound is procedural — painted on canvas or synthesised with Web Audio at load; nothing is downloaded at play time except the engine itself.
+
+```
+index.html            menu shells, HUD, panels
+styles.css            cinematic UI
+server.mjs            zero-dependency dev/preview server
+src/
+  main.js             entry point / WebGL check
+  core/               Input, SaveSystem (localStorage), AudioEngine (procedural)
+  render/             Renderer (ACES, fog, env reflections, adaptive quality), Textures
+  world/              Level — house, rainy street, alley (Chapters 01–03)
+  entities/           Vanessa, patrol robots, robot dogs, passive humans
+  game/               Game orchestrator, PlayerController, CameraDirector, Stealth math, Chapters catalogue
+  ui/                 DOM menus / HUD / touch controls
+tests/                headless test suite
+tools/blood/          Blood-language catalogue doctor (see docs/BLOOD_SKILL.md)
+docs/                 GDD, architecture, Blood skill report, original design document
+vendor/               Three.js r170 (module build + RoomEnvironment addon)
+```
+
+Design details, module contracts, the 2.5D collider philosophy and how to add Chapter 04 are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Full story/chapter plan and the decisions taken where the design doc asked questions are in [docs/GDD.md](docs/GDD.md).
+
+## Performance
+
+Target: stable 60 FPS on reasonable modern hardware (not promised on every device). Quality is Auto by default — the renderer watches frame times and steps down pixel ratio, shadow resolution and rain count before it ever drops a frame visibly. Shadows come from one moon directional light; lamp glows are sprites, not lights. See Settings in-game.
+
+## Saving
+
+Automatic, to your browser's localStorage: chapter, checkpoint, puzzle flags, collected folded pages, unlocked chapters. **Continue** resumes at the last checkpoint. Caught by a patrol or a dog? You wake at the checkpoint — the rain does not stop for anyone, but neither does she.
+
+## About the Blood skill
+
+The [Blood language](https://github.com/anomalyco/blood) skill (`skills/blood/SKILL.md`) was read and followed as far as this environment honestly allows. Blood is a pre-alpha language that compiles to native/WASM; its compiler could not be installed in the sandbox used to build this game (documented precisely in [docs/BLOOD_SKILL.md](docs/BLOOD_SKILL.md) — no capability is pretended). A small Blood tool written to the skill's rules lives in `tools/blood/` for use with a local Blood installation; the browser game itself is Three.js, as the design document specifies.
+
+## Credits & license
+
+**Directed and Created by Asef Elahiyari Tabrizi.** Original story, world, characters and compositions. Visual *principles* are inspired by atmospheric cinema and by the design philosophy credited in the design document; no third-party game assets, characters or compositions are reproduced.
+
+Three.js is MIT-licensed (vendored under `vendor/`). Blood is MIT-licensed by anomalyco. Choose and add a license for the game code itself before public release — until then, treat the game as all-rights-reserved by the creator.
