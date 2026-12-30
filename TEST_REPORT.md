@@ -1,8 +1,8 @@
 # VANESSA — Test Report
 
-Latest run: 2026-12-30 · version 0.3.0 · sandbox (Node 22, no browser)
+Latest run: 2026-12-30 · version 0.3.1 · sandbox (Node 22, no browser)
 
-## Automated unit tests — `npm test` ✅ 67 passed, 0 failed
+## Automated unit tests — `npm test` ✅ 73 passed, 0 failed
 
 Covers, without any rendering dependency:
 

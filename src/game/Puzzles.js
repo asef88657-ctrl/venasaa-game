@@ -22,6 +22,19 @@ export function advanceValve(step, id) {
   return { step: 0, correct: false, complete: false };
 }
 
+/**
+ * Moving-platform lever decision (Chapter 04).
+ * Standing on a bank, the lever CALLS the platform to that bank — it never
+ * strands the player by sending the platform away empty. Standing ON the
+ * deck, the lever departs to the far bank (or reverses mid-ride).
+ * @param {{onDeck:boolean, side:'west'|'east', tx:number, westX:number, eastX:number}} ctx
+ * @returns {'west'|'east'} destination bank
+ */
+export function platformDestination({ onDeck, side, tx, westX, eastX }) {
+  if (onDeck) return tx > (westX + eastX) / 2 ? 'west' : 'east';
+  return side;
+}
+
 /** Name shown in prompts for a valve id. */
 export function valveLabel(id) {
   return { valveRed: 'Red valve', valveBlue: 'Blue valve', valveYellow: 'Yellow valve' }[id] || 'Valve';

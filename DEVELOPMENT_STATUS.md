@@ -1,6 +1,6 @@
 # VANESSA — Development Status
 
-**Current version:** 0.3.0 (see `VERSION` / `CHANGELOG.md`)
+**Current version:** 0.3.1 (see `VERSION` / `CHANGELOG.md`)
 **Director & Creator:** Asef Elahiyari Tabrizi
 
 ## Chapters

@@ -10,7 +10,7 @@ import { PlayerController } from './PlayerController.js';
 import { CameraDirector } from './CameraDirector.js';
 import { Input } from '../core/Input.js';
 import { SaveSystem } from '../core/SaveSystem.js';
-import { advanceValve, valveLabel } from './Puzzles.js';
+import { advanceValve, valveLabel, platformDestination } from './Puzzles.js';
 import { AudioEngine } from '../core/AudioEngine.js';
 import { UI } from '../ui/UI.js';
 import { CHAPTERS, CHECKPOINTS, checkpoint as getCheckpoint } from './Chapters.js';
@@ -318,12 +318,12 @@ export class Game {
         },
       },
       {
-        id: 'platLeverW', anchor: A.platLeverW, near: near(A.platLeverW, 1.3),
+        id: 'platLeverW', anchor: A.platLeverW, near: near(A.platLeverW, 3.2),
         label: () => 'Platform lever',
         run: () => this.usePlatformLever('east'),
       },
       {
-        id: 'platLeverE', anchor: A.platLeverE, near: near(A.platLeverE, 1.3),
+        id: 'platLeverE', anchor: A.platLeverE, near: near(A.platLeverE, 3.2),
         label: () => 'Platform lever',
         run: () => this.usePlatformLever('west'),
       },
@@ -540,9 +540,15 @@ export class Game {
   usePlatformLever(side) {
     const R = this.level.refs;
     if (!R.platform) return;
-    R.platform.tx = side === 'east' ? R.platform.eastX : R.platform.westX;
-    R.platformLeverTilt = side === 'east' ? 0.55 : -0.55;
-    this.flags.platformSide = side;
+    const P = R.platform;
+    // On the deck → depart to the far bank. On a bank → call the platform
+    // to this bank (never send it away empty and strand Vanessa).
+    const onDeck = this.player.grounded && Math.abs(this.player.y + 2.2) < 0.3
+      && this.player.x > P.collider.x1 - 0.35 && this.player.x < P.collider.x2 + 0.35;
+    const dest = platformDestination({ onDeck, side, tx: P.tx, westX: P.westX, eastX: P.eastX });
+    P.tx = dest === 'east' ? P.eastX : P.westX;
+    R.platformLeverTilt = dest === 'east' ? 0.55 : -0.55;
+    this.flags.platformSide = dest;
     this.persistFlags();
     this.audio.clunk();
   }

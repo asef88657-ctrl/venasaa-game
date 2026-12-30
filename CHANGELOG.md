@@ -3,6 +3,19 @@
 All notable changes. Versions follow the playable slice; chapter catalogue
 entries marked "catalogued" are designed and tracked, not yet playable.
 
+## [0.3.1] — 2026-12-30
+
+### Fixed
+- Chapter 04 moving-platform levers sent the platform AWAY from the bank
+  the player stood on, stranding Vanessa when she pressed them before
+  boarding (reported: "it went and never came back"). Levers are now
+  context-aware (`platformDestination` in `src/game/Puzzles.js`): on a
+  bank they CALL the platform to that bank; standing on the deck they
+  depart to the far bank (and reverse mid-ride). Lever reach widened to
+  3.2 m so the prompt works from the deck at its home bank. Covered by
+  unit tests and a headless lever-flow route test (call → board → depart
+  → return trip, no soft-lock).
+
 ## [0.3.0] — 2026-12-30
 
 Chapter 04 — *Below the City* is now playable (incremental extension of the

@@ -7,7 +7,7 @@ import { SaveSystem, defaultSaveState } from '../src/core/SaveSystem.js';
 import { segmentHitsRect, hasLineOfSight, detectionRate, effectiveRange, inFacingCone } from '../src/game/Stealth.js';
 import { Input } from '../src/core/Input.js';
 import { AudioEngine } from '../src/core/AudioEngine.js';
-import { advanceValve, valveLabel, VALVE_ORDER } from '../src/game/Puzzles.js';
+import { advanceValve, valveLabel, VALVE_ORDER, platformDestination } from '../src/game/Puzzles.js';
 
 let passed = 0, failed = 0;
 function check(name, cond) {
@@ -134,6 +134,19 @@ check('point-blank target is in cone', inFacingCone(0, 1, 1, -0.8, 1, 9));
   r = advanceValve(3, 'valveRed');
   check('completed sequence stays complete', r.complete && r.step === 3);
   eq('valve labels', [valveLabel('valveRed'), valveLabel('valveBlue'), valveLabel('valveYellow')].join('/'), 'Red valve/Blue valve/Yellow valve');
+}
+
+// --- Chapter 04: platform lever (call vs depart) ---------------------------
+{
+  const W = 125.2, E = 130.9;
+  // Reported bug: platform away east, player on west bank pressing E must
+  // CALL it back — never strand her by "sending" it east again.
+  eq('west bank lever calls platform home', platformDestination({ onDeck: false, side: 'west', tx: E, westX: W, eastX: E }), 'west');
+  eq('west lever at home stays', platformDestination({ onDeck: false, side: 'west', tx: W, westX: W, eastX: E }), 'west');
+  eq('east bank lever calls platform home', platformDestination({ onDeck: false, side: 'east', tx: W, westX: W, eastX: E }), 'east');
+  eq('on deck at west departs east', platformDestination({ onDeck: true, side: 'west', tx: W, westX: W, eastX: E }), 'east');
+  eq('on deck at east departs west', platformDestination({ onDeck: true, side: 'east', tx: E, westX: W, eastX: E }), 'west');
+  eq('on deck mid-ride reverses', platformDestination({ onDeck: true, side: 'east', tx: E, westX: W, eastX: E }), 'west');
 }
 
 // --- Chapter 04: catalogue + checkpoints ----------------------------------
