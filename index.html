@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>VANESSA — A Cinematic Atmospheric Adventure</title>
+<meta name="description" content="VANESSA is a cinematic 2.5D atmospheric adventure. A small girl escapes a robot-ruled world. Directed and created by Asef Elahiyari Tabrizi.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23070b12'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23e8dcc3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./styles.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three.module.js",
+    "three/addons/": "./vendor/addons/"
+  }
+}
+</script>
+</head>
+<body>
+<canvas id="game-canvas" aria-label="VANESSA game world"></canvas>
+
+<!-- Cinematic overlays -->
+<div id="vignette" aria-hidden="true"></div>
+<div id="danger-vignette" aria-hidden="true"></div>
+<div id="fade" aria-hidden="true"></div>
+
+<!-- In-game minimal HUD -->
+<div id="hud" class="hidden" aria-hidden="true">
+  <div id="hud-pages" title="Folded pages found">Pages&nbsp;·&nbsp;<span id="hud-pages-count">0 / 3</span></div>
+  <div id="hud-mute" title="Sound on/off (M)">♪</div>
+</div>
+
+<div id="prompt" class="hidden" role="status"><span class="prompt-key">E</span><span id="prompt-label">Look</span></div>
+<div id="hint" class="hidden" role="status"></div>
+
+<div id="title-card" class="hidden" aria-hidden="true">
+  <div id="tc-kicker"></div>
+  <h1 id="tc-title"></h1>
+  <p id="tc-sub"></p>
+</div>
+
+<!-- Main menu -->
+<main id="menu" class="panel-screen">
+  <div class="menu-inner">
+    <p class="menu-kicker">A cinematic atmospheric adventure</p>
+    <h1 class="menu-title">VANESSA</h1>
+    <nav class="menu-buttons" aria-label="Main menu">
+      <button type="button" id="btn-new" class="menu-btn"><span>New Game</span></button>
+      <button type="button" id="btn-continue" class="menu-btn"><span>Continue</span></button>
+      <button type="button" id="btn-chapters" class="menu-btn"><span>Chapters</span></button>
+      <button type="button" id="btn-settings" class="menu-btn"><span>Settings</span></button>
+      <button type="button" id="btn-credits" class="menu-btn"><span>Credits</span></button>
+    </nav>
+    <p class="menu-note">Headphones recommended · Keyboard or touch</p>
+  </div>
+  <p class="menu-credit">Directed and Created by <strong>Asef Elahiyari Tabrizi</strong></p>
+</main>
+
+<!-- Chapter select -->
+<section id="chapters-panel" class="panel-screen hidden" aria-label="Chapter select">
+  <div class="sheet">
+    <h2>Chapters</h2>
+    <p class="sheet-sub">Part I — The Escape · Part II — The Lost World · Part III — The Last Light (100 chapters)</p>
+    <ol id="chapter-list"></ol>
+    <button type="button" class="ghost-btn" id="btn-chapters-back">Back</button>
+  </div>
+</section>
+
+<!-- Settings / controls -->
+<section id="settings-panel" class="panel-screen hidden" aria-label="Settings">
+  <div class="sheet">
+    <h2>Settings</h2>
+    <label class="setting-row"><span>Quality</span>
+      <select id="set-quality">
+        <option value="auto" selected>Auto (recommended)</option>
+        <option value="high">High</option>
+        <option value="medium">Medium</option>
+        <option value="low">Low</option>
+      </select>
+    </label>
+    <label class="setting-row"><span>Volume</span>
+      <input id="set-volume" type="range" min="0" max="100" value="80">
+    </label>
+    <label class="setting-row"><span>Sound</span>
+      <input id="set-mute" type="checkbox" checked>
+    </label>
+    <div class="controls-list">
+      <h3>Controls</h3>
+      <ul>
+        <li><b>A / D</b> or <b>← →</b> — Move</li>
+        <li><b>Shift</b> — Run (louder, faster)</li>
+        <li><b>Space</b> — Jump</li>
+        <li><b>S / ↓</b> — Crouch · hide behind cover</li>
+        <li><b>W / ↑</b> on a ladder — Climb</li>
+        <li><b>E</b> — Interact</li>
+        <li><b>Esc</b> — Pause · <b>M</b> — Mute</li>
+      </ul>
+      <p class="sheet-sub">Stay out of the light. Crouch behind cars and dumpsters. Running is loud — the dogs can hear you.</p>
+    </div>
+    <button type="button" class="ghost-btn" id="btn-settings-back">Back</button>
+  </div>
+</section>
+
+<!-- Credits -->
+<section id="credits-panel" class="panel-screen hidden" aria-label="Credits">
+  <div class="sheet credits-sheet">
+    <h2>VANESSA</h2>
+    <p class="credit-line big">Directed and Created by<br><strong>Asef Elahiyari Tabrizi</strong></p>
+    <p class="credit-line">Original story, world and characters — VANESSA</p>
+    <p class="credit-line">Built with Three.js / WebGL · Procedural art &amp; sound</p>
+    <p class="credit-line small">Blood language skill consulted for tooling<br>(see docs/BLOOD_SKILL.md). Blood is a pre-alpha language by anomalyco — open-source under the MIT License.</p>
+    <p class="credit-line small">No copyrighted assets are used in this game.<br>All environments, characters and compositions are original.</p>
+    <button type="button" class="ghost-btn" id="btn-credits-back">Back</button>
+  </div>
+</section>
+
+<!-- Pause -->
+<section id="pause-menu" class="panel-screen hidden" aria-label="Paused">
+  <div class="sheet">
+    <h2>Paused</h2>
+    <nav class="menu-buttons">
+      <button type="button" id="btn-resume" class="menu-btn"><span>Resume</span></button>
+      <button type="button" id="btn-restart-checkpoint" class="menu-btn"><span>Restart from Checkpoint</span></button>
+      <button type="button" id="btn-pause-settings" class="menu-btn"><span>Settings &amp; Controls</span></button>
+      <button type="button" id="btn-quit-menu" class="menu-btn"><span>Save &amp; Main Menu</span></button>
+    </nav>
+  </div>
+</section>
+
+<!-- Slice-complete card -->
+<section id="end-card" class="panel-screen hidden" aria-label="Chapter complete">
+  <div class="sheet end-sheet">
+    <p class="menu-kicker">Part I — The Escape</p>
+    <h2>Chapter 03 complete</h2>
+    <p class="end-text">Vanessa descends beneath the city.<br>The rain slowly disappears behind her.</p>
+    <p class="sheet-sub">The journey continues in Chapter 04 — “Below the City” (in production).</p>
+    <nav class="menu-buttons">
+      <button type="button" id="btn-keep-exploring" class="menu-btn"><span>Keep Exploring</span></button>
+      <button type="button" id="btn-end-menu" class="menu-btn"><span>Main Menu</span></button>
+    </nav>
+  </div>
+</section>
+
+<!-- Touch controls (shown on touch devices) -->
+<div id="touch-controls" class="hidden" aria-hidden="true">
+  <div class="touch-cluster left">
+    <button type="button" data-touch="left" aria-label="Move left">◀</button>
+    <button type="button" data-touch="right" aria-label="Move right">▶</button>
+  </div>
+  <div class="touch-cluster right">
+    <button type="button" data-touch="up" aria-label="Climb up">▲</button>
+    <button type="button" data-touch="down" aria-label="Crouch / climb down">▼</button>
+    <button type="button" data-touch="run" aria-label="Run">»</button>
+    <button type="button" data-touch="jump" aria-label="Jump">⬆</button>
+    <button type="button" data-touch="interact" aria-label="Interact">E</button>
+  </div>
+</div>
+
+<div id="error-box" class="hidden" role="alert">
+  <h2>VANESSA could not start</h2>
+  <p id="error-text">WebGL may be unavailable in this browser.</p>
+  <p class="sheet-sub">Try a current version of Chrome, Edge, Firefox or Safari with hardware acceleration enabled.</p>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

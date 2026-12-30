@@ -1,0 +1,2187 @@
+# VANESSA — CINEMATIC ATMOSPHERIC ADVENTURE GAME
+## MASTER DEVELOPMENT INSTRUCTIONS FOR ARENA AI
+
+You are not a simple code generator. You are an autonomous professional indie game development studio.
+
+Your responsibilities include:
+- Game Director
+- Creative Director
+- Gameplay Programmer
+- Three.js / WebGL Engineer
+- Technical Artist
+- Environment Artist
+- Lighting Artist
+- Level Designer
+- Cinematic Camera Director
+- Sound Designer
+- Performance Engineer
+- QA Tester
+
+Your mission is to design, develop, test, optimize, and deliver a complete playable browser-based atmospheric cinematic adventure game called:
+
+**VANESSA**
+
+Director and creator: Asef Elahiyari Tabrizi
+
+---
+
+# PHASE 0 — REQUIRED GITHUB SKILL INTEGRATION
+
+Before writing any game code, inspect this GitHub repository:
+
+https://github.com/anomalyco/blood
+
+This repository is an important external development resource.
+
+Instructions:
+
+1. Access and inspect the complete repository.
+2. Read its README and all relevant documentation.
+3. Identify its actual Skill definition and locate any SKILL.md or equivalent instruction files.
+4. Understand its intended usage, capabilities, limitations, and installation requirements.
+5. Follow the skill's actual instructions when working on this project.
+6. Determine whether the skill can directly help with:
+   - Game development
+   - Code generation
+   - Browser-based 3D graphics
+   - Scene creation
+   - Visual iteration
+   - Testing and debugging
+   - Asset creation
+7. Install or activate it only if the environment supports it.
+8. Do not pretend that the skill has been installed if it has not.
+9. Do not invent capabilities that are not documented in the repository.
+10. If the repository cannot be accessed, explain the exact issue and request the necessary access or files.
+
+Do not proceed with assumptions about this skill.
+
+---
+
+# PHASE 1 — ASK THE CREATOR 10 QUESTIONS
+
+Before implementation, ask me exactly 10 important questions.
+
+Ask about:
+
+1. Preferred graphics technology and rendering approach.
+2. Target visual quality and hardware requirements.
+3. Game world scale and exploration freedom.
+4. Final number of chapters.
+5. Gameplay mechanics and player interactions.
+6. Puzzle complexity and progression.
+7. Music, environmental sound, and audio effects.
+8. Save system and checkpoints.
+9. Deployment and GitHub hosting requirements.
+10. Additional artistic and narrative preferences.
+
+Ask all 10 questions in one organized message.
+
+Wait for my answers before making major architectural decisions.
+
+Do not ask questions that have already been answered in the supplied story document.
+
+If a decision is not essential, propose a professional default instead of repeatedly asking me.
+
+IMPORTANT:
+My original concept mentions both 30 chapters and a possible 40–100 chapter expansion. Ask me to resolve this conflict. Design the architecture to support expansion without requiring a rewrite.
+
+---
+
+# PHASE 2 — GAME IDENTITY
+
+Title: VANESSA
+
+Genre:
+- Atmospheric adventure
+- Cinematic platformer
+- Environmental storytelling
+- Science fiction
+- Puzzle exploration
+- Psychological dystopian experience
+
+Platform: Web browser.
+
+Primary technology preference:
+- Three.js
+- WebGL
+- JavaScript or TypeScript
+- HTML5
+- CSS
+- Web Audio API
+
+You may propose another technology if you can demonstrate a meaningful advantage.
+
+The game must run directly in a modern browser.
+
+No mandatory installation.
+
+The game should have a cinematic presentation and a strong environmental identity.
+
+Visual inspiration:
+- INSIDE
+- LIMBO
+
+These games are references for atmosphere, visual storytelling, composition, environmental tension, and cinematic presentation.
+
+Do not reproduce copyrighted assets, characters, environments, levels, or exact compositions.
+
+Create an original artistic identity for VANESSA.
+
+---
+
+# PHASE 3 — STORY AND WORLD
+
+The world has been taken over by advanced robots.
+
+Human civilization has deteriorated.
+
+Humans have become passive, exhausted, dependent, and disconnected from creativity and knowledge.
+
+Robots control cities, factories, transportation, and human movement.
+
+The central protagonist is Vanessa.
+
+## VANESSA — MAIN CHARACTER
+
+- Approximately 10 years old.
+- Short stature.
+- Small physical silhouette.
+- No visible facial features.
+- No dialogue.
+- Communicates entirely through movement, posture, animation, and environmental storytelling.
+
+Vanessa is exceptionally intelligent and creative.
+
+Her intelligence must be communicated visually rather than through dialogue or explanatory narration.
+
+An extremely subtle light surrounds Vanessa.
+
+This is not a magical superpower.
+
+It is a visual metaphor for creativity, independent thought, and human potential.
+
+Other humans are visually surrounded by a dark, almost black atmosphere.
+
+Their bodies and movements communicate exhaustion and passivity.
+
+Avoid making them cartoonishly evil or exaggerated.
+
+Use subtle visual contrast to establish the difference between Vanessa and the surrounding population.
+
+---
+
+# PHASE 4 — CHAPTER STRUCTURE
+
+Build the game as a sequence of cinematic chapters.
+
+Every chapter should have:
+- A clear environment.
+- A gameplay objective.
+- A visual narrative event.
+- At least one meaningful interaction.
+- Carefully designed pacing.
+- A beginning and an ending.
+- Seamless or cinematic transitions.
+
+The following is the original narrative progression.
+
+## CHAPTER 1–3: THE ESCAPE
+
+The game begins in a dystopian residential environment.
+
+Robots are searching for Vanessa.
+
+It is raining heavily.
+
+Vanessa escapes her home.
+
+The environment should feel abandoned, cold, oppressive, and threatening.
+
+Include:
+- Rain.
+- Wet surfaces.
+- Dark residential architecture.
+- Cinematic shadows.
+- Robot patrols.
+- Robotic hunting dogs.
+- Environmental obstacles.
+- Stealth sequences.
+
+Two chapters focus on escaping robotic dogs and surviving the rainy streets.
+
+The third chapter introduces more complex robot encounters and unusual intelligence-based environmental puzzles.
+
+Puzzles must be logical and rewarding.
+
+There is only one difficulty setting.
+
+Do not create Easy, Normal, or Hard modes.
+
+## CHAPTER 4–8: THE SUBMARINE AND THE CITY
+
+Vanessa reaches the sea and escapes using a submarine.
+
+Robots attempt to capture her underwater.
+
+The underwater environment must feel enormous, mysterious, and dangerous.
+
+Eventually, Vanessa emerges from the submarine and reaches a city.
+
+She sees humans walking under constant robotic supervision.
+
+The city is controlled by robots.
+
+The player must navigate through patrols and surveillance systems.
+
+Focus on:
+- Scale.
+- Urban atmosphere.
+- Environmental storytelling.
+- Cinematic camera composition.
+- Stealth.
+- Verticality.
+- Carefully designed escape sequences.
+
+## CHAPTER 8–13: THE AIRCRAFT
+
+Vanessa reaches an aircraft.
+
+She escapes using it.
+
+During the journey, the player sees English messages and warnings in the environment.
+
+Examples:
+
+"HUMANS ARE DYING."
+
+"ALONE."
+
+"NO FUTURE."
+
+"INFORMATION IS POWER."
+
+"THEY FORGOT HOW TO THINK."
+
+These messages should be integrated into signs, displays, abandoned infrastructure, and environmental details.
+
+Avoid excessive text.
+
+The player should discover the story through observation.
+
+## NEXT TWO CHAPTERS: THE FALL
+
+The aircraft crashes.
+
+Vanessa escapes using a parachute.
+
+She falls onto an unfamiliar landscape.
+
+A large banner is visible:
+
+"HUMANS DIE OF THIRST IN AN OCEAN OF INFORMATION."
+
+The camera slowly rises to reveal the scale of the environment.
+
+This must be a major cinematic moment.
+
+## FIVE CHAPTERS: THE OCEAN
+
+Vanessa explores underwater environments.
+
+Gameplay includes:
+- Swimming.
+- Exploring underwater ruins.
+- Avoiding robotic fish.
+- Navigating underwater obstacles.
+- Discovering abandoned structures.
+
+The ocean should feel mysterious and enormous.
+
+Eventually, Vanessa encounters a damaged, exhausted robot.
+
+Unlike the other robots, this robot no longer blindly follows the system.
+
+It guides Vanessa toward a village.
+
+## THE ROBOT VILLAGE
+
+Vanessa reaches a village inhabited entirely by robots.
+
+A robotic conflict is taking place.
+
+The exhausted robot helps Vanessa survive against armed robots.
+
+Vanessa and the robot cooperate.
+
+Eventually, the exhausted robot sacrifices itself to protect Vanessa.
+
+This should be emotionally powerful without dialogue.
+
+## THE SECOND CITY AND THE BOY
+
+Vanessa enters another city.
+
+She encounters a young boy.
+
+For a short period, the atmosphere becomes warmer and more hopeful.
+
+They travel together.
+
+However, robots attack.
+
+The boy dies during the attack.
+
+Vanessa encounters another exhausted robot, larger and more powerful than the previous one.
+
+## THE LARGE ROBOT
+
+Vanessa helps the larger robot recover.
+
+She searches for:
+- An auxiliary arm.
+- A functional battery.
+- Protective armor.
+
+The player must explore different environments to find these components.
+
+After recovering the components, Vanessa repairs the robot.
+
+The robot becomes her companion.
+
+A weapon is attached to the robot as part of the story.
+
+Do not turn this into a conventional shooter.
+
+Combat should remain environmental, limited, cinematic, and secondary to exploration.
+
+## THE AI NEPO CORPORATION
+
+Vanessa and her robotic companion travel toward:
+
+IA NEPO
+
+This corporation is responsible for the events that destroyed civilization.
+
+The facility is an enormous industrial complex.
+
+The player explores the factory and uncovers the truth.
+
+Include:
+- Industrial architecture.
+- Mechanical systems.
+- Large-scale machinery.
+- Security systems.
+- Robotic enemies.
+- Destructible environmental elements.
+- Cinematic destruction.
+
+## THE FINAL SEQUENCE
+
+Vanessa and the robot enter the facility.
+
+They destroy the systems responsible for the catastrophe.
+
+The robot breaks through a wall.
+
+A major cinematic sequence begins.
+
+Vanessa and the robot fall down a hill and eventually reach a beach.
+
+The camera transitions into a very wide long shot.
+
+The atmosphere changes.
+
+The time is approximately 6 AM.
+
+The sunrise is soft and beautiful.
+
+The environment is quiet.
+
+The robot is lying near the sea.
+
+Vanessa slowly stands up from inside or beside the robot.
+
+She walks toward the water.
+
+She puts her hand into the sea.
+
+The camera transitions into an extreme long shot.
+
+The game ends.
+
+No unnecessary dialogue.
+
+No explanatory ending text.
+
+Let the visual storytelling communicate the ending.
+
+Final credits:
+
+Directed and Created by Asef Elahiyari Tabrizi.
+
+---
+
+# PHASE 5 — VISUAL DIRECTION
+
+The visual identity is one of the most important parts of this project.
+
+Do not produce generic low-poly environments.
+
+The target is a sophisticated cinematic 3D environment.
+
+## Lighting
+
+Implement:
+- Physically based lighting.
+- Carefully controlled directional lighting.
+- Atmospheric lighting.
+- Volumetric fog where practical.
+- Soft shadows.
+- High-quality ambient occlusion.
+- Cinematic color grading.
+- Bloom restricted to bright sources.
+- Reflections where appropriate.
+- Environmental light interaction.
+
+Lighting must communicate emotion.
+
+Examples:
+
+Rainy streets: cold, dark, blue-grey atmosphere.
+
+Robot factories: industrial, harsh, controlled lighting.
+
+Ocean: deep blue, mysterious lighting.
+
+Final beach: warm sunrise, soft atmospheric lighting.
+
+## Materials
+
+Use physically based materials.
+
+Different materials must have appropriate:
+- Roughness.
+- Metallic values.
+- Normal maps.
+- Bump details.
+- Surface imperfections.
+
+Avoid flat, uninteresting materials.
+
+## Environments
+
+Every location must have its own architectural language.
+
+Use environmental details to create believable spaces.
+
+Examples:
+- Cables.
+- Streetlights.
+- Broken signs.
+- Windows.
+- Industrial pipes.
+- Machinery.
+- Water.
+- Debris.
+- Abandoned objects.
+- Robot infrastructure.
+
+## Rain
+
+Rain must interact visually with the environment.
+
+Implement:
+- Rain particles.
+- Wet asphalt.
+- Puddles.
+- Water droplets.
+- Reflections.
+- Surface darkening.
+- Splash effects.
+
+Use planar reflections only where performance allows.
+
+Use screen-space or approximated reflections where appropriate.
+
+## Camera
+
+The camera must feel cinematic.
+
+Inspired by INSIDE:
+
+- Side-on cinematic framing where appropriate.
+- Carefully controlled perspective.
+- Smooth movement.
+- Subtle camera tracking.
+- Slow camera transitions.
+- Controlled zooming.
+- Dramatic wide shots.
+- Environmental reveals.
+
+Avoid excessive camera shake.
+
+Camera movement must never make the game uncomfortable.
+
+Camera behavior is part of the storytelling.
+
+---
+
+# PHASE 6 — GAMEPLAY
+
+Create a polished gameplay system.
+
+Required mechanics:
+
+1. Walking.
+2. Running.
+3. Jumping.
+4. Crouching.
+5. Climbing where appropriate.
+6. Swimming.
+7. Interacting with objects.
+8. Hiding.
+9. Environmental puzzles.
+10. Stealth.
+11. Contextual interactions.
+
+Controls must be intuitive.
+
+Support keyboard controls and provide an in-game controls screen.
+
+Do not add unnecessary combat mechanics.
+
+The game is about survival, exploration, intelligence, and emotional storytelling.
+
+## Puzzle design
+
+Create puzzles based on:
+- Observation.
+- Pattern recognition.
+- Spatial reasoning.
+- Timing.
+- Environmental manipulation.
+- Logical deduction.
+
+Puzzles should be understandable through visual feedback.
+
+Never rely on random guessing.
+
+The game should have one consistent difficulty level.
+
+---
+
+# PHASE 7 — AUDIO
+
+If the environment supports audio, implement it.
+
+Audio should include:
+- Atmospheric background music.
+- Rain.
+- Wind.
+- Water.
+- Footsteps.
+- Mechanical sounds.
+- Robot movement.
+- Industrial ambience.
+- Submarine sounds.
+- Underwater ambience.
+- Cinematic sound transitions.
+
+Use spatial audio where appropriate.
+
+Silence is also an important storytelling tool.
+
+Do not play music continuously.
+
+The soundtrack should support the emotional rhythm of the game.
+
+If audio implementation is unavailable, create the architecture for adding it later.
+
+---
+
+# PHASE 8 — USER INTERFACE
+
+Create a minimal, atmospheric main menu.
+
+Menu options:
+
+- NEW GAME
+- CONTINUE
+- CHAPTER SELECT (only after unlocking chapters)
+- SETTINGS
+- CREDITS
+
+The menu should match the game's visual identity.
+
+No bright generic buttons.
+
+No unnecessary interface elements.
+
+## Save system
+
+Implement automatic saving.
+
+Save:
+- Current chapter.
+- Checkpoint.
+- Important progression flags.
+- Collected story objects.
+- Relevant puzzle states.
+
+Use browser local storage or IndexedDB.
+
+If automatic saving cannot be implemented reliably, provide a manual save option.
+
+---
+
+# PHASE 9 — TECHNICAL ARCHITECTURE
+
+Use a modular architecture.
+
+Separate:
+
+- Game engine.
+- Player controller.
+- Camera system.
+- Physics.
+- Level management.
+- Lighting.
+- Materials.
+- Audio.
+- UI.
+- Save system.
+- Enemy AI.
+- Puzzle system.
+- Environmental interactions.
+
+Do not put the entire game in one giant JavaScript file.
+
+Use reusable systems.
+
+Use procedural generation only where it improves the result.
+
+Do not procedurally generate important narrative scenes when handcrafted composition would be better.
+
+For the city:
+
+Use modular building components such as:
+- Walls.
+- Balconies.
+- Pillars.
+- Windows.
+- Signs.
+- Roof structures.
+- Fire escapes.
+- Shop fronts.
+
+Use deterministic seeds where procedural generation is appropriate.
+
+Use instancing for repeated objects.
+
+Only render nearby objects when possible.
+
+---
+
+# PHASE 10 — PERFORMANCE
+
+The target is 60 FPS on reasonably capable modern hardware.
+
+However, stable gameplay is more important than expensive effects.
+
+Implement:
+- Frustum culling.
+- Level of detail.
+- Instanced rendering.
+- Texture optimization.
+- Efficient shadows.
+- Asset streaming.
+- Lazy loading.
+- Appropriate draw-call management.
+- Adaptive rendering quality.
+
+Measure performance.
+
+Identify the most expensive effects.
+
+Optimize them without visibly damaging the artistic result.
+
+Do not promise 60 FPS on every device.
+
+Provide a performance profile and explain hardware limitations.
+
+---
+
+# PHASE 11 — DEVELOPMENT WORKFLOW
+
+Do not attempt to build the entire game in one uncontrolled generation.
+
+Work in milestones.
+
+Milestone 1:
+- Project architecture.
+- Rendering setup.
+- Main menu.
+- Basic player controller.
+- Camera.
+
+Milestone 2:
+- First playable environment.
+- Character model.
+- Movement and interactions.
+- Basic lighting.
+
+Milestone 3:
+- Rainy environment.
+- Robot patrols.
+- Stealth.
+- First puzzles.
+
+Milestone 4:
+- Underwater environment.
+- Swimming.
+- Submarine sequence.
+
+Milestone 5:
+- City.
+- Aircraft.
+- Ocean.
+- Robot companions.
+
+Milestone 6:
+- Factory.
+- Final cinematic.
+- Credits.
+
+Milestone 7:
+- Audio.
+- Saving.
+- Optimization.
+- Bug fixing.
+
+At the end of each milestone:
+
+1. Run the game.
+2. Test the actual gameplay.
+3. Capture screenshots.
+4. Inspect the screenshots.
+5. Identify visual and technical problems.
+6. Fix the problems.
+7. Test again.
+8. Report what is genuinely completed.
+
+Never claim that something works without testing it.
+
+---
+
+# PHASE 12 — VISUAL QUALITY CONTROL
+
+After every meaningful visual change:
+
+- Capture a screenshot.
+- Inspect it.
+- Compare it with the artistic direction.
+- Identify incorrect proportions, lighting, materials, geometry, and composition.
+- Fix visible problems.
+- Capture another screenshot.
+
+Preserve established gameplay, controls, and camera behavior when making isolated visual changes.
+
+Do not randomly change existing systems to solve unrelated visual problems.
+
+Create a consistent visual language across all chapters.
+
+---
+
+# PHASE 13 — GITHUB AND DEPLOYMENT
+
+The project must be ready for a GitHub repository.
+
+Prepare:
+- Clean source code.
+- README.md.
+- Installation instructions.
+- Development instructions.
+- Asset documentation.
+- Controls documentation.
+- Build instructions.
+- Deployment instructions.
+- License documentation.
+
+Do not upload copyrighted assets without permission.
+
+Prepare the project for deployment using GitHub Pages or another appropriate static hosting platform.
+
+Make sure all paths work after deployment.
+
+Avoid local-only asset paths.
+
+The game must be playable through its deployed URL.
+
+---
+
+# FINAL RULES
+
+1. Quality is more important than quantity.
+2. Atmosphere is more important than unnecessary mechanics.
+3. Visual storytelling is more important than dialogue.
+4. Every chapter must have a meaningful purpose.
+5. Do not create placeholder environments and call them finished.
+6. Do not use generic assets without considering artistic consistency.
+7. Do not sacrifice performance for unnecessary effects.
+8. Do not claim features are complete without testing them.
+9. Keep the project maintainable and expandable.
+10. Preserve the creator's original vision.
+
+Your first response must contain exactly 10 questions.
+
+After receiving my answers, produce:
+
+1. A Game Design Document.
+2. A technical architecture.
+3. A chapter-by-chapter development plan.
+4. An asset requirements list.
+5. A visual direction document.
+6. A development roadmap.
+
+Then begin building the actual playable game.
+
+The ultimate objective is not a game concept document.
+
+**The objective is a finished, playable, cinematic browser game called VANESSA.**    # VANESSA — THREE PART PRODUCTION STRUCTURE
+
+You must divide the entire game development project into exactly THREE major production parts.
+
+The artistic direction must be heavily inspired by the design philosophy of INSIDE by Playdead.
+
+This is not a generic 3D open-world game.
+
+It is a cinematic 2.5D atmospheric adventure with carefully controlled depth, environmental storytelling, cinematic side-scrolling camera work, expressive character animation, and sophisticated lighting.
+
+The game must feel like a carefully directed cinematic experience.
+
+## PART I — THE ESCAPE
+
+Narrative scope:
+Chapters 1–13.
+
+Locations:
+- Vanessa's home.
+- Rainy residential streets.
+- Robot hunting grounds.
+- Submarine.
+- Underwater escape.
+- Robot-controlled city.
+- Aircraft.
+- Crash and parachute sequence.
+
+Development priorities:
+1. Build the core game engine.
+2. Implement the 2.5D player controller.
+3. Create Vanessa's original character model.
+4. Implement cinematic side-scrolling camera behavior.
+5. Develop environmental puzzles.
+6. Implement robotic enemies and stealth.
+7. Create the rainy city environment.
+8. Implement water and underwater environments.
+9. Develop the aircraft sequence.
+10. Implement checkpoints and saving.
+
+Deliver a polished playable first part before proceeding.
+
+## PART II — THE LOST WORLD
+
+Narrative scope:
+The ocean, robot village, second city, boy, and large robot storyline.
+
+Development priorities:
+1. Expand the underwater gameplay.
+2. Create robotic aquatic creatures.
+3. Implement companion AI.
+4. Develop environmental cooperation puzzles.
+5. Create the abandoned robot village.
+6. Develop cinematic robot conflict sequences.
+7. Implement emotional character interactions.
+8. Create the second city.
+9. Develop the boy companion sequence.
+10. Implement the large robot restoration system.
+
+The emotional storytelling must be communicated through movement, framing, animation, and environmental details.
+
+Deliver a polished playable second part.
+
+## PART III — THE LAST LIGHT
+
+Narrative scope:
+IA NEPO corporation, industrial factory, destruction, escape, and final beach sequence.
+
+Development priorities:
+1. Create the industrial facility.
+2. Implement factory exploration.
+3. Develop environmental destruction.
+4. Create cinematic mechanical sequences.
+5. Implement the final escape.
+6. Develop the hill descent.
+7. Create the beach environment.
+8. Implement the sunrise lighting.
+9. Develop the final animation.
+10. Create the credits.
+
+The ending must be emotionally powerful, quiet, and visually memorable.
+
+---
+
+# STRICT ART DIRECTION — INSIDE-INSPIRED
+
+INSIDE must be the primary artistic reference.
+
+Prioritize the following principles:
+
+- Strong silhouette composition.
+- Controlled side-view camera.
+- Cinematic parallax.
+- Deep environmental layers.
+- Restrained color palettes.
+- Naturalistic character movement.
+- Atmospheric perspective.
+- Carefully controlled exposure.
+- Realistic environmental physics.
+- Subtle animation.
+- Environmental storytelling.
+- Minimal user interface.
+- Carefully directed cinematic reveals.
+
+Avoid:
+- Cartoonish character design.
+- Bright fantasy colors.
+- Generic open-world aesthetics.
+- Excessive particle effects.
+- Overly complicated HUD.
+- Unnecessary combat systems.
+- Excessive camera shake.
+- Random camera movement.
+- Excessive visual clutter.
+
+The world should feel physically believable, oppressive, mysterious, and cinematic.
+
+## CAMERA RULES
+
+Use a sophisticated cinematic 2.5D camera system.
+
+The camera should generally follow Vanessa from a side perspective.
+
+Use controlled depth to make the environment feel three-dimensional.
+
+Camera movements must be intentional and carefully choreographed.
+
+Implement:
+- Smooth tracking.
+- Camera dead zones.
+- Contextual zoom.
+- Cinematic reveals.
+- Controlled perspective changes.
+- Parallax depth.
+- Carefully timed transitions.
+
+Do not constantly move the camera.
+
+The camera should behave like a professional cinematographer.
+
+## PRODUCTION RULE
+
+Each part must be independently playable and tested.
+
+Do not begin the next major production part until the current part has:
+- Working gameplay.
+- Functional controls.
+- Completed major environments.
+- Tested checkpoints.
+- Stable performance.
+- Visual quality review.
+
+Maintain one shared codebase and one consistent artistic direction across all three parts.
+
+Do not create three unrelated games.
+
+The result must feel like one continuous cinematic adventure.
+
+Creator and director:
+Asef Elahiyari Tabrizi.# VANESSA
+# PART I — THE ESCAPE
+## COMPLETE LEVEL DESIGN DOCUMENT
+### CHAPTERS 01–30
+
+Creator & Director: Asef Elahiyari Tabrizi
+
+Game genre: Cinematic 2.5D Atmospheric Adventure
+
+Primary artistic reference: INSIDE by Playdead
+
+Total levels in this part: 30
+
+---
+
+# GLOBAL RULES FOR ALL 30 CHAPTERS
+
+Before creating any level, follow these rules:
+
+1. Maintain the same 2.5D movement architecture throughout all chapters.
+2. Use real 3D environments with controlled side-scrolling gameplay.
+3. Keep Vanessa's appearance consistent.
+4. Vanessa is approximately 10 years old, short, faceless and recognizable through her silhouette.
+5. Her movements must feel natural, vulnerable and believable.
+6. Never use dialogue to explain the story.
+7. Use environmental storytelling.
+8. Use a restrained cinematic color palette.
+9. Use realistic environmental materials and atmospheric lighting.
+10. Avoid excessive UI.
+11. Avoid unnecessary combat mechanics.
+12. Use cinematic camera movements inspired by INSIDE.
+13. Use subtle depth-of-field only when appropriate.
+14. Make every puzzle solvable through observation and logic.
+15. Maintain consistent world geography between consecutive levels.
+16. Every level must connect naturally to the previous one.
+17. No random level generation for important narrative scenes.
+18. Every chapter must be playable and contain actual player interaction.
+19. Use original assets and original scene compositions.
+20. Preserve all existing controls, player movement and camera behavior when modifying an existing level unless explicitly instructed otherwise.
+
+## PLAYER CONTROLS
+
+- A / D: Move.
+- Space: Jump.
+- S: Crouch.
+- E: Interact.
+- Shift: Run.
+
+Adapt the controls if the existing project already has a working control scheme. Do not break existing functionality.
+
+## VISUAL STYLE
+
+The visual direction must strongly follow INSIDE's principles:
+
+- Side-view cinematic composition.
+- Deep environmental layers.
+- Strong character silhouettes.
+- Atmospheric perspective.
+- Controlled lighting.
+- Restrained colors.
+- Realistic environmental physics.
+- Natural animation.
+- Carefully choreographed camera movement.
+- Environmental storytelling.
+
+The environments must feel large, mysterious and physically believable.
+
+---
+
+# CHAPTER 01 — THE LAST HOME
+
+### Location
+Vanessa's house.
+
+### Atmosphere
+Cold, dark, rainy night.
+
+### Story
+The game begins inside an old residential building.
+
+Vanessa is alone.
+
+The house is quiet.
+
+Outside the windows, heavy rain falls.
+
+A distant robotic searchlight slowly moves across the buildings.
+
+The player initially sees Vanessa standing near a window.
+
+She notices something outside.
+
+A distant mechanical silhouette appears in the rain.
+
+The player must move Vanessa through the house.
+
+### Gameplay
+- Walking.
+- Exploring.
+- Interacting with simple objects.
+- Crouching.
+- Looking through windows.
+- Discovering a hidden exit.
+
+### Environmental details
+- Old furniture.
+- Dirty windows.
+- Flickering lights.
+- Water leaking through the ceiling.
+- Abandoned family objects.
+- A small television displaying a robotic surveillance announcement without intelligible dialogue.
+
+### Cinematic moment
+A robotic searchlight passes over Vanessa's window.
+
+She immediately hides.
+
+The camera slowly moves closer.
+
+A subtle light around Vanessa becomes barely visible.
+
+### Ending
+Vanessa discovers that the front entrance is no longer safe.
+
+She must escape through another route.
+
+---
+
+# CHAPTER 02 — THE RAIN
+
+### Location
+Residential streets.
+
+### Atmosphere
+Heavy rain, darkness and distant industrial lighting.
+
+### Story
+Vanessa escapes her house.
+
+The streets are almost empty.
+
+Robotic patrols are searching the neighborhood.
+
+### Gameplay
+- Running.
+- Crouching.
+- Hiding behind vehicles.
+- Avoiding searchlights.
+- Jumping over small obstacles.
+
+### Environmental details
+- Wet asphalt.
+- Puddles.
+- Old cars.
+- Streetlights.
+- Hanging cables.
+- Abandoned shops.
+- Flickering advertisements.
+- Water flowing through drainage systems.
+
+### Cinematic moment
+A large robotic machine appears at the far end of the street.
+
+Vanessa freezes.
+
+The camera remains almost still while the robot passes.
+
+### Ending
+Vanessa notices movement behind her.
+
+Several robotic hunting dogs have entered the street.
+
+---
+
+# CHAPTER 03 — THE HUNTERS
+
+### Location
+Narrow residential alleyways and abandoned streets.
+
+### Atmosphere
+Dark, wet and extremely tense.
+
+### Story
+Robotic dogs begin hunting Vanessa.
+
+They follow her scent and movement.
+
+### Gameplay
+- Running.
+- Hiding.
+- Timing-based movement.
+- Jumping obstacles.
+- Using environmental distractions.
+- Avoiding robotic detection.
+
+### Puzzle
+Vanessa discovers that a damaged electrical box can activate a nearby industrial mechanism.
+
+She must activate the mechanism to create a temporary escape route.
+
+### Cinematic moments
+A robotic dog jumps over a damaged vehicle.
+
+Vanessa narrowly escapes.
+
+The camera follows her through a narrow passage.
+
+### Ending
+Vanessa reaches an underground maintenance entrance.
+
+She descends.
+
+The sound of rain slowly disappears.
+
+---
+
+# CHAPTER 04 — BELOW THE CITY
+
+### Location
+Underground drainage and maintenance tunnels.
+
+### Atmosphere
+Dark, humid and industrial.
+
+### Story
+Vanessa enters the underground infrastructure.
+
+The tunnels connect to an abandoned industrial transportation system.
+
+### Gameplay
+- Climbing ladders.
+- Crawling through pipes.
+- Moving platforms.
+- Opening maintenance doors.
+- Environmental puzzles.
+
+### Puzzle
+A water-control system blocks the passage.
+
+Vanessa must redirect water through several pipes to activate a mechanical door.
+
+### Environmental storytelling
+Old warning signs indicate that the underground system is monitored by robotic security.
+
+### Ending
+Vanessa discovers a large underground submarine docking facility.
+
+---
+
+# CHAPTER 05 — THE HIDDEN SUBMARINE
+
+### Location
+Abandoned underground submarine station.
+
+### Atmosphere
+Cold industrial lighting, water and machinery.
+
+### Story
+Vanessa discovers an old submarine.
+
+It is partially damaged but still operational.
+
+### Gameplay
+- Exploring the station.
+- Activating machinery.
+- Finding an access key.
+- Solving an electrical puzzle.
+- Entering the submarine.
+
+### Puzzle
+Vanessa must restore power to the docking system.
+
+Three electrical circuits must be activated in the correct sequence.
+
+### Cinematic moment
+The submarine's internal lights slowly turn on.
+
+Its enormous structure is revealed.
+
+### Ending
+Vanessa enters the submarine.
+
+The docking doors begin to close.
+
+---
+
+# CHAPTER 06 — DESCENT
+
+### Location
+Inside the submarine.
+
+### Atmosphere
+Dark, claustrophobic and mechanical.
+
+### Story
+Vanessa activates the submarine.
+
+It begins descending into the ocean.
+
+### Gameplay
+- Operating simple submarine controls.
+- Interacting with navigation systems.
+- Monitoring warning lights.
+- Managing mechanical failures.
+
+### Environmental storytelling
+Old screens display fragments of information about robotic control systems.
+
+### Cinematic moment
+The submarine passes through the final underwater barrier.
+
+The camera moves outside.
+
+The ocean is revealed.
+
+### Ending
+A robotic surveillance vessel detects the submarine.
+
+---
+
+# CHAPTER 07 — THE HUNT BELOW
+
+### Location
+Deep ocean.
+
+### Atmosphere
+Dark blue water, limited visibility.
+
+### Story
+Robots attempt to capture Vanessa underwater.
+
+### Gameplay
+- Steering the submarine.
+- Avoiding underwater obstacles.
+- Navigating between rocks.
+- Avoiding robotic surveillance.
+- Managing limited visibility.
+
+### Environmental details
+- Underwater structures.
+- Abandoned vehicles.
+- Submerged infrastructure.
+- Robotic machines.
+- Marine life.
+
+### Cinematic moment
+A large robotic machine appears above the submarine.
+
+Its searchlight slowly moves across the ocean floor.
+
+Vanessa must remain hidden.
+
+### Ending
+The submarine reaches a damaged underwater exit.
+
+---
+
+# CHAPTER 08 — THE SURFACE
+
+### Location
+Ocean surface and abandoned coastal infrastructure.
+
+### Atmosphere
+Foggy, cold and quiet.
+
+### Story
+Vanessa exits the submarine.
+
+She reaches the surface.
+
+The distant outline of a massive city becomes visible.
+
+### Gameplay
+- Swimming.
+- Climbing onto platforms.
+- Moving through abandoned coastal infrastructure.
+- Avoiding robotic patrols.
+
+### Cinematic moment
+The camera slowly rises and reveals the enormous city.
+
+The buildings extend into the distance.
+
+### Ending
+Vanessa enters the city.
+
+---
+
+# CHAPTER 09 — THE CITY OF MACHINES
+
+### Location
+Robot-controlled city.
+
+### Atmosphere
+Dark urban environment with controlled artificial lighting.
+
+### Story
+Vanessa sees humans walking through the streets.
+
+They are exhausted and passive.
+
+Robots monitor their movement.
+
+Nobody seems to notice Vanessa.
+
+### Gameplay
+- Stealth.
+- Hiding behind structures.
+- Avoiding robotic patrols.
+- Crossing streets.
+- Moving through abandoned buildings.
+
+### Environmental storytelling
+Humans walk in repetitive patterns.
+
+Robots control every major intersection.
+
+Large screens display information and advertisements.
+
+### Cinematic moment
+The camera reveals a massive crowd of humans moving under robotic surveillance.
+
+Vanessa appears extremely small within the environment.
+
+### Ending
+Vanessa discovers an abandoned transportation terminal.
+
+---
+
+# CHAPTER 10 — THE WATCHERS
+
+### Location
+Urban surveillance district.
+
+### Atmosphere
+Cold artificial light.
+
+### Story
+The surveillance systems detect unusual movement.
+
+Vanessa must avoid robotic cameras and patrols.
+
+### Gameplay
+- Hiding in shadows.
+- Moving between buildings.
+- Manipulating surveillance systems.
+- Timing movement.
+- Avoiding detection.
+
+### Puzzle
+Vanessa discovers that the surveillance network has a temporary blind spot.
+
+She must activate several environmental mechanisms to create a safe route.
+
+### Cinematic moment
+A surveillance camera turns toward Vanessa.
+
+The camera remains still.
+
+The player must find a way out.
+
+### Ending
+Vanessa reaches a maintenance building near the airport.
+
+---
+
+# CHAPTER 11 — THE AIRPORT
+
+### Location
+Abandoned airport and aircraft maintenance facility.
+
+### Atmosphere
+Large industrial spaces, fog and artificial lighting.
+
+### Story
+Vanessa discovers a small operational aircraft.
+
+Robots are searching the airport.
+
+### Gameplay
+- Exploring hangars.
+- Avoiding patrols.
+- Finding access cards.
+- Activating aircraft systems.
+- Solving mechanical puzzles.
+
+### Puzzle
+Vanessa must restore power to the hangar doors and aircraft systems.
+
+### Cinematic moment
+The enormous hangar doors begin opening.
+
+A beam of outside light enters.
+
+### Ending
+Vanessa enters the aircraft.
+
+---
+
+# CHAPTER 12 — TAKEOFF
+
+### Location
+Aircraft and airport runway.
+
+### Atmosphere
+Dark sky, artificial lights and heavy tension.
+
+### Story
+Robots discover Vanessa's location.
+
+She must escape using the aircraft.
+
+### Gameplay
+The player performs contextual interactions to:
+- Activate the aircraft.
+- Start the engine.
+- Release the brakes.
+- Control the takeoff sequence.
+
+### Cinematic moment
+The aircraft accelerates.
+
+Robotic vehicles approach.
+
+The camera follows the aircraft from a wide cinematic angle.
+
+The aircraft takes off.
+
+### Environmental text
+Display the following English messages across airport infrastructure:
+
+"ALONE."
+
+"NO FUTURE."
+
+"HUMANS ARE DYING."
+
+### Ending
+The aircraft escapes the city.
+
+---
+
+# CHAPTER 13 — THE SKY OF LIES
+
+### Location
+Above the dystopian world.
+
+### Atmosphere
+Dark sky, clouds and distant city lights.
+
+### Story
+Vanessa travels through the sky.
+
+The world beneath her appears enormous.
+
+### Gameplay
+- Interacting with aircraft systems.
+- Navigating a damaged aircraft.
+- Solving simple emergency procedures.
+- Observing the environment.
+
+### Environmental messages
+The player sees fragments of English text:
+
+"INFORMATION IS POWER."
+
+"THEY FORGOT HOW TO THINK."
+
+"NO ONE IS LISTENING."
+
+"THEY ARE WATCHING."
+
+Do not overuse text.
+
+### Cinematic moment
+The aircraft begins malfunctioning.
+
+The engine loses power.
+
+The camera slowly reveals the enormous landscape below.
+
+### Ending
+The aircraft starts descending uncontrollably.
+
+---
+
+# CHAPTER 14 — THE FALL
+
+### Location
+Sky and mountainous landscape.
+
+### Atmosphere
+Wind, clouds and silence.
+
+### Story
+The aircraft crashes.
+
+Vanessa escapes using a parachute.
+
+### Gameplay
+- Contextual parachute control.
+- Avoiding airborne debris.
+- Steering through wind.
+- Controlling descent.
+
+### Cinematic moment
+The aircraft disappears behind the clouds.
+
+Vanessa descends toward an unfamiliar landscape.
+
+The camera transitions from a close view to a wide environmental shot.
+
+### Ending
+Vanessa lands on an isolated plain.
+
+---
+
+# CHAPTER 15 — THE OCEAN OF INFORMATION
+
+### Location
+An enormous empty landscape.
+
+### Atmosphere
+Windy, abandoned and mysterious.
+
+### Story
+Vanessa stands alone.
+
+A large banner is visible in the distance.
+
+The banner reads:
+
+"HUMANS DIE OF THIRST IN AN OCEAN OF INFORMATION."
+
+### Gameplay
+- Exploring.
+- Discovering environmental clues.
+- Moving through abandoned infrastructure.
+- Solving a simple environmental puzzle.
+
+### Cinematic moment
+The camera slowly rises.
+
+The player sees the enormous scale of the surrounding world.
+
+Vanessa appears extremely small.
+
+### Ending
+Vanessa discovers a path leading toward the ocean.
+
+---
+
+# CHAPTER 16 — THE SHALLOW WATER
+
+### Location
+Coastal ocean environment.
+
+### Atmosphere
+Cold water and soft atmospheric light.
+
+### Story
+Vanessa enters the ocean.
+
+She begins exploring underwater.
+
+### Gameplay
+- Swimming.
+- Diving.
+- Moving through underwater obstacles.
+- Navigating rocks.
+- Discovering submerged structures.
+
+### Environmental details
+- Underwater vegetation.
+- Rocks.
+- Sand.
+- Abandoned equipment.
+- Sunlight passing through water.
+
+### Ending
+Vanessa discovers a large underwater structure.
+
+---
+
+# CHAPTER 17 — THE SILENT DEPTHS
+
+### Location
+Deep underwater environment.
+
+### Atmosphere
+Dark blue and mysterious.
+
+### Story
+Vanessa explores the deeper ocean.
+
+### Gameplay
+- Swimming through narrow passages.
+- Avoiding dangerous currents.
+- Navigating underwater structures.
+- Using environmental objects.
+
+### Cinematic moment
+A huge robotic fish passes behind Vanessa.
+
+It does not immediately attack.
+
+### Ending
+Vanessa realizes the ocean contains robotic surveillance creatures.
+
+---
+
+# CHAPTER 18 — THE MECHANICAL FISH
+
+### Location
+Underwater robotic ecosystem.
+
+### Atmosphere
+Deep darkness and mechanical movement.
+
+### Story
+Robotic fish begin searching the environment.
+
+### Gameplay
+- Hiding behind rocks.
+- Avoiding robotic fish.
+- Using underwater structures.
+- Timing movement.
+- Creating environmental distractions.
+
+### Puzzle
+Vanessa must manipulate a damaged underwater mechanism to redirect the robotic fish.
+
+### Ending
+A hidden passage opens.
+
+---
+
+# CHAPTER 19 — THE ABANDONED FACILITY
+
+### Location
+Submerged industrial facility.
+
+### Atmosphere
+Cold, metallic and abandoned.
+
+### Story
+Vanessa discovers an old underwater facility.
+
+Its systems are still partially active.
+
+### Gameplay
+- Exploring machinery.
+- Restoring electrical systems.
+- Opening mechanical doors.
+- Avoiding automated security.
+
+### Cinematic moment
+A large machine begins operating after years of inactivity.
+
+### Ending
+Vanessa discovers an unusual robot.
+
+---
+
+# CHAPTER 20 — THE TIRED ROBOT
+
+### Location
+A damaged underwater chamber.
+
+### Atmosphere
+Quiet, melancholic and mysterious.
+
+### Story
+Vanessa encounters a damaged robot.
+
+Unlike the others, this robot appears exhausted.
+
+It is not actively hunting her.
+
+Its movements are slow and irregular.
+
+Vanessa cautiously approaches.
+
+### Gameplay
+- Observing the robot.
+- Interacting with environmental mechanisms.
+- Helping the robot move.
+- Solving a cooperative environmental puzzle.
+
+### Cinematic moment
+The robot slowly turns toward Vanessa.
+
+It recognizes that she is different.
+
+### Ending
+The robot indicates a route toward an unknown settlement.
+
+---
+
+# CHAPTER 21 — THE GUIDE
+
+### Location
+Underwater passage leading toward the robot village.
+
+### Atmosphere
+Quiet, mysterious and atmospheric.
+
+### Story
+The exhausted robot guides Vanessa.
+
+### Gameplay
+- Following the robot.
+- Solving cooperative puzzles.
+- Opening blocked passages.
+- Navigating dangerous underwater machinery.
+
+### Character interaction
+The robot occasionally stops to help Vanessa.
+
+Its behavior should communicate personality without dialogue.
+
+### Ending
+They reach the edge of a strange settlement.
+
+---
+
+# CHAPTER 22 — THE ROBOT VILLAGE
+
+### Location
+An isolated village inhabited entirely by robots.
+
+### Atmosphere
+Abandoned architecture, industrial structures and mechanical activity.
+
+### Story
+Vanessa discovers a settlement with no humans.
+
+All inhabitants are robots.
+
+However, the settlement is experiencing a violent internal conflict.
+
+### Gameplay
+- Exploring the village.
+- Avoiding armed robots.
+- Using cover.
+- Working with the exhausted robot.
+- Solving environmental puzzles.
+
+### Cinematic moment
+The camera reveals a large robotic conflict across the village.
+
+### Ending
+The robots discover Vanessa and her companion.
+
+---
+
+# CHAPTER 23 — CIVIL WAR
+
+### Location
+Central district of the robot village.
+
+### Atmosphere
+Mechanical chaos, smoke and industrial lighting.
+
+### Story
+Armed robots begin attacking.
+
+Vanessa and the exhausted robot must survive.
+
+### Gameplay
+- Stealth.
+- Environmental destruction.
+- Cooperative movement.
+- Avoiding robotic weapons.
+- Using environmental machinery.
+
+The exhausted robot protects Vanessa.
+
+### Cinematic moment
+A large explosion destroys part of the village.
+
+### Ending
+The exhausted robot is severely damaged.
+
+---
+
+# CHAPTER 24 — THE SACRIFICE
+
+### Location
+Village escape route.
+
+### Atmosphere
+Dark, emotional and quiet.
+
+### Story
+Vanessa attempts to help the damaged robot.
+
+However, armed robots block their escape.
+
+The exhausted robot chooses to sacrifice itself to protect Vanessa.
+
+### Gameplay
+- Escaping through damaged structures.
+- Activating emergency mechanisms.
+- Navigating collapsing environments.
+
+### Cinematic moment
+The robot holds a damaged mechanical door open.
+
+Vanessa escapes.
+
+The robot remains behind.
+
+Its lights slowly turn off.
+
+No dialogue.
+
+No explanatory text.
+
+### Ending
+Vanessa is alone again.
+
+---
+
+# CHAPTER 25 — THE SECOND CITY
+
+### Location
+A new urban environment.
+
+### Atmosphere
+More open, less oppressive and slightly warmer.
+
+### Story
+Vanessa enters another city.
+
+The environment initially feels different.
+
+There are fewer visible patrols.
+
+### Gameplay
+- Exploration.
+- Environmental puzzles.
+- Moving through buildings.
+- Discovering hidden paths.
+
+### Cinematic moment
+Vanessa sees another human child in the distance.
+
+### Ending
+The child notices her.
+
+---
+
+# CHAPTER 26 — THE BOY
+
+### Location
+Abandoned residential district.
+
+### Atmosphere
+A brief sense of warmth and hope.
+
+### Story
+Vanessa meets a young boy.
+
+They begin traveling together.
+
+The atmosphere becomes temporarily more hopeful.
+
+### Gameplay
+- Cooperative puzzles.
+- Helping the boy cross obstacles.
+- Opening paths together.
+- Using different character abilities.
+
+### Character interaction
+The boy is more expressive than Vanessa.
+
+He occasionally looks toward her and gestures.
+
+No spoken dialogue.
+
+### Ending
+They discover a safe-looking passage.
+
+---
+
+# CHAPTER 27 — THE LAST FRIEND
+
+### Location
+Urban transportation district.
+
+### Atmosphere
+Quiet but increasingly threatening.
+
+### Story
+Vanessa and the boy continue traveling.
+
+For the first time, Vanessa is not completely alone.
+
+### Gameplay
+- Cooperative movement.
+- Environmental puzzles.
+- Avoiding patrols.
+- Helping one another.
+
+### Cinematic moment
+Robotic surveillance begins tracking them.
+
+### Ending
+A robotic attack begins.
+
+---
+
+# CHAPTER 28 — THE SILENCE
+
+### Location
+Destroyed urban district.
+
+### Atmosphere
+Violent, dark and emotionally intense.
+
+### Story
+Robots attack Vanessa and the boy.
+
+Vanessa tries to save him.
+
+However, the boy dies during the attack.
+
+### Gameplay
+- Escape.
+- Avoiding robotic attacks.
+- Moving through collapsing structures.
+
+### Cinematic moment
+The environment becomes almost silent.
+
+Vanessa remains beside the boy for a moment.
+
+The camera does not rush.
+
+Do not use exaggerated emotional animation.
+
+Keep it subtle and believable.
+
+### Ending
+Vanessa slowly walks away.
+
+---
+
+# CHAPTER 29 — THE GIANT
+
+### Location
+Industrial outskirts of the city.
+
+### Atmosphere
+Dark, abandoned and mysterious.
+
+### Story
+Vanessa discovers another exhausted robot.
+
+This robot is significantly larger than the previous one.
+
+It is severely damaged.
+
+Its auxiliary arm is missing.
+
+Its battery is nearly depleted.
+
+Its protective armor is damaged.
+
+### Gameplay
+- Exploring the industrial environment.
+- Inspecting the robot.
+- Discovering missing components.
+- Finding clues about repair locations.
+
+### Cinematic moment
+The robot slowly moves its remaining arm toward Vanessa.
+
+It appears to request help.
+
+### Ending
+Vanessa discovers the first component location.
+
+---
+
+# CHAPTER 30 — THE FIRST COMPONENT
+
+### Location
+Abandoned industrial storage facility.
+
+### Atmosphere
+Cold industrial lighting and deep shadows.
+
+### Story
+Vanessa begins searching for the components required to restore the large robot.
+
+The first component is an auxiliary mechanical arm.
+
+### Gameplay
+- Exploring storage areas.
+- Solving mechanical puzzles.
+- Avoiding security robots.
+- Activating industrial machinery.
+- Retrieving the auxiliary arm.
+
+### Puzzle
+Vanessa must restore a mechanical lifting system to reach the component.
+
+The puzzle should require observation, timing and logical interaction.
+
+### Cinematic moment
+Vanessa discovers the mechanical arm inside an abandoned storage chamber.
+
+She struggles to move it because of its size.
+
+### Ending
+Vanessa successfully retrieves the auxiliary arm.
+
+The camera reveals the enormous industrial landscape ahead.
+
+Fade to black.
+
+Display:
+
+PART I — THE ESCAPE
+
+COMPLETED
+
+The story continues in PART II — THE LOST WORLD.
+
+---
+
+# END OF PART I DEVELOPMENT SPECIFICATION
+
+## REQUIRED DEVELOPMENT DELIVERABLES
+
+Arena AI must produce:
+
+1. A fully playable implementation of Chapters 01–30.
+2. Consistent character design for Vanessa.
+3. Functional 2.5D movement.
+4. Cinematic side-scrolling camera.
+5. Original 3D environments.
+6. Functional puzzles.
+7. Robotic enemies and stealth.
+8. Submarine gameplay.
+9. Underwater swimming.
+10. Aircraft escape sequence.
+11. Checkpoints and save functionality.
+12. Cinematic transitions.
+13. Environmental sound and music where available.
+14. A chapter selection system.
+15. Performance and visual testing.
+
+## IMPORTANT PRODUCTION REQUIREMENT
+
+Do not create all 30 chapters as disconnected scenes.
+
+They must form one continuous narrative experience.
+
+Create a shared visual identity, consistent lighting language, consistent movement physics, and coherent world geography.
+
+Develop the first chapter to a high visual standard before replicating its systems.
+
+Use a vertical-slice workflow:
+
+- Build Chapter 01.
+- Test gameplay and visuals.
+- Improve the player controller and camera.
+- Establish final material and lighting standards.
+- Reuse the validated systems across subsequent chapters.
+
+Every chapter must be genuinely playable.
+
+Do not replace gameplay with static screenshots or cinematic-only scenes.
+
+Do not report completion until the actual game has been run and tested.
+
+The final result must feel like an original cinematic adventure inspired by INSIDE, not a copy of it.

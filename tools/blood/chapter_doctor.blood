@@ -1,0 +1,75 @@
+/// VANESSA — chapter catalogue doctor (Blood reference tool).
+///
+/// Written following skills/blood/SKILL.md from anomalyco/blood (v0.0.28
+/// snapshot): `pub` exports, no `let mut`, `.clone()`/`get_cloned` style
+/// fallbacks, one statement per line, `pub fn main() -> u8` exit codes.
+///
+/// It mirrors the catalogue invariants enforced for real by the game's
+/// JavaScript test suite (`npm test` in the repository root):
+///   The full game has exactly 100 chapters (Part I 1-30, Part II 31-75,
+///   Part III 76-100), the playable slice is a prefix of it,
+///   and every listed chapter is accounted for.
+///
+/// Run with a local Blood installation (see docs/BLOOD_SKILL.md):
+///   blood test chapter_doctor.blood
+///   blood run chapter_doctor.blood
+namespace vanessa_doctor
+
+/// Bitmask of catalogue problems (0 = healthy):
+///   1 — playable slice is larger than the whole catalogue
+///   2 — listed chapters do not cover the catalogue
+///   4 — playable slice is empty
+pub fn problems(total: u64, playable: u64, listed: u64) -> u64 {
+    let oversized: u64 = if playable > total { 1 } else { 0 }
+    let missing: u64 = if listed != total { 2 } else { 0 }
+    let empty: u64 = if playable == 0 { 4 } else { 0 }
+    oversized + missing + empty
+}
+
+/// Sum of chapter numbers 1..=n (the doctor's self-check arithmetic).
+pub fn sum_chapters(n: u64) -> u64 {
+    loop (i: u64 = 1, acc: u64 = 0) {
+        if i > n { break acc } else { continue(i + 1, acc + i) }
+    }
+}
+
+/// The Part I catalogue as shipped with the playable slice.
+pub fn catalogue_total() -> u64 { 100 }
+
+pub fn catalogue_playable() -> u64 { 3 }
+
+pub fn catalogue_listed() -> u64 { 100 }
+
+test "shipped catalogue is healthy" {
+    assert problems(catalogue_total(), catalogue_playable(), catalogue_listed()) == 0
+}
+
+test "doctor catches an oversized slice" {
+    assert problems(100, 101, 100) == 1
+}
+
+test "doctor catches missing chapters" {
+    assert problems(100, 3, 99) == 2
+}
+
+test "doctor catches an empty slice" {
+    assert problems(100, 0, 100) == 4
+}
+
+test "chapter numbers sum check" {
+    assert sum_chapters(100) == 5050
+    assert sum_chapters(30) == 465
+    assert sum_chapters(3) == 6
+    assert sum_chapters(0) == 0
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } -> u8 {
+    let bad = problems(catalogue_total(), catalogue_playable(), catalogue_listed())
+    if bad == 0 {
+        std.sys.Stdio.write_out("VANESSA catalogue OK: 100 chapters, playable slice 1-3\n")?
+        0
+    } else {
+        std.sys.Stdio.write_out("VANESSA catalogue problems bitmask: ${bad}\n")?
+        1
+    }
+}
