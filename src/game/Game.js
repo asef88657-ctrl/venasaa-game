@@ -53,6 +53,8 @@ export class Game {
     this.input = new Input();
     this.save = new SaveSystem();
     this.settings = this.save.loadSettings();
+    // Full-story build: every chapter (01-100) is open in Chapter Select
+    for (let n = 1; n <= PLAYABLE_MAX; n++) this.save.unlockChapter(n);
     this.audio = new AudioEngine();
     this.audio.volume = this.settings.volume;
     this.audio.muted = this.settings.muted;

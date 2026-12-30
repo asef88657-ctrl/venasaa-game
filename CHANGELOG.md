@@ -3,6 +3,28 @@
 All notable changes. Versions follow the playable slice; chapter catalogue
 entries marked "catalogued" are designed and tracked, not yet playable.
 
+## [3.0.0] — 2026-12-30
+
+All 100 chapters are playable end-to-end. The generated-production
+system now covers 05–100 (Part II finale, Part III — the Core of IA
+NEPO, reactor depths, and the final ascent to first light), extending
+1–70 from 2.0.0 without changing any existing content.
+
+### Added
+- Chapters 71–100 assembled from the same per-chapter specs (floor
+  blocks −2.2/0, ladder gaps, switch doors, patrol/dog exit guards,
+  biome lamps and location signs); world now extends to x=4956 with
+  the slice end wall after Chapter 100 ("DEEP STATION").
+- Chapter Select opens all 100 chapters for existing saves
+  (New Game still starts fresh at Chapter 01).
+
+### Notes
+- Ocean chapters remain flooded walkable passages pending the swim
+  controller; per-chapter hand-polish set-pieces are future work.
+- Tests: 90 unit tests pass; static checks on all 96 generated
+  chapters; bot traversals of 17 sampled chapters incl. 72–100 and
+  every floor-block boundary; Ch01–04 route QA 34/34.
+
 ## [2.0.0] — 2026-12-30
 
 Chapters 01–70 are now playable. Chapters 01–04 remain handcrafted;

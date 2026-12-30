@@ -1,6 +1,6 @@
 # VANESSA — Development Status
 
-**Current version:** 2.0.0 (see `VERSION` / `CHANGELOG.md`)
+**Current version:** 3.0.0 (see `VERSION` / `CHANGELOG.md`)
 **Director & Creator:** Asef Elahiyari Tabrizi
 
 ## Chapters
@@ -8,9 +8,9 @@
 | Part | Chapters | Playable | Designed/catalogued |
 |---|---|---|---|
 | I — The Escape | 1–30 | **1–30** | — |
-| II — The Lost World | 31–75 | **31–70** | 71–75 |
-| III — The Last Light | 76–100 | — | all 25 |
-| **Total** | **100** | **70** | **30** |
+| II — The Lost World | 31–75 | **31–75** | — |
+| III — The Last Light | 76–100 | **76–100** | — |
+| **Total** | **100** | **100** | **0** |
 
 ## Systems status
 

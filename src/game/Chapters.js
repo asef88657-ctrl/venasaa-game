@@ -149,11 +149,11 @@ export const CHECKPOINTS = {
 };
 
 // ---------------------------------------------------------------------------
-// Generated production chapters 05..70 (Part I finale + Part II to Ch.70).
+// Generated production chapters 05..100 (Part I finale, Part II, Part III).
 // Chapters 01-04 are handcrafted; 05-70 are assembled by the Level builder
 // from these deterministic specs on the same engine (floors, ladder gaps,
-// cover, switch doors, patrol/dog zones). 71-100 remain catalogue/design.
-export const PLAYABLE_MAX = 70;
+// cover, switch doors, patrol/dog zones). All 100 chapters are playable.
+export const PLAYABLE_MAX = 100;
 export const GEN_FIRST = 5;
 export const GEN_ORIGIN_X = 156; // just east of the Ch04 dock wall (x=154)
 
@@ -165,7 +165,11 @@ export function genBaseY(n) {
   if (n <= 38) return -2.2;  // Part II: industrial depths
   if (n <= 52) return 0;     // surface ruins
   if (n <= 61) return -2.2;  // the deep again
-  return 0;                  // 62..70: surface approach
+  if (n <= 70) return 0;     // 62..70: surface approach
+  if (n <= 75) return -2.2;  // Part II finale: toward the Last Door
+  if (n <= 87) return 0;     // Part III: Core of IA NEPO, machine city
+  if (n <= 94) return -2.2;  // inside the core, reactor depths
+  return 0;                  // 95..100: the ascent, first light
 }
 export function genLen(n) { return 44 + ((n * 37 + 11) % 3) * 6; } // 44 | 50 | 56
 export function genStartX(n) {
@@ -196,7 +200,7 @@ for (let n = GEN_FIRST; n <= PLAYABLE_MAX; n++) {
 }
 CHECKPOINTS['deep-end'] = { x: genEndX(PLAYABLE_MAX) - 4, y: genBaseY(PLAYABLE_MAX), facing: 1, chapter: PLAYABLE_MAX };
 
-// Mark chapters 1..70 playable in the catalogue (71-100 stay 'planned').
+// Mark every chapter playable in the catalogue (01-04 handcrafted, 05-100 assembled).
 for (const c of CHAPTERS) {
   if (c.n <= PLAYABLE_MAX) {
     c.status = 'playable';

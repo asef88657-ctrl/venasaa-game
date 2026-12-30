@@ -8,7 +8,7 @@ Directed and Created by **Asef Elahiyari Tabrizi**
 
 VANESSA is an original browser game built with Three.js/WebGL. No dialogue, no combat mechanics, no copyrighted assets: the story is told through movement, light, rain and the world itself.
 
-## Playable now — Chapters 01–70 (Part I complete; Part II to Ch. 70)
+## Playable now — Chapters 01–100 (the complete story)
 
 This build is a complete, playable vertical slice of Part I:
 
@@ -18,9 +18,9 @@ This build is a complete, playable vertical slice of Part I:
 | 02 | **The Rain** | Wet streets, flooded puddles, passive humans under robot supervision, and two searchlight patrols. Crouch behind cars and let the light pass overhead. |
 | 03 | **The Hunters** | Robotic dogs hunt by sight, sound and smell in the alley. Drain the water around the breaker box, then throw the breaker — the noise pulls every hunter away from the maintenance gate. |
 | 04 | **Below the City** | Past the gate the rain stops. Crawl under the pipe, read the painted numbers, turn red → blue → yellow to raise the pressure door, ride the platform over the flooded pit — and meet the old submarine in its dock. |
-| 05–70 | **The Long Dark → Part II** | 66 production chapters assembled on the same engine from per-chapter specs (Chapters.js): submarine station, surface city, ocean depths, robot village, industrial ruins. Switch-door puzzles, patrols and dogs guard the exits; ceilings, lamps and painted location signs set each biome. |
+| 05–100 | **The Long Dark → The Last Light** | 96 production chapters assembled on the same engine from per-chapter specs (Chapters.js): submarine station, surface city, ocean depths, robot village, industrial ruins, the Core of IA NEPO and the final ascent. Switch-door puzzles, patrols and dogs guard the exits; ceilings, lamps and painted location signs set each biome. |
 
-The full game is **100 chapters** — Part I (1–30), Part II (31–75), Part III (76–100) — all catalogued in the game (Chapter select) and in [docs/GDD.md](docs/GDD.md); chapters 71–100 are in production on the same engine, chapter by chapter.
+The full game is **100 chapters** — Part I (1–30), Part II (31–75), Part III (76–100) — all catalogued in the game (Chapter select) and in [docs/GDD.md](docs/GDD.md); Every chapter is playable end-to-end on the same engine; chapters 71–100 were added by extending the same per-chapter specs.
 
 ## Controls
 

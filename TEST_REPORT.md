@@ -1,13 +1,13 @@
 # VANESSA — Test Report
 
-Latest run: 2026-12-30 · version 2.0.0 · sandbox (Node 22, no browser)
+Latest run: 2026-12-30 · version 3.0.0 · sandbox (Node 22, no browser)
 
-## Automated unit tests — `npm test` ✅ 89 passed, 0 failed
+## Automated unit tests — `npm test` ✅ 90 passed, 0 failed
 
 Covers, without any rendering dependency:
 
 - **Chapter catalogue:** exactly 100 chapters, numbers 1–100 contiguous,
-  every title/location present, playable slice = Chapters 1–70,
+  every title/location present, playable slice = Chapters 1–100,
   Part II/III boundary titles (31 *The Heavy Arm*, 75 *The Last Door*,
   100 *Vanessa*), Part tags present for 31–100.
 - **Checkpoints:** all slice checkpoint ids exist.
@@ -36,12 +36,13 @@ Enemy smoke test: patrol robot reaches chase against an exposed player,
 dog patrols at ground level and enters `distracted` on command, passive
 humans loop, Vanessa model builds/animates.
 
-**Generated chapters 05–70 (2.0.0):** static checks on all 66 chapters
+**Generated chapters 05–100 (3.0.0):** static checks on all 96 chapters
 (continuous floors sampled every 2 m, switch counts per spec, enemy
-ranges in-bounds, chapter checkpoints) plus bot traversals of 12 sampled
-chapters (5, 6, 8, 12, 15, 21, 30, 31, 44, 52, 61, 70) starting in the
-previous chapter — connector stairs, ladder gaps, switch-door puzzles
-and exit stretches all traversed. Chapter 04 route QA re-run: 34/34.
+ranges in-bounds, chapter checkpoints) plus bot traversals of 17 sampled
+chapters (5, 6, 8, 12, 15, 21, 30, 31, 44, 52, 61, 70, 72, 76, 85, 93, 100)
+starting in the previous chapter — connector stairs, ladder gaps,
+switch-door puzzles and exit stretches all traversed. Chapter 04 route
+QA re-run: 34/34.
 
 Bugs found & fixed by this simulation (0.1.0 cycle): background-wall
 colliders teleporting the player, end-wall segments sealing doorways,
